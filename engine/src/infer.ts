@@ -88,17 +88,20 @@ export function relatives(p: Problem, each = 40, seed = 5): Problem[] {
 
 export const documented = (rule: Rule): Theory => ({ id: rule.id, rule, found: null, prior: DOCUMENTED, answer: (p) => run(rule, p) });
 
+/** Everything a theory would write on a set of questions, null where it has nothing to say. */
+type Sheet = readonly (string | null)[];
+const sheet = (t: Theory, on: readonly Problem[]): Sheet => on.map((p) => t.answer(p)?.key ?? null);
+
 /** Two theories that would hand in the same paper on any quiz of this kind. */
-function alike(a: Theory, b: Theory, on: readonly Problem[]): boolean {
+function alike(a: Sheet, b: Sheet): boolean {
   let both = 0;
   let agree = 0;
-  for (const p of on) {
-    const [x, y] = [a.answer(p), b.answer(p)];
-    if (!x || !y) continue;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === null || b[i] === null) continue;
     both++;
-    if (same(x, y)) agree++;
+    if (a[i] === b[i]) agree++;
   }
-  return both >= Math.min(8, on.length / 2) && agree / both > 0.97;
+  return both >= Math.min(8, a.length / 2) && agree / both > 0.97;
 }
 
 function searched(responses: readonly Response[], known: Theory[]): Theory[] {
@@ -115,19 +118,22 @@ function searched(responses: readonly Response[], known: Theory[]): Theory[] {
     const probes = near.slice(0, 24);
     const found = new Map<string, Found>();
     for (const set of wrong.length < group.length ? [group, wrong] : [group]) for (const f of synthesise(set, probes).slice(0, 40)) if (!found.has(f.says)) found.set(f.says, f);
-    const kept: Theory[] = [];
+    const right = near.map((p) => solve(p).key);
+    const sheets = known.map((k) => sheet(k, near));
+    const kept: { theory: Theory; sheet: Sheet }[] = [];
     for (const f of [...found.values()].sort((a, b) => a.cost - b.cost)) {
       const t: Theory = { id: `${family}: ${f.says}`, rule: null, found: f, prior: UNDOCUMENTED - f.cost * Math.LN2, answer: f.answer };
-      if (near.every((p) => { const a = t.answer(p); return !a || same(a, solve(p)); })) continue;
-      const twin = known.findIndex((k) => alike(k, t, near));
+      const mine = sheet(t, near);
+      if (mine.every((key, i) => key === null || key === right[i])) continue;
+      const twin = sheets.findIndex((s) => alike(s, mine));
       if (twin >= 0) {
         // The same idea, already in the library. Keep the working that came with it.
         if (!known[twin]!.found) known[twin] = { ...known[twin]!, found: f };
         continue;
       }
-      if (!kept.some((k) => alike(k, t, near))) kept.push(t);
+      if (!kept.some((k) => alike(k.sheet, mine))) kept.push({ theory: t, sheet: mine });
     }
-    out.push(...kept.slice(0, 16));
+    out.push(...kept.slice(0, 16).map((k) => k.theory));
   }
   return out;
 }

@@ -1,0 +1,188 @@
+{
+ "before": {
+  "groups": [
+   {
+    "idea": "Adds tops and adds bottoms",
+    "voice": "1/2 plus 1/3: one and one is two, two and three is five. 2/5.",
+    "names": [
+     "Grace",
+     "Noah"
+    ]
+   }
+  ],
+  "quiet": [
+   {
+    "name": "Aaliyah",
+    "unseen": true
+   },
+   {
+    "name": "Ben",
+    "unseen": true
+   },
+   {
+    "name": "Carlos",
+    "unseen": true
+   },
+   {
+    "name": "Chloe",
+    "unseen": false
+   },
+   {
+    "name": "Daniel",
+    "unseen": true
+   },
+   {
+    "name": "Elena",
+    "unseen": true
+   },
+   {
+    "name": "Fatima",
+    "unseen": true
+   },
+   {
+    "name": "Hassan",
+    "unseen": true
+   },
+   {
+    "name": "Isla",
+    "unseen": true
+   },
+   {
+    "name": "Jamal",
+    "unseen": false
+   },
+   {
+    "name": "Kofi",
+    "unseen": true
+   },
+   {
+    "name": "Leila",
+    "unseen": true
+   },
+   {
+    "name": "Lucas",
+    "unseen": true
+   },
+   {
+    "name": "Maya",
+    "unseen": true
+   },
+   {
+    "name": "Olivia",
+    "unseen": false
+   },
+   {
+    "name": "Priya",
+    "unseen": true
+   },
+   {
+    "name": "Quinn",
+    "unseen": true
+   },
+   {
+    "name": "Rosa",
+    "unseen": true
+   },
+   {
+    "name": "Sam",
+    "unseen": true
+   },
+   {
+    "name": "Tariq",
+    "unseen": false
+   },
+   {
+    "name": "Uma",
+    "unseen": true
+   },
+   {
+    "name": "Wei",
+    "unseen": true
+   }
+  ]
+ },
+ "after": {
+  "groups": [
+   {
+    "idea": "Works from left to right",
+    "voice": "2 plus 3 is 5, times 4 is 20.",
+    "names": [
+     "Carlos",
+     "Isla",
+     "Priya",
+     "Uma"
+    ]
+   },
+   {
+    "idea": "Treats the point as a wall between two numbers",
+    "voice": "0.5 plus 0.7: five and seven is twelve, so zero point twelve.",
+    "names": [
+     "Daniel",
+     "Hassan",
+     "Maya",
+     "Quinn"
+    ]
+   },
+   {
+    "idea": "Takes the smaller digit from the larger",
+    "voice": "You can’t take 7 from 3, so take 3 from 7.",
+    "names": [
+     "Ben",
+     "Leila",
+     "Rosa"
+    ]
+   },
+   {
+    "idea": "Divides by the percentage",
+    "voice": "10% is divide by 10, so 20% is divide by 20.",
+    "names": [
+     "Elena",
+     "Lucas",
+     "Wei"
+    ]
+   },
+   {
+    "idea": "Changes the bottoms but not the tops",
+    "voice": "The common bottom for 3 and 5 is 15. One and two is three. 3/15.",
+    "names": [
+     "Aaliyah",
+     "Fatima"
+    ]
+   },
+   {
+    "idea": "Adds tops and adds bottoms",
+    "voice": "1/2 plus 1/3: one and one is two, two and three is five. 2/5.",
+    "names": [
+     "Grace",
+     "Noah"
+    ]
+   },
+   {
+    "idea": "Thinks the little number means times",
+    "voice": "3² is 3 times 2, so 6.",
+    "names": [
+     "Kofi",
+     "Sam"
+    ]
+   }
+  ],
+  "quiet": [
+   {
+    "name": "Chloe",
+    "unseen": false
+   },
+   {
+    "name": "Jamal",
+    "unseen": false
+   },
+   {
+    "name": "Olivia",
+    "unseen": false
+   },
+   {
+    "name": "Tariq",
+    "unseen": false
+   }
+  ]
+ }
+}

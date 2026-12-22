@@ -3,7 +3,7 @@
  *
  *   read      we read the passage that describes the error
  *   abstract  we read the abstract or summary only
- *   via       we saw it reported by another source we did read
+ *   via       we read about it in another source, named in `via`
  *
  * A rule with no source here does not go in the library. Several were cut or
  * corrected for that reason; see research/LIBRARY.md.
@@ -15,6 +15,7 @@ export interface Source {
   readonly url: string;
   readonly kind: 'study' | 'dataset' | 'teaching';
   readonly checked: Checked;
+  readonly via?: string;
 }
 
 const merga = 'https://merga.net.au/wp-content/uploads/DOCS/common/Uploaded%20files/Annual%20Conference%20Proceedings/';
@@ -57,10 +58,11 @@ export const SOURCES = {
     checked: 'read',
   },
   'hiebert-wearne': {
-    cite: 'Hiebert, J., & Wearne, D. (1985). A model of students’ decimal computation procedures. Cognition and Instruction, 2.',
-    url: 'https://doi.org/10.1146/annurev-devpsych-041620-031544',
+    cite: 'Hiebert, J., & Wearne, D. (1985). A model of students’ decimal computation procedures. Cognition and Instruction, 2(3–4), 175–205.',
+    url: 'https://doi.org/10.1080/07370008.1985.9648916',
     kind: 'study',
     checked: 'via',
+    via: 'siegler',
   },
   clarke: {
     cite: 'Clarke, D. M., Roche, A., & Mitchell, A. (2007). Year six fraction understanding: A part of the whole story. MERGA 30, 207–216.',
@@ -153,10 +155,11 @@ export const SOURCES = {
     checked: 'read',
   },
   falkner: {
-    cite: 'Falkner, K. P., Levi, L., & Carpenter, T. P. (1999). Children’s understanding of equality: A foundation for algebra. Teaching Children Mathematics, 6(4).',
-    url: 'https://discovery.ucl.ac.uk/10188686/1/proceedings-pme-45-vol2-32.pdf',
+    cite: 'Falkner, K. P., Levi, L., & Carpenter, T. P. (1999). Children’s understanding of equality: A foundation for algebra. Teaching Children Mathematics, 6(4), 232–236.',
+    url: 'https://doi.org/10.5951/tcm.6.4.0232',
     kind: 'study',
     checked: 'via',
+    via: 'elkjaer',
   },
   whitacre: {
     cite: 'Whitacre, I., Azuz, B., Lamb, L. L. C., Bishop, J. P., Schappelle, B. P., & Philipp, R. A. (2017). Integer comparisons across the grades: Students’ justifications and ways of reasoning. Journal of Mathematical Behavior, 45, 47–62.',
@@ -165,7 +168,7 @@ export const SOURCES = {
     checked: 'read',
   },
   bishop: {
-    cite: 'Bishop, J. P., Lamb, L. L., Philipp, R. A., Whitacre, I., Schappelle, B. P., & Lewis, M. L. (2014). Obstacles and affordances for integer reasoning. Journal for Research in Mathematics Education, 45(1), 19–61.',
+    cite: 'Bishop, J. P., Lamb, L. L., Philipp, R. A., Whitacre, I., Schappelle, B. P., & Lewis, M. L. (2014). Obstacles and affordances for integer reasoning: An analysis of children’s thinking and the history of mathematics. Journal for Research in Mathematics Education, 45(1), 19–61.',
     url: 'https://doi.org/10.5951/jresematheduc.45.1.0019',
     kind: 'study',
     checked: 'read',
@@ -181,6 +184,24 @@ export const SOURCES = {
     url: 'https://doi.org/10.1007/s10763-015-9642-5',
     kind: 'study',
     checked: 'abstract',
+  },
+  gill: {
+    cite: 'Gill, S., Kosko, K. W., & Egbedeyi, T. (2025). Fifth grade students’ multiplicative reasoning when engaging with partial products. Proceedings of the 52nd Annual Meeting of the Research Council on Mathematics Learning, 9–16.',
+    url: 'https://par.nsf.gov/servlets/purl/10599931',
+    kind: 'study',
+    checked: 'read',
+  },
+  girit: {
+    cite: 'Girit, D., & Akyuz, D. (2016). Pre-service middle school mathematics teachers’ understanding of students’ knowledge: Location of decimal numbers on a number line. International Journal of Education in Mathematics, Science and Technology, 4(2), 84–100.',
+    url: 'https://files.eric.ed.gov/fulltext/EJ1099630.pdf',
+    kind: 'study',
+    checked: 'read',
+  },
+  ross: {
+    cite: 'Ross, A., & Andreas, J. (2025). Learning to make MISTAKEs: Modeling incorrect student thinking and key errors. arXiv:2510.11502.',
+    url: 'https://arxiv.org/abs/2510.11502',
+    kind: 'study',
+    checked: 'read',
   },
   'b-add': barton('mental-addition-and-subtraction', 'Mental addition and subtraction'),
   'b-frac-order': barton('ordering-fractions', 'Ordering fractions'),
@@ -208,24 +229,6 @@ export const SOURCES = {
     url: 'https://www.illustrativemathematics.org/content-standards/5/NBT/B/5/tasks/1812',
     kind: 'teaching',
     checked: 'read',
-  },
-  unimelb: {
-    cite: 'University of Melbourne. Teaching and learning about whole numbers: responses to multiplication.',
-    url: 'https://extranet.education.unimelb.edu.au/SME/TNMY/Wholenumbers/multiply/response.html',
-    kind: 'teaching',
-    checked: 'via',
-  },
-  stem: {
-    cite: 'STEM Learning / Kangaroo Maths. Progression map: fractions, decimals and percentages, step 3.',
-    url: 'https://www.stem.org.uk/',
-    kind: 'teaching',
-    checked: 'via',
-  },
-  cpalms: {
-    cite: 'CPALMS (Florida State University). Mathematics standard notes: common misconceptions for mean, median and range.',
-    url: 'https://www.cpalms.org/PreviewStandard/Export/15450',
-    kind: 'teaching',
-    checked: 'via',
   },
 } as const satisfies Record<string, Source>;
 

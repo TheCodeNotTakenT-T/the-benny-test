@@ -87,11 +87,37 @@ interface Part {
 interface Cand {
   readonly ex: Ex;
   readonly cost: number;
-  readonly out: readonly number[];
+  /** Its value on every row. */
+  readonly out: Float64Array;
 }
 
 const same = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
 const COMMUTES = new Set<Op2>(['+', 'gap', '×', 'lcm', 'max', 'min']);
+
+/** One operation down two columns. Null if any row has no sensible answer. */
+function column(op: Op2, a: Float64Array, b: Float64Array): Float64Array | null {
+  const out = new Float64Array(a.length);
+  for (let i = 0; i < a.length; i++) {
+    const v = ap(op, a[i]!, b[i]!);
+    if (!(v >= -1e7 && v <= 1e7)) return null;
+    out[i] = v;
+  }
+  return out;
+}
+
+/** 53 bits that stand for a column, to six decimal places. The search compares tens of thousands. */
+function fingerprint(out: Float64Array): number {
+  let [h, g] = [0x811c9dc5, 0x9e3779b9];
+  for (const v of out) {
+    const n = Math.round(v * 1e6);
+    const high = Math.floor(n / 0x100000000);
+    h = Math.imul(h ^ (n - high * 0x100000000), 0x01000193) ^ high;
+    h ^= h >>> 15;
+    g = Math.imul(g + n - high * 0x100000000, 0x85ebca6b) + high;
+    g ^= g >>> 13;
+  }
+  return (h >>> 0) * 0x200000 + (g >>> 11);
+}
 
 /**
  * Every distinct small expression, cheapest first. Two expressions count as
@@ -99,15 +125,15 @@ const COMMUTES = new Set<Op2>(['+', 'gap', '×', 'lcm', 'max', 'min']);
  * questions beyond the ones the student answered.
  */
 function enumerate(rows: readonly (readonly number[])[], parts: readonly Part[], ops: readonly Op2[], consts: readonly number[], depth: 2 | 3): Cand[] {
-  const seen = new Map<string, Cand>();
-  const add = (ex: Ex, cost: number, out: number[]): void => {
-    if (out.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7)) return;
-    const key = out.map((v) => Math.round(v * 1e6)).join();
+  const seen = new Map<number, Cand>();
+  const add = (ex: Ex, cost: number, out: Float64Array | null): void => {
+    if (!out) return;
+    const key = fingerprint(out);
     const old = seen.get(key);
     if (!old || cost < old.cost) seen.set(key, { ex, cost, out });
   };
-  parts.forEach((_, i) => add({ op: 'part', i }, 2.5, rows.map((r) => r[i]!)));
-  for (const v of consts) add({ op: 'const', v }, 4, rows.map(() => v));
+  parts.forEach((_, i) => add({ op: 'part', i }, 2.5, Float64Array.from(rows, (r) => r[i]!)));
+  for (const v of consts) add({ op: 'const', v }, 4, Float64Array.from(rows, () => v));
   const one = [...seen.values()].map((c) => ({ ...c, cost: c.ex.op === 'const' ? 1.6 : 1 }));
   const role = (e: Ex): string | null => (e.op === 'part' ? parts[e.i]!.role : null);
   const join = (xs: readonly Cand[], ys: readonly Cand[]): void => {
@@ -117,7 +143,7 @@ function enumerate(rows: readonly (readonly number[])[], parts: readonly Part[],
         for (const op of ops) {
           if (COMMUTES.has(op) && xs === ys && a.ex.op === 'part' && b.ex.op === 'part' && a.ex.i > b.ex.i) continue;
           if (a.ex.op === 'const' && b.ex.op === 'const') continue;
-          add({ op, a: a.ex, b: b.ex }, a.cost + b.cost + OP_COST[op] + mixed, a.out.map((v, i) => ap(op, v, b.out[i]!)));
+          add({ op, a: a.ex, b: b.ex }, a.cost + b.cost + OP_COST[op] + mixed, column(op, a.out, b.out));
         }
       }
     }
@@ -230,7 +256,16 @@ const isFrac = (l: Lit): boolean => l.k === 'frac' || l.k === 'mixed';
 const isDec = (p: Problem): boolean => p.t === 'arith' && p.xs.some((x) => x.k === 'dec') && p.xs.every((x) => x.k === 'dec' || x.k === 'int');
 
 /** Questions that one rule would be expected to cover. */
+const families = new WeakMap<Problem, Family>();
+
+/** The kind of question this is, worked out once for each. */
 export function familyOf(p: Problem): Family {
+  let f = families.get(p);
+  if (!f) families.set(p, (f = classify(p)));
+  return f;
+}
+
+function classify(p: Problem): Family {
   switch (p.t) {
     case 'arith': {
       if (isDec(p)) return { id: 'decimals', label: 'Calculating with decimals', parts: [], read: () => null };
@@ -699,6 +734,7 @@ export function synthesise(ev0: readonly Evidence[], probes: readonly Problem[])
   return searches
     .flatMap((x) => x.rules)
     .filter((f) => fits(f, ev0) >= enough(ev0.length))
-    .map((f) => ({ ...f, cost: f.cost + Math.max(0, space), tried }))
+    // A rule learned from one kind of question has nothing to say about another.
+    .map((f) => ({ ...f, cost: f.cost + Math.max(0, space), tried, answer: (q: Problem) => (familyOf(q).id === fam.id ? f.answer(q) : null) }))
     .sort((a, b) => a.cost - b.cost);
 }

@@ -142,7 +142,8 @@ export const whole: Rule[] = [
     name: 'Multiplies matching columns only',
     voice: 'Tens times tens, ones times ones, add them up.',
     origin: 'It is how adding works: tens with tens, ones with ones. Multiplying looks as though it should follow.',
-    sources: ['unimelb'],
+    sources: ['gill'],
+    seen: 'A fifth grader worked out 15 × 24 as 10 × 20 and 5 × 4, and was happy with that.',
     answer(p) {
       const ab = twoWhole(p, '×');
       if (!ab || ab.some((v) => v < 10 || v > 99)) return null;
@@ -156,7 +157,7 @@ export const whole: Rule[] = [
     name: 'Forgets the zero on the second row',
     voice: 'Multiply by the 4, multiply by the 1, then add the rows.',
     origin: 'On the page the 1 in 14 looks like a one. Its place, not its shape, is what makes it ten.',
-    sources: ['elmer', 'malrulelib', 'unimelb'],
+    sources: ['elmer', 'malrulelib'],
     answer(p) {
       const ab = twoWhole(p, '×');
       if (!ab || ab.some((v) => v < 10) || ab[1] > 99) return null;

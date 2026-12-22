@@ -133,7 +133,7 @@ export const dataRules: Rule[] = [
     name: 'Takes the middle without sorting',
     voice: 'Five numbers, so the third one is the median. That’s 9.',
     origin: 'The median is “the middle one”. If the list was in order in every example, sorting never looked like a step.',
-    sources: ['b-stats', 'cpalms'],
+    sources: ['b-stats'],
     answer: (p) => (p.t === 'stat' && p.want === 'median' ? num(middle(p.xs)) : null),
   },
   {
@@ -142,7 +142,7 @@ export const dataRules: Rule[] = [
     name: 'Mixes up mean and median',
     voice: 'The mean is the one in the middle.',
     origin: 'Three words that start with m, all of them called “average”.',
-    sources: ['b-stats', 'cpalms'],
+    sources: ['b-stats'],
     answer(p) {
       if (p.t !== 'stat') return null;
       if (p.want === 'mean') return num(median(p.xs));
@@ -156,7 +156,7 @@ export const dataRules: Rule[] = [
     name: 'Takes the first number from the last',
     voice: 'The range is the last one take away the first one.',
     origin: 'In a sorted list, the first is the smallest and the last is the biggest.',
-    sources: ['cpalms'],
+    sources: ['ross'],
     answer: (p) => (p.t === 'stat' && p.want === 'range' ? num(Q.q(Math.abs(p.xs.at(-1)! - p.xs[0]!))) : null),
   },
   {

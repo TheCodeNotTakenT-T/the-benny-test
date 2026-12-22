@@ -333,7 +333,8 @@ export const fractionRules: Rule[] = [
     name: 'Puts the bottom number after the point',
     voice: 'One fifth is 0.5, one third is 0.3.',
     origin: 'The bottom number is the one that changes from one unit fraction to the next, so it seems to be the one that matters.',
-    sources: ['stem'],
+    sources: ['girit'],
+    seen: 'Some students think that 0.3 is 1/3 and 0.4 is 1/4, so they also think 0.3 is larger than 0.4.',
     answer: (p) => (p.t === 'toDecimal' && p.n === 1 ? num(Q.q(p.d, 10 ** String(p.d).length), `0.${p.d}`) : null),
   },
   {
@@ -343,7 +344,7 @@ export const fractionRules: Rule[] = [
     voice: '2/10: two and ten is twelve, so 1.2.',
     origin: 'Benny’s own rule. He used it every time and explained it calmly. On paper it only ever showed up as wrong answers.',
     sources: ['erlwanger'],
-    seen: 'Benny gave the researcher twelve conversions in 1973. This one rule reproduces all twelve.',
+    seen: 'Twelve of Benny’s conversions were printed in 1973. This one rule reproduces them all.',
     answer(p) {
       if (p.t !== 'toDecimal') return null;
       const s = p.n + p.d;

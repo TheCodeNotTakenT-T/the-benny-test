@@ -3,15 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Mutation testing for maths quizzes: find the wrong ideas that still get full marks.",
+  "description": "Mutation testing for math quizzes: find the wrong ideas that still get full marks, and fix the numbers that hide them.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "research": "tsx research/run-all.ts"
+    "research": "tsx research/run-all.ts && tsx research/class.ts"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

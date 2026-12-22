@@ -3,10 +3,12 @@ import { readAnswer } from '../../engine/src/answer.ts';
 import { rng } from '../../engine/src/generate.ts';
 import { type Diagnosis, type Finding, diagnose } from '../../engine/src/infer.ts';
 import { rule } from '../../engine/src/library.ts';
-import { type Line, parseLine } from '../../engine/src/parse.ts';
+import { type Line, parse, parseLine } from '../../engine/src/parse.ts';
 import { type Problem, prompt, solve } from '../../engine/src/problem.ts';
+import { repair } from '../../engine/src/repair.ts';
 import { type Rule, run } from '../../engine/src/rules/types.ts';
 import type { Evidence } from '../../engine/src/synth.ts';
+import { DEMO } from './presets.ts';
 
 export interface Pupil {
   readonly name: string;
@@ -103,4 +105,25 @@ export function sampleClass(quiz: readonly Problem[]): string {
       return SLIPS[name] === i ? text.replace(/\d$/, (x) => String((Number(x) + 1 + Math.floor(luck() * 3)) % 10)) : text;
     })].join('\t');
   return [['Student', ...quiz.map(prompt)].join('\t'), ...PUPILS.map(row)].join('\n');
+}
+
+export interface Outcome {
+  readonly groups: readonly { readonly idea: string; readonly voice: string; readonly names: readonly string[] }[];
+  /** Students the results say nothing about. `unseen` ones do hold a wrong idea. */
+  readonly quiet: readonly { readonly name: string; readonly unseen: boolean }[];
+}
+
+/** What a teacher would learn about the made-up class from the sample quiz, before and after it's fixed. */
+export function compareClass(): { readonly before: Outcome; readonly after: Outcome } {
+  const quiz = DEMO.map((q) => parse(q));
+  const outcome = (problems: readonly Problem[]): Outcome => {
+    const c = readClass(sampleClass(problems));
+    const found = groups(c.pupils.map((p) => readPupil(c, p)));
+    const named = new Set(found.flatMap((g) => g.names));
+    return {
+      groups: found.map((g) => ({ idea: g.finding.theory.rule!.name, voice: g.finding.theory.rule!.voice, names: g.names })),
+      quiet: PUPILS.filter(([name]) => !named.has(name)).map(([name, id]) => ({ name, unseen: id !== null })),
+    };
+  };
+  return { before: outcome(quiz), after: outcome(repair(quiz).after.problems) };
 }
