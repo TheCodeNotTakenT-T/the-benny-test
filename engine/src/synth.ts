@@ -21,8 +21,14 @@ export interface Evidence {
 /** A rule the search came up with. */
 export interface Found {
   readonly says: string;
-  /** Length of the rule, in rough bits. Shorter explanations are likelier. */
+  /**
+   * How surprising the rule is, in bits: its length, plus the size of the
+   * search it came from. Trying ten thousand rules and finding one that fits
+   * two answers means very little, and this is what says so.
+   */
   readonly cost: number;
+  /** How many different rules were tried to find it. */
+  readonly tried: number;
   readonly answer: (p: Problem) => Answer | null;
   /** The working, line by line, for one question. */
   readonly steps: (p: Problem) => string[];
@@ -319,6 +325,26 @@ export function familyOf(p: Problem): Family {
 
 // ── The searches, one per shape of answer ───────────────────────────────────
 
+type Draft = Omit<Found, 'tried'>;
+
+/** The rules that fit, and how big a space they were picked from. */
+interface Search {
+  readonly rules: readonly Draft[];
+  /** Total weight, 2^-cost, of every rule in the space. */
+  readonly weight: number;
+  readonly tried: number;
+}
+
+const NOTHING: Search = { rules: [], weight: 0, tried: 0 };
+const weightOf = (costs: readonly number[]): number => costs.reduce((a, c) => a + 2 ** -c, 0);
+
+/** For a hand-written list of ideas: keep the ones that fit. */
+const sift = (all: readonly Draft[], ev0: readonly Evidence[]): Search => ({
+  rules: all.filter((f) => fits(f, ev0) >= enough(ev0.length)),
+  weight: weightOf(all.map((f) => f.cost)),
+  tried: all.length,
+});
+
 const silent = <T>(f: () => T): T | null => {
   try {
     return f();
@@ -331,16 +357,16 @@ const silent = <T>(f: () => T): T | null => {
 /** How many answers a rule may miss and still be worth listing. */
 const enough = (n: number): number => Math.max(Math.min(2, n), Math.ceil(n * 0.6));
 
-function numberRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Found[] {
+function numberRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Search {
   const read = (p: Problem): readonly number[] | null => fam.read(p);
   const rows = [...ev0.map((e) => read(e.problem)), ...probes.map(read)];
-  if (rows.some((r) => !r || r.length !== fam.parts.length)) return [];
+  if (rows.some((r) => !r || r.length !== fam.parts.length)) return NOTHING;
   const want = ev0.map((e) => (e.wrote.answer.value ? Q.toNumber(e.wrote.answer.value) : NaN));
   const signed = fam.id.startsWith('negatives');
   const isPercent = fam.id.startsWith('percent');
   const ops: Op2[] = fam.id === 'powers' ? ['+', '-', '×', 'pow', 'join'] : ['+', '-', 'gap', '×', '÷', 'join'];
   const cands = enumerate(rows as number[][], fam.parts, ops, isPercent ? [1, 2, 10, 100] : [1, 2, 10], 3);
-  const out: Found[] = [];
+  const out: Draft[] = [];
   for (const sign of signed ? [1, -1] : [1]) {
     for (const c of cands) {
       const hits = want.filter((w, i) => same(w, sign * c.out[i]!)).length;
@@ -360,12 +386,13 @@ function numberRules(fam: Family, ev0: readonly Evidence[], probes: readonly Pro
       });
     }
   }
-  return out;
+  const weight = weightOf(cands.map((c) => c.cost));
+  return { rules: out, weight: signed ? weight * 1.5 : weight, tried: cands.length * (signed ? 2 : 1) };
 }
 
-function fractionRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Found[] {
+function fractionRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Search {
   const rows = [...ev0.map((e) => fam.read(e.problem)), ...probes.map(fam.read)];
-  if (rows.some((r) => !r || r.length !== fam.parts.length)) return [];
+  if (rows.some((r) => !r || r.length !== fam.parts.length)) return NOTHING;
   const forms = ev0.map((e) => (e.wrote.lit ? asFrac(e.wrote.lit) : null));
   const wide = fam.parts.length === 4;
   const cands = enumerate(rows as number[][], fam.parts, wide ? ['+', '-', 'gap', '×', 'lcm', 'max'] : ['+', '-', 'gap', '×', 'join'], wide ? [1, 2] : [1, 2], 2);
@@ -381,8 +408,8 @@ function fractionRules(fam: Family, ev0: readonly Evidence[], probes: readonly P
       .filter((m) => m.hit.filter(Boolean).length >= need)
       .sort((a, b) => a.cost - b.cost)
       .slice(0, 24);
-  const out: Found[] = [];
-  const build = (t: Cand, b: Cand, cost: number): Found => ({
+  const out: Draft[] = [];
+  const build = (t: Cand, b: Cand, cost: number): Draft => ({
     says: `Top: ${verb(t.ex, fam.parts)}. Bottom: ${verb(b.ex, fam.parts)}.`,
     cost,
     answer: (p) => {
@@ -402,7 +429,9 @@ function fractionRules(fam: Family, ev0: readonly Evidence[], probes: readonly P
   const tops = matching((f) => f.n, 'top');
   const bottoms = matching((f) => f.d, 'bottom');
   for (const t of tops) for (const b of bottoms) if (t.hit.filter((h, i) => h && b.hit[i]).length >= need) out.push(build(t.c, b.c, t.cost + b.cost));
-  if (out.length) return out;
+  const weight = weightOf(cands.map((c) => lean(c, 'top'))) * weightOf(cands.map((c) => lean(c, 'bottom')));
+  const tried = cands.length ** 2;
+  if (out.length) return { rules: out, weight, tried };
   // Perhaps the student tidied up afterwards. Compare by size instead.
   const vals = ev0.map((e) => (e.wrote.answer.value ? Q.toNumber(e.wrote.answer.value) : NaN));
   const small = cands.filter((c) => c.cost < 5);
@@ -411,7 +440,7 @@ function fractionRules(fam: Family, ev0: readonly Evidence[], probes: readonly P
     const hits = vals.filter((v, i) => b.out[i]! > 0 && same(v, t.out[i]! / b.out[i]!)).length;
     if (hits >= need) out.push(build(t, b, lean(t, 'top') + lean(b, 'bottom') + 1));
   }
-  return out;
+  return { rules: out, weight, tried };
 }
 
 interface PlaceRule {
@@ -428,7 +457,7 @@ const TWO: PlaceRule = { says: 'gives it two decimal places', cost: 2, places: (
 const decimalAt = (digits: number, places: number): Answer => num(Q.q(digits, 10 ** places), Q.placePoint(digits, places));
 
 /** Fraction to decimal: some digits, and somewhere to put the point. */
-function pointRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Found[] {
+function pointRules(fam: Family, ev0: readonly Evidence[], probes: readonly Problem[]): Search {
   const rows = [...ev0.map((e) => fam.read(e.problem)), ...probes.map(fam.read)] as number[][];
   const cands = enumerate(rows, fam.parts, ['+', '-', 'gap', '×', 'join', 'max', 'min'], [1, 2], 2);
   const bottom = (p: Problem): number => (p.t === 'toDecimal' ? String(p.d).length : 1);
@@ -437,7 +466,7 @@ function pointRules(fam: Family, ev0: readonly Evidence[], probes: readonly Prob
     { says: 'gives it as many decimal places as the bottom number has digits', cost: 2, places: (_, p) => bottom(p) },
     { says: 'gives it one fewer decimal place than the bottom number has digits', cost: 3, places: (_, p) => Math.max(1, bottom(p) - 1) },
   ];
-  const out: Found[] = [];
+  const out: Draft[] = [];
   for (const c of cands) {
     for (const r of rules) {
       const hits = ev0.filter((e, i) => {
@@ -464,14 +493,14 @@ function pointRules(fam: Family, ev0: readonly Evidence[], probes: readonly Prob
       });
     }
   }
-  return out;
+  return { rules: out, weight: weightOf(cands.map((c) => c.cost)) * weightOf(rules.map((r) => r.cost)), tried: cands.length * rules.length };
 }
 
 const sumOf = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0);
 const folded = (op: Op, xs: readonly number[]): Q.Q => xs.slice(1).reduce((a, x) => applyOp(op, a, Q.q(x)), Q.q(xs[0]!));
 
 /** Decimal arithmetic: what happens to the digits, and what happens to the point. */
-function decimalRules(ev0: readonly Evidence[]): Found[] {
+function decimalRules(ev0: readonly Evidence[]): Search {
   const lits = (p: Problem): readonly Lit[] => (p.t === 'arith' ? p.xs : []);
   const op = (p: Problem): Op => (p.t === 'arith' ? p.op : '+');
   const places: PlaceRule[] = [
@@ -487,7 +516,7 @@ function decimalRules(ev0: readonly Evidence[]): Found[] {
       if (v.d !== 1) throw new Q.NotExact('synth');
       return v.n;
     });
-  const out: Found[] = places.map((r) => ({
+  const out: Draft[] = places.map((r) => ({
     says: `Works it out as if the points weren’t there, then ${r.says}.`,
     cost: 2 + r.cost,
     answer: (p) => {
@@ -522,15 +551,15 @@ function decimalRules(ev0: readonly Evidence[]): Found[] {
       return h ? [`Before the point: ${lits(p).map(wholePart).join(` ${op(p)} `)} = ${h[0]}`, `After the point: ${lits(p).map(after).join(` ${op(p)} `)} = ${h[1]}`] : [];
     },
   });
-  return out.filter((f) => fits(f, ev0) >= enough(ev0.length));
+  return sift(out, ev0);
 }
 
-const fits = (f: Pick<Found, 'answer'>, ev0: readonly Evidence[]): number => ev0.filter((e) => f.answer(e.problem)?.key === e.wrote.answer.key).length;
+const fits = (f: Pick<Draft, 'answer'>, ev0: readonly Evidence[]): number => ev0.filter((e) => f.answer(e.problem)?.key === e.wrote.answer.key).length;
 
 const cols = (v: number): number[] => String(v).split('').reverse().map(Number);
 
 /** Whole-number column work: one idea per column, then a way of writing it down. */
-function columnRules(ev0: readonly Evidence[]): Found[] {
+function columnRules(ev0: readonly Evidence[]): Search {
   const ideas: { says: string; cost: number; ops: string; f: (x: number, y: number) => number }[] = [
     { says: 'adds each column', cost: 1, ops: '+', f: (x, y) => x + y },
     { says: 'adds each column and keeps only the last digit', cost: 1.6, ops: '+', f: (x, y) => (x + y) % 10 },
@@ -549,7 +578,7 @@ function columnRules(ev0: readonly Evidence[]): Found[] {
     const [a, b] = p.xs;
     return a?.k === 'int' && b?.k === 'int' && a.v >= 0 && b.v >= 0 && Math.max(a.v, b.v) >= 10 ? [a.v, b.v, p.op] : null;
   };
-  const out: Found[] = [];
+  const out: Draft[] = [];
   for (const c of ideas) {
     for (const full of [true, false]) {
       const totals = (p: Problem): number[] | null => {
@@ -567,11 +596,11 @@ function columnRules(ev0: readonly Evidence[]): Found[] {
       });
     }
   }
-  return out.filter((f) => fits(f, ev0) >= enough(ev0.length));
+  return sift(out, ev0);
 }
 
 /** Comparing: which feature of the number does the student go by? */
-function choiceRules(ev0: readonly Evidence[]): Found[] {
+function choiceRules(ev0: readonly Evidence[]): Search {
   const kind = familyOf(ev0[0]!.problem).id;
   const f = (l: Lit): { n: number; d: number } => asFrac(l) ?? { n: 0, d: 1 };
   const features: { more: string; less: string; cost: number; get: (l: Lit) => number; unit: (v: number) => string; tie?: 'same' }[] =
@@ -594,7 +623,7 @@ function choiceRules(ev0: readonly Evidence[]): Found[] {
           ]
         : [{ more: 'the number without its sign is bigger', less: 'the number without its sign is smaller', cost: 1, get: (l) => Math.abs(value(l).n), unit: (v) => `${v} without its sign` }];
   const thing = kind === 'compare fractions' ? 'fraction' : kind === 'compare decimals' ? 'decimal' : 'number';
-  const out: Found[] = [];
+  const out: Draft[] = [];
   for (const ft of features) {
     for (const dir of [1, -1]) {
       out.push({
@@ -613,11 +642,11 @@ function choiceRules(ev0: readonly Evidence[]): Found[] {
       });
     }
   }
-  return out.filter((x) => fits(x, ev0) >= enough(ev0.length));
+  return sift(out, ev0);
 }
 
 /** Order of operations: which step does the student think comes first? */
-function orderRules(ev0: readonly Evidence[]): Found[] {
+function orderRules(ev0: readonly Evidence[]): Search {
   type Rank = Record<Op | '^', number>;
   const S: Rank = STANDARD;
   const beliefs: { says: string; cost: number; rank: Rank; brackets?: boolean; fromRight?: boolean }[] = [
@@ -632,8 +661,8 @@ function orderRules(ev0: readonly Evidence[]): Found[] {
     { says: 'Reads past the parentheses, then follows the usual order.', cost: 1.6, rank: S, brackets: false },
     { says: 'Reads past the parentheses and works from left to right.', cost: 3.4, rank: { ...S, '×': 1, '÷': 1 }, brackets: false },
   ];
-  return beliefs
-    .map((b): Found => ({
+  const all = beliefs
+    .map((b): Draft => ({
       says: b.says,
       cost: 1.6 + b.cost,
       answer: (p) => (p.t === 'expr' ? silent(() => num(evalWith(p.e, (o) => b.rank[o], b.brackets ?? true, b.fromRight ?? false))) : null),
@@ -642,8 +671,8 @@ function orderRules(ev0: readonly Evidence[]): Found[] {
         if (p.t === 'expr') silent(() => evalWith(p.e, (o) => b.rank[o], b.brackets ?? true, b.fromRight ?? false, log));
         return log;
       },
-    }))
-    .filter((f) => fits(f, ev0) >= enough(ev0.length));
+    }));
+  return sift(all, ev0);
 }
 
 /**
@@ -656,14 +685,20 @@ export function synthesise(ev0: readonly Evidence[], probes: readonly Problem[])
   const fam = familyOf(ev0[0]!.problem);
   const p = ev0[0]!.problem;
   const near = probes.filter((x) => familyOf(x).id === fam.id);
-  let found: Found[];
-  if (fam.id === 'decimals') found = decimalRules(ev0);
-  else if (fam.id === 'order') found = orderRules(ev0);
-  else if (p.t === 'compare') found = choiceRules(ev0);
-  else if (p.t === 'toDecimal') found = pointRules(fam, ev0, near);
-  else if (p.t === 'simplify' || fam.id.startsWith('fractions')) found = fractionRules(fam, ev0, near);
-  else if (fam.id.startsWith('whole')) found = [...columnRules(ev0), ...numberRules(fam, ev0, near)];
-  else if (fam.parts.length) found = numberRules(fam, ev0, near);
-  else found = [];
-  return found.filter((f) => fits(f, ev0) >= enough(ev0.length)).sort((a, b) => a.cost - b.cost);
+  let searches: Search[];
+  if (fam.id === 'decimals') searches = [decimalRules(ev0)];
+  else if (fam.id === 'order') searches = [orderRules(ev0)];
+  else if (p.t === 'compare') searches = [choiceRules(ev0)];
+  else if (p.t === 'toDecimal') searches = [pointRules(fam, ev0, near)];
+  else if (p.t === 'simplify' || fam.id.startsWith('fractions')) searches = [fractionRules(fam, ev0, near)];
+  else if (fam.id.startsWith('whole')) searches = [columnRules(ev0), numberRules(fam, ev0, near)];
+  else if (fam.parts.length) searches = [numberRules(fam, ev0, near)];
+  else searches = [];
+  const space = Math.log2(searches.reduce((a, x) => a + x.weight, 0) || 1);
+  const tried = searches.reduce((a, x) => a + x.tried, 0);
+  return searches
+    .flatMap((x) => x.rules)
+    .filter((f) => fits(f, ev0) >= enough(ev0.length))
+    .map((f) => ({ ...f, cost: f.cost + Math.max(0, space), tried }))
+    .sort((a, b) => a.cost - b.cost);
 }

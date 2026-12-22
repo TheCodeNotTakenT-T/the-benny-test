@@ -107,6 +107,19 @@ describe('diagnosis', () => {
     expect(diagnose(paper([['20% of 60', '26']])).findings).toEqual([]);
   });
 
+  // The first run on held-out data announced a rule for the top and another for
+  // the bottom, found among thousands, on the strength of two answers.
+  it('does not mistake a coincidence for a rule', () => {
+    const d = diagnose(paper([['6/10 ÷ 2/4', '3/2'], ['7/5 ÷ 3/2', '2/2']]));
+    expect(d.findings.filter((f) => !f.theory.rule)).toEqual([]);
+  });
+
+  it('counts how many rules it tried', () => {
+    const f = diagnose(CONVERSIONS, { rules: [] }).findings[0]!.theory.found!;
+    expect(f.tried).toBeGreaterThan(100);
+    expect(f.cost).toBeGreaterThan(5);
+  });
+
   it('asks a question that splits theories that agree so far', () => {
     const d = diagnose(paper([['52 - 27', '35'], ['63 - 48', '25']]));
     const f = d.findings[0]!;
