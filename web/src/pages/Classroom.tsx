@@ -69,11 +69,11 @@ export function Classroom() {
             <textarea id="table" className="table-in" value={own} placeholder={HINT} rows={7} wrap="off" spellCheck={false} onChange={(e) => setOwn(e.target.value)} />
           </div>
         ) : (
-          <p className="small soft">These 24 students are made up, and so are their answers. They sit <Link to="/">the quiz on the front page</Link>, {which === 'before' ? 'exactly as it was written' : 'after we changed it'}.</p>
+          <p className="small soft">These 24 students are made up, and so are their answers. They took <Link to="/">the quiz on the front page</Link>, {which === 'before' ? 'exactly as it was written' : 'after we changed it'}.</p>
         )}
         {unread.length > 0 && <p className="unread">{count(unread.length, 'question')} left out: {list(unread.map((l) => `“${l.raw.trim()}”`))}</p>}
       </div>
-      {c.pupils.length > 0 && problems.length > 0 && (reads ? <Results reads={reads} problems={problems} /> : <p className="band-s lede soft">Reading {c.pupils.length} papers…</p>)}
+      {c.pupils.length > 0 && problems.length > 0 && (reads ? <Results reads={reads} problems={problems} /> : <p className="band-s lede soft">Reading {c.pupils.length} students’ answers…</p>)}
     </div>
   );
 }

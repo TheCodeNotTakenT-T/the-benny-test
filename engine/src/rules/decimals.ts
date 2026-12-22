@@ -110,9 +110,9 @@ export const decimalRules: Rule[] = [
     topic: 'decimals',
     name: 'Counts up the decimal places',
     voice: 'One place and one place makes two places. So .3 plus .4 is .07.',
-    origin: 'This is the correct rule for multiplying. Benny used it for everything, and his multiplication marks told him it worked.',
+    origin: 'This is the correct rule for multiplying. Benny used it for everything, and his multiplication scores told him it worked.',
     sources: ['erlwanger'],
-    seen: 'Benny, aged 12, was getting good marks when he explained this rule to the researcher who wrote about him in 1973.',
+    seen: 'Benny, aged 12, was doing well in math when he explained this rule to the researcher who wrote about him in 1973.',
     answer(p) {
       const a = decArith(p, '+-×');
       if (!a) return null;

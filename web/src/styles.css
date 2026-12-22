@@ -125,11 +125,11 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 @keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -4% -10% 0); } }
 
 /* ── The answer sheet ───────────────────────────────────────────────────── */
-.sheet-scroll { overflow-x: auto; --cell: 29px; --end: 88px; }
+.sheet-scroll { position: relative; overflow-x: auto; --cell: 29px; --end: 112px; }
 .sheet-many .sheet-scroll { --cell: 21px; }
 .sheet .col-cell { width: var(--cell); }
 .sheet .col-end { width: var(--end); }
-.sheet { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: calc(276px + var(--n) * var(--cell)); font-size: 15px; line-height: 1.25; font-stretch: 92%; }
+.sheet { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: calc(var(--idea, 276px) + var(--n) * var(--cell)); font-size: 15px; line-height: 1.25; font-stretch: 92%; }
 .sheet th, .sheet td { padding: 0; font-weight: 500; }
 .sheet thead th { height: 30px; font-size: 13.5px; color: var(--form-text); font-variant-numeric: tabular-nums; vertical-align: middle; }
 .sheet thead .pointed { color: #fff; background: var(--form-text); border-radius: 4px 4px 0 0; }
@@ -170,6 +170,14 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
   .check { grid-template-columns: minmax(0, 1fr); }
   .sheet-first { order: -1; }
 }
+@media (max-width: 620px) {
+  .sheet-scroll { --cell: 19px; --idea: 150px; }
+  .sheet { font-size: 14px; font-stretch: 86%; }
+  .sheet .sheet-end, .sheet .col-end { display: none; }
+  .sheet thead th { font-size: 12px; }
+  .sheet .bubble { width: 16px; height: 12px; }
+  .sheet .sheet-idea button { padding-inline: 8px 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -194,7 +202,7 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 .note { margin-top: 26px; }
 
 .benny { background: var(--form-tint); padding-block: clamp(48px, 5.5vw, 76px); }
-.benny-work { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; font-size: clamp(27px, 2.7vw, 37px); line-height: 1.35; }
+.benny-work { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; font-size: clamp(27px, 2.32vw, 33px); line-height: 1.35; }
 .benny-work .tick, .benny-work .cross { margin-left: 0.1em; }
 .benny-text { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 5fr); gap: 24px clamp(28px, 4vw, 60px); margin-top: clamp(34px, 4vw, 56px); }
 .benny-text > div { display: grid; gap: 14px; align-content: start; }
@@ -224,6 +232,7 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 .changes-q s::after, .was::after { content: ''; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 1.5px solid currentColor; }
 .changes .off .changes-q .math:last-child, .changes .off mark { opacity: 0.45; background: none; }
 .changes .off .changes-why { visibility: hidden; }
+.changes-more { margin-top: 16px; font-size: 16px; max-width: 86ch; }
 
 @media (max-width: 900px) {
   .benny-text, .sides, .checked { grid-template-columns: minmax(0, 1fr); }
@@ -268,6 +277,7 @@ textarea::placeholder { color: #9a9ca6; }
   .key thead { display: none; }
   .key tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #f6e3ea; padding: 10px 0; }
   .key th, .key td { border: 0; padding: 0; white-space: normal !important; width: auto; }
+  .key tbody th, .key tbody .key-right { width: auto; }
   .key-right { padding-right: 0 !important; }
   .key td:last-child { grid-column: 1 / -1; padding: 8px 0 0 28px; }
 }
@@ -278,11 +288,17 @@ textarea::placeholder { color: #9a9ca6; }
   .no-print, .top, .foot, .skip { display: none !important; }
   .page, .band-s { padding: 0; margin: 0; }
   .print-quiz { display: block; counter-reset: q; font-size: 17pt; break-after: page; }
-  .print-quiz::before { content: 'Name ______________________________     Date ______________'; display: block; font: 12pt var(--sans); margin-bottom: 24pt; }
+  .print-quiz::before { content: 'Name ______________________________     Date ______________'; display: block; font: 12pt var(--sans); white-space: pre; margin-bottom: 24pt; }
   .print-quiz li { counter-increment: q; padding: 13pt 0 13pt 34pt; position: relative; }
   .print-quiz li::before { content: counter(q) '.'; position: absolute; left: 0; }
   .split, .key h2 { margin: 0 0 10pt; }
   .key tr { break-inside: avoid; }
+  .key th, .key td { padding-block: 4.5pt; }
+  .key tbody th, .key-right, .key .hand { font-size: 13pt; }
+  .key li { font-size: 10.5pt; grid-template-columns: 58pt minmax(0, 1fr); }
+  .key li + li { margin-top: 1pt; }
+  .key-miss { font-size: 10pt; }
+  .key th, .key td { border-color: #b9bac2 !important; }
 }
 
 /* ── Reading one student ────────────────────────────────────────────────── */
@@ -333,6 +349,13 @@ textarea::placeholder { color: #9a9ca6; }
   .reading { grid-template-columns: minmax(0, 1fr); }
   .answers-x { opacity: 1; }
 }
+@media (max-width: 620px) {
+  .answers-head { grid-template-columns: minmax(0, 1fr) 146px; }
+  .answers li { grid-template-columns: minmax(0, 1fr) 90px 28px 28px; }
+  .answers input:not([type]) { padding-inline: 6px; }
+  .answers-q { font-size: 17px; }
+  .answers-a { font-size: 19px; }
+}
 
 /* ── Reading a class ────────────────────────────────────────────────────── */
 .table-in { font: 400 15px/1.6 var(--sans); tab-size: 18; white-space: pre; overflow-x: auto; }
@@ -382,8 +405,13 @@ textarea::placeholder { color: #9a9ca6; }
 .bubbles .bubble { flex: none; }
 .bubbles-small { gap: 5px 4px; }
 .bubbles-small .bubble { width: 18px; height: 12px; border-width: 1.5px; }
+.tip-rows span { display: block; white-space: nowrap; }
+.tip-under { transform: translate(-50%, 12px); }
 .bubble[data-tip]:hover { outline: 2px solid var(--pen); outline-offset: 1px; }
 .fig-key { grid-auto-flow: column; justify-content: start; gap: 6px 26px; }
+.shown { display: grid; gap: 12px; }
+.shown + .shown { margin-top: 10px; }
+.shown .math { font-size: 20px; }
 .strip { display: grid; grid-template-columns: 58px minmax(0, 1fr) 84px; gap: 6px 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #f6e3ea; }
 .strip:first-child { border-top: 2px solid var(--form-line); }
 .strip dt { font-weight: 650; }
@@ -429,7 +457,7 @@ textarea::placeholder { color: #9a9ca6; }
 
 .numbers { font-size: 15px; }
 .numbers summary { cursor: pointer; width: fit-content; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.numbers-in { overflow-x: auto; margin-top: 12px; }
+.numbers-in { position: relative; overflow-x: auto; margin-top: 12px; }
 .numbers table { border-collapse: collapse; width: 100%; }
 .numbers th, .numbers td { text-align: left; font-weight: 400; padding: 6px 16px 6px 0; border-bottom: 1px solid #f6e3ea; vertical-align: top; font-variant-numeric: tabular-nums; }
 .numbers thead th { font-size: 13.5px; color: var(--form-text); }

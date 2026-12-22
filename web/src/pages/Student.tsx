@@ -27,7 +27,7 @@ const OWN = 'own';
 function check({ q, a }: Item): { evidence: Evidence | null; right: boolean; why: string | null } {
   if (!q.trim()) return { evidence: null, right: false, why: null };
   const { problem, why } = parseLine(q);
-  if (!problem) return { evidence: null, right: false, why: why ?? 'This tool can’t mark that yet' };
+  if (!problem) return { evidence: null, right: false, why: why ?? 'This tool can’t grade that yet' };
   if (!a.trim()) return { evidence: null, right: false, why: null };
   const wrote = readAnswer(problem, a);
   if (!wrote) return { evidence: null, right: false, why: 'That answer isn’t a number this can read' };

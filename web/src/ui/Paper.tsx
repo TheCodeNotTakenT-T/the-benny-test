@@ -31,7 +31,7 @@ export function Paper({ quiz, student, was, point, onPoint }: {
       <dl className="paper-head">
         <div>
           <dt>Student</dt>
-          <dd>{student ? student.rule.name : 'Pick a row to see a paper'}</dd>
+          <dd>{student ? student.rule.name : 'Pick a row to see their answers'}</dd>
         </div>
         <div className="paper-score">
           <dt>Score</dt>

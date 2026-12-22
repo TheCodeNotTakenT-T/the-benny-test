@@ -16,7 +16,7 @@ const PRESETS: { id: string; name: string; text: string; about?: string; credit?
     id: year,
     name: `England ${year}`,
     text: questions.join('\n'),
-    about: `The arithmetic paper that ten and eleven year olds across England sat in ${year}.`,
+    about: `The arithmetic test that ten and eleven year olds across England took in ${year}.`,
     credit: NATIONAL_CREDIT.text,
   })),
   { id: 'own', name: 'Paste your own', text: '' },
@@ -78,7 +78,7 @@ export function Quiz() {
     <div className="wrap page">
       <div className="page-head no-print">
         <h1>Check a quiz</h1>
-        <p className="lede">Find the wrong ideas that would get full marks on it, then change as few numbers as possible so they don’t.</p>
+        <p className="lede">Find the wrong ideas that would get a perfect score on it, then change as few numbers as possible so they don’t.</p>
         <fieldset className="choice">
           <legend className="sr">Which quiz</legend>
           {PRESETS.map((p) => (
@@ -96,7 +96,7 @@ export function Quiz() {
         )}
         {unread.length > 0 && (
           <div className="unread">
-            <p><strong>{unread.length === 1 ? 'One line is' : `${unread.length} lines are`} left out,</strong> because this tool only counts what it can mark for certain.</p>
+            <p><strong>{unread.length === 1 ? 'One line is' : `${unread.length} lines are`} left out,</strong> because this tool only counts what it can grade for certain.</p>
             <ul>{unread.map((l, i) => <li key={i}><q>{l.raw.trim()}</q> <span className="soft">{l.why}</span></li>)}</ul>
           </div>
         )}
@@ -113,7 +113,7 @@ export function Quiz() {
               onLeaveOut={(r) => setOut([...out, r])}
               title={(hidden, all, fixed) =>
                 hidden
-                  ? `${hidden} of ${all} wrong ideas ${hidden === 1 ? 'gets' : 'get'} full marks ${fixed ? 'even now' : 'on this quiz'}.`
+                  ? `${hidden} of ${all} wrong ideas ${hidden === 1 ? 'gets' : 'get'} a perfect score ${fixed ? 'even now' : 'on this quiz'}.`
                   : fixed ? `Now all ${all} wrong ideas get something wrong.` : `All ${all} wrong ideas that come up get something wrong. Nice quiz.`}
             />
             {out.length > 0 && (
@@ -124,6 +124,7 @@ export function Quiz() {
               </p>
             )}
           </section>
+          <ol className="print-quiz">{quiz.map((p, i) => <li key={i}><Typeset line={withEquals(p)} /></li>)}</ol>
           <section className="band-s" id="key">
             <div className="split">
               <div>
@@ -136,7 +137,6 @@ export function Quiz() {
                 <button type="button" className="btn btn-open" onClick={() => copy('link', `${window.location.origin}/quiz#q=${encodeURIComponent(quiz.map(prompt).join('\n'))}`)}>{copied === 'link' ? 'Copied' : 'Copy link'}</button>
               </div>
             </div>
-            <ol className="print-quiz">{quiz.map((p, i) => <li key={i}><Typeset line={withEquals(p)} /></li>)}</ol>
             <Key problems={quiz} rules={rules} />
           </section>
         </>

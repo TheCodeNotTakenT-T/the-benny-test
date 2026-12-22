@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { type Row, audit } from '../../../engine/src/audit.ts';
 import { LIBRARY } from '../../../engine/src/library.ts';
 import { type Problem, prompt } from '../../../engine/src/problem.ts';
-import { type Repair, repair } from '../../../engine/src/repair.ts';
+import { type Goal, type Repair, repair } from '../../../engine/src/repair.ts';
 import type { Rule } from '../../../engine/src/rules/types.ts';
 import { EXAMPLES } from '../../../engine/src/examples.ts';
 import { parse } from '../../../engine/src/parse.ts';
@@ -10,7 +10,7 @@ import { Cross } from './Marks.tsx';
 import { Paper, withEquals } from './Paper.tsx';
 import { Sheet, SheetKey, inOrder } from './Sheet.tsx';
 import { Typeset } from './Typeset.tsx';
-import { count, inWords, list, minus } from './words.ts';
+import { count, inWords, list, lower, minus } from './words.ts';
 
 export interface Checked {
   /** The quiz as it stands, with the changes the teacher has kept. */
@@ -35,6 +35,7 @@ export function Check({ problems, rules = LIBRARY, title, children, onChange, on
 }) {
   const before = useMemo(() => audit(problems, rules), [problems, rules]);
   const [fix, setFix] = useState<Repair | null>(null);
+  const [goal, setGoal] = useState<Goal>('catch');
   const [view, setView] = useState<'before' | 'after'>('before');
   /** Changes the teacher turned down: question numbers, or added questions as text. */
   const [mine, setMine] = useState<ReadonlySet<string>>(new Set());
@@ -42,6 +43,7 @@ export function Check({ problems, rules = LIBRARY, title, children, onChange, on
   const [point, setPoint] = useState<number | null>(null);
 
   useEffect(() => { setFix(null); setView('before'); setMine(new Set()); setPicked(null); }, [problems, rules]);
+  const mend = (g: Goal): void => { setFix(repair(before.problems, g, rules)); setGoal(g); setMine(new Set()); setView('after'); };
 
   const now = useMemo(() => {
     if (!fix) return null;
@@ -82,7 +84,7 @@ export function Check({ problems, rules = LIBRARY, title, children, onChange, on
               <button type="button" aria-pressed={after} onClick={() => setView('after')}>After</button>
             </div>
           ) : (
-            <button type="button" className="btn" disabled={!before.invisible.length} onClick={() => { setFix(repair(before.problems, 'catch', rules)); setView('after'); }}>
+            <button type="button" className="btn" disabled={!before.invisible.length} onClick={() => mend('catch')}>
               Fix the quiz
             </button>
           )}
@@ -106,7 +108,8 @@ export function Check({ problems, rules = LIBRARY, title, children, onChange, on
       <div className={many ? 'check check-many' : 'check'}>
         {many ? <>{sheet}{paper}</> : <>{paper}{sheet}</>}
       </div>
-      {fix && <Changes fix={fix} mine={mine} setMine={setMine} />}
+      {fix && <Changes fix={fix} mine={mine} setMine={setMine} goal={goal} onGoal={mend} />}
+      {before.elsewhere.length > 0 && <Elsewhere rules={before.elsewhere.map((r) => r.rule)} />}
     </div>
   );
 }
@@ -129,7 +132,17 @@ function Voice({ rule, onLeaveOut }: { rule: Rule; onLeaveOut: ((rule: Rule) => 
   );
 }
 
-function Changes({ fix, mine, setMine }: { fix: Repair; mine: ReadonlySet<string>; setMine: (s: ReadonlySet<string>) => void }) {
+/** Ideas this quiz can't be blamed for missing. */
+function Elsewhere({ rules }: { rules: readonly Rule[] }) {
+  return (
+    <p className="small soft note">
+      Not counted, because {rules.length === 1 ? 'it’s' : 'they’re'} right for every question here:{' '}
+      {rules.map((r, i) => <span key={r.id}>{i > 0 && ', '}“{lower(r.name)}”, which goes wrong on <Typeset line={minus(EXAMPLES[r.id]!.shows)} /></span>)}.
+    </p>
+  );
+}
+
+function Changes({ fix, mine, setMine, goal, onGoal }: { fix: Repair; mine: ReadonlySet<string>; setMine: (s: ReadonlySet<string>) => void; goal: Goal; onGoal: (g: Goal) => void }) {
   const flip = (key: string): void => {
     const next = new Set(mine);
     if (!next.delete(key)) next.add(key);
@@ -137,6 +150,7 @@ function Changes({ fix, mine, setMine }: { fix: Repair; mine: ReadonlySet<string
   };
   const kept = fix.edits.filter((e) => !mine.has(String(e.index))).length;
   const extra = fix.added.filter((p) => !mine.has(prompt(p))).length;
+  const twins = fix.after.twins.map((g) => list(g.map((r) => `“${lower(r.rule.name)}”`)));
   return (
     <section className="changes">
       <h3>
@@ -163,14 +177,31 @@ function Changes({ fix, mine, setMine }: { fix: Repair; mine: ReadonlySet<string
             <li key={prompt(p)} className={off ? 'off' : undefined}>
               <span className="changes-no">New</span>
               <span className="changes-q"><mark><Typeset line={prompt(p)} /></mark></span>
-              <span className="changes-why">For ideas that no single change could bring out</span>
+              <span className="changes-why">{shownBy(p, fix)}</span>
               <button type="button" className="link small" onClick={() => flip(prompt(p))}>{off ? 'Add it' : 'Leave it out'}</button>
             </li>
           );
         })}
       </ul>
+      {goal === 'name' ? (
+        <p className="changes-more">
+          {twins.length ? `These still give the same wrong answers as each other: ${twins.join('; ')}. ` : 'Every idea now gives its own set of wrong answers, so you can tell them apart. '}
+          <button type="button" className="link" onClick={() => onGoal('catch')}>Go back to fewer changes</button>
+        </p>
+      ) : twins.length > 0 && (
+        <p className="changes-more">
+          You’d see that something is wrong, but some ideas still give exactly the same wrong answers: {twins.join('; ')}.{' '}
+          <button type="button" className="link" onClick={() => onGoal('name')}>Tell them apart too</button>
+        </p>
+      )}
     </section>
   );
 }
 
-const lower = (s: string): string => (/^[A-Z][a-z]/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s);
+/** Why a question was added: the ideas only it brings out, or the ones it tells apart. */
+function shownBy(p: Problem, fix: Repair): string {
+  const i = fix.after.problems.indexOf(p);
+  const only = fix.after.caught.filter((r) => r.caught === 1 && r.cells[i]?.caught).map((r) => `“${lower(r.rule.name)}”`);
+  if (only.length) return `Shows ${list(only)}`;
+  return fix.before.twins.length > fix.after.twins.length ? 'Tells apart ideas that gave the same answers' : 'For ideas that no single change could bring out';
+}

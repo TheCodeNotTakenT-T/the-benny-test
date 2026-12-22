@@ -122,6 +122,9 @@ export function Asked({ title, steps }: { title: string; steps: readonly Step[] 
   };
   const s = at === null ? null : steps[at]!;
   const end = steps.at(-1)!;
+  // The note goes wherever the lines aren't: under them once they are high, above them before that.
+  const low = s ? Math.min(s.chosen, s.random) : 0;
+  const under = low > 45;
   return (
     <div className="asked">
       <h3>{title}</h3>
@@ -149,8 +152,10 @@ export function Asked({ title, steps }: { title: string; steps: readonly Step[] 
           </svg>
         )}
         {s && at !== null && (
-          <div className="tip" style={{ left: Math.min(Math.max(x(at), 116), w - 116), top: y(Math.max(s.chosen, s.random)) - 4 }}>
-            After {s.answers === 1 ? 'one answer' : `${s.answers} answers`}: {s.chosen}% with its questions, {s.random}% with random ones
+          <div className={under ? 'tip tip-rows tip-under' : 'tip tip-rows'} style={{ left: Math.min(Math.max(x(at) + (under ? 100 : 0), 92), w - 92), top: under ? y(low) : y(62) }}>
+            <span>After {s.answers === 1 ? 'one answer' : `${s.answers} answers`}</span>
+            <span><b>{s.chosen}%</b> with its questions</span>
+            <span><b>{s.random}%</b> with random ones</span>
           </div>
         )}
       </div>

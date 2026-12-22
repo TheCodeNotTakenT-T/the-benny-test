@@ -1,0 +1,2310 @@
+{
+ "rules": 74,
+ "benny": {
+  "conversions": {
+   "given": 12,
+   "explained": 12,
+   "says": "Adds the two numbers, then puts the point after the first digit.",
+   "tried": 252
+  },
+  "fromTwo": {
+   "says": "Adds the two numbers, then puts the point after the first digit.",
+   "predicts": 10,
+   "of": 10
+  },
+  "decimals": {
+   "given": 8,
+   "explained": 8,
+   "hidden": 2,
+   "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the numbers have altogether."
+  }
+ },
+ "demo": {
+  "questions": 10,
+  "caught": 4,
+  "possible": 20,
+  "passBefore": 20,
+  "after": {
+   "caught": 20,
+   "possible": 20,
+   "changed": 10,
+   "added": 1,
+   "pass": 20,
+   "nameable": 16
+  }
+ },
+ "national": {
+  "years": [
+   {
+    "year": "2024",
+    "questions": 36,
+    "read": 35,
+    "agreesWithMarkScheme": 35,
+    "possible": 26,
+    "caught": 21,
+    "pct": 80.8,
+    "hidden": [
+     {
+      "id": "dec-mul-line-up",
+      "where": [
+       "0.7 × 26"
+      ]
+     },
+     {
+      "id": "frac-mul-keep-bottom",
+      "where": [
+       "4/6 × 1/8"
+      ]
+     },
+     {
+      "id": "whole-sub-zero-minus",
+      "where": [
+       "4532 - 19",
+       "9171 - 530",
+       "357 - 89"
+      ]
+     },
+     {
+      "id": "whole-sub-across-zero",
+      "where": [
+       "4532 - 19",
+       "9171 - 530",
+       "357 - 89"
+      ]
+     },
+     {
+      "id": "whole-div-skip-zero",
+      "where": [
+       "72 ÷ 3",
+       "6600 ÷ 6",
+       "640 ÷ 8",
+       "561 ÷ 3",
+       "630 ÷ 7",
+       "986 ÷ 34",
+       "4234 ÷ 73"
+      ]
+     }
+    ],
+    "afterRepair": {
+     "caught": 26,
+     "possible": 26,
+     "changed": [
+      [
+       "4532 - 19",
+       "4530 - 19"
+      ],
+      [
+       "6600 ÷ 6",
+       "6606 ÷ 6"
+      ],
+      [
+       "357 - 89",
+       "307 - 89"
+      ],
+      [
+       "4/6 × 1/8",
+       "4/8 × 1/8"
+      ]
+     ],
+     "added": [
+      "0.4 × 1.3"
+     ]
+    }
+   },
+   {
+    "year": "2025",
+    "questions": 36,
+    "read": 34,
+    "agreesWithMarkScheme": 34,
+    "possible": 28,
+    "caught": 22,
+    "pct": 78.6,
+    "hidden": [
+     {
+      "id": "dec-mul-line-up",
+      "where": [
+       "3 × 8.9"
+      ]
+     },
+     {
+      "id": "frac-mixed-swap",
+      "where": [
+       "4 3/7 - 1 1/6"
+      ]
+     },
+     {
+      "id": "frac-mul-keep-bottom",
+      "where": [
+       "2/5 × 5/6"
+      ]
+     },
+     {
+      "id": "order-add-before-subtract",
+      "where": [
+       "(5² + 3) - 12 ÷ 4"
+      ]
+     },
+     {
+      "id": "order-ignore-brackets",
+      "where": [
+       "(5² + 3) - 12 ÷ 4"
+      ]
+     },
+     {
+      "id": "whole-div-skip-zero",
+      "where": [
+       "540 ÷ 6",
+       "2000 ÷ 4",
+       "896 ÷ 7",
+       "4104 ÷ 9",
+       "884 ÷ 17",
+       "8190 ÷ 45"
+      ]
+     }
+    ],
+    "afterRepair": {
+     "caught": 28,
+     "possible": 28,
+     "changed": [
+      [
+       "2/5 × 5/6",
+       "2/6 × 5/6"
+      ],
+      [
+       "2000 ÷ 4",
+       "2004 ÷ 4"
+      ],
+      [
+       "4 3/7 - 1 1/6",
+       "4 1/7 - 1 1/6"
+      ]
+     ],
+     "added": [
+      "0.4 × 1.3",
+      "9 - 4 + 2",
+      "2 × (2 + 9)"
+     ]
+    }
+   },
+   {
+    "year": "2026",
+    "questions": 36,
+    "read": 35,
+    "agreesWithMarkScheme": 35,
+    "possible": 29,
+    "caught": 23,
+    "pct": 79.3,
+    "hidden": [
+     {
+      "id": "frac-mul-keep-bottom",
+      "where": [
+       "4/5 × 1/9"
+      ]
+     },
+     {
+      "id": "frac-of-stops-at-one",
+      "where": [
+       "1/2 of 250"
+      ]
+     },
+     {
+      "id": "frac-of-other-part",
+      "where": [
+       "1/2 of 250"
+      ]
+     },
+     {
+      "id": "order-left-to-right",
+      "where": [
+       "80 - 4³"
+      ]
+     },
+     {
+      "id": "dec-mul-line-up",
+      "where": [
+       "4 × 3.78",
+       "0.09 × 24"
+      ]
+     },
+     {
+      "id": "whole-div-skip-zero",
+      "where": [
+       "99 ÷ 9",
+       "350 ÷ 5",
+       "9600 ÷ 6",
+       "72 ÷ 4",
+       "714 ÷ 51",
+       "2176 ÷ 16"
+      ]
+     }
+    ],
+    "afterRepair": {
+     "caught": 29,
+     "possible": 29,
+     "changed": [
+      [
+       "9600 ÷ 6",
+       "9606 ÷ 6"
+      ],
+      [
+       "4/5 × 1/9",
+       "4/5 × 1/5"
+      ],
+      [
+       "1/2 of 250",
+       "1/5 of 250"
+      ]
+     ],
+     "added": [
+      "4/8 of 48",
+      "0.4 × 1.3",
+      "3 + 7 × 4"
+     ]
+    }
+   }
+  ],
+  "everyYear": [
+   "dec-mul-line-up",
+   "frac-mul-keep-bottom",
+   "whole-div-skip-zero"
+  ],
+  "placeValueErrors": {
+   "listed": 6,
+   "reproduced": 6
+  }
+ },
+ "random": {
+  "quizzes": 300,
+  "caughtBefore": 76.8,
+  "caughtAfter": 100,
+  "withAHiddenIdea": 97,
+  "hiddenPerQuiz": 4.04,
+  "changedPerQuiz": 1.55,
+  "addedPerQuiz": 1.82
+ },
+ "falseAlarms": {
+  "papers": 1000,
+  "slips": 0.1,
+  "wrongAnswers": 1016,
+  "takenForAnIdea": 20,
+  "pctOfWrongAnswers": 2,
+  "papersWithAFinding": 1.9
+ },
+ "oneSitting": {
+  "quizzes": 100,
+  "students": 1722,
+  "slips": 0.05,
+  "asWritten": 68.2,
+  "fixed": 90.9,
+  "fixedToTellApart": 94
+ },
+ "rediscovery": {
+  "rules": 74,
+  "sizes": [
+   {
+    "answers": 2,
+    "found": 33
+   },
+   {
+    "answers": 3,
+    "found": 49
+   },
+   {
+    "answers": 4,
+    "found": 49
+   },
+   {
+    "answers": 6,
+    "found": 51
+   }
+  ],
+  "detail": [
+   {
+    "id": "whole-add-no-carry",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds each column."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds each column."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds each column."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds each column."
+     }
+    ]
+   },
+   {
+    "id": "whole-add-drop-carry",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Adds each column and keeps only the last digit."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Adds the two numbers, then takes away 10."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Adds the two numbers, then takes away 10."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Adds the two numbers, then takes away 10."
+     }
+    ]
+   },
+   {
+    "id": "whole-sub-smaller-from-larger",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes the smaller digit from the larger in each column."
+     }
+    ]
+   },
+   {
+    "id": "whole-sub-borrow-keep",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds ten to a column that won’t go, without paying it back."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds ten to a column that won’t go, without paying it back."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds ten to a column that won’t go, without paying it back."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds ten to a column that won’t go, without paying it back."
+     }
+    ]
+   },
+   {
+    "id": "whole-sub-zero-minus",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Takes the smaller digit from the larger in each column."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Takes the smaller digit from the larger in each column."
+     }
+    ]
+   },
+   {
+    "id": "whole-sub-across-zero",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "whole-mul-matching-columns",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Multiplies the first number by 10."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "whole-mul-no-shift",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "whole-div-skip-zero",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "dec-longer-larger",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Reads the decimal part as a whole number"
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Reads the decimal part as a whole number"
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Reads the decimal part as a whole number"
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Reads the decimal part as a whole number"
+     }
+    ]
+   },
+   {
+    "id": "dec-digits-as-whole",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Longer decimals are bigger"
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Longer decimals are bigger"
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Longer decimals are bigger"
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Longer decimals are bigger"
+     }
+    ]
+   },
+   {
+    "id": "dec-shorter-larger",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     }
+    ]
+   },
+   {
+    "id": "dec-whole-beats",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Thinks a decimal is bigger when it has fewer digits after the point."
+     }
+    ]
+   },
+   {
+    "id": "dec-split-at-point",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Treats each side of the point as its own calculation."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Treats each side of the point as its own calculation."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Treats each side of the point as its own calculation."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Treats each side of the point as its own calculation."
+     }
+    ]
+   },
+   {
+    "id": "dec-count-places",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the numbers have altogether."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the numbers have altogether."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the numbers have altogether."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the numbers have altogether."
+     }
+    ]
+   },
+   {
+    "id": "dec-right-align",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Works it out as if the points weren’t there, then puts the point after the first digit."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Works it out as if the points weren’t there, then puts the point after the first digit."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Works it out as if the points weren’t there, then puts the point after the first digit."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Works it out as if the points weren’t there, then puts the point after the first digit."
+     }
+    ]
+   },
+   {
+    "id": "dec-mul-line-up",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the longest number."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the longest number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the longest number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives the answer as many decimal places as the longest number."
+     }
+    ]
+   },
+   {
+    "id": "dec-mul-after-point",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then puts “0.” in front."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then puts “0.” in front."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then puts “0.” in front."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then puts “0.” in front."
+     }
+    ]
+   },
+   {
+    "id": "dec-times-ten-add-zero",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives it two decimal places."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives it two decimal places."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives it two decimal places."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then gives it two decimal places."
+     }
+    ]
+   },
+   {
+    "id": "dec-div-ignore-point",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then leaves the point out."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then leaves the point out."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then leaves the point out."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works it out as if the points weren’t there, then leaves the point out."
+     }
+    ]
+   },
+   {
+    "id": "frac-bigger-bottom",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     }
+    ]
+   },
+   {
+    "id": "frac-bigger-top",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its bottom number is bigger."
+     }
+    ]
+   },
+   {
+    "id": "frac-smaller-numbers",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is smaller."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its bottom number is smaller."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its top number is smaller."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Thinks a fraction is bigger when its top number is smaller."
+     }
+    ]
+   },
+   {
+    "id": "frac-gap",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its top and bottom are closer together."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its top and bottom are closer together."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its top and bottom are closer together."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Thinks a fraction is bigger when its top and bottom are closer together."
+     }
+    ]
+   },
+   {
+    "id": "frac-add-across",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: adds the two bottoms."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: adds the two bottoms."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: adds the two bottoms."
+     }
+    ]
+   },
+   {
+    "id": "frac-common-bottom-only",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: finds a common bottom."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: finds a common bottom."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: adds the two tops. Bottom: finds a common bottom."
+     }
+    ]
+   },
+   {
+    "id": "frac-convert-then-add-both",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Adds tops and adds bottoms"
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Adds tops and adds bottoms"
+     }
+    ]
+   },
+   {
+    "id": "frac-mixed-swap",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Changes the bottoms but not the tops"
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Changes the bottoms but not the tops"
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Changes the bottoms but not the tops"
+     }
+    ]
+   },
+   {
+    "id": "frac-mul-mixed-parts",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "frac-mul-keep-bottom",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Top: doubles the first top. Bottom: copies the first bottom."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Top: doubles the first top. Bottom: copies the first bottom."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Top: multiplies the two tops. Bottom: copies the first bottom."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Top: multiplies the two tops. Bottom: copies the first bottom."
+     }
+    ]
+   },
+   {
+    "id": "frac-times-both",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: multiplies the bottom by the whole number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: multiplies the bottom by the whole number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: multiplies the bottom by the whole number."
+     }
+    ]
+   },
+   {
+    "id": "frac-times-bottom",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: copies the top. Bottom: multiplies the bottom by the whole number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: copies the top. Bottom: multiplies the bottom by the whole number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: copies the top. Bottom: multiplies the bottom by the whole number."
+     }
+    ]
+   },
+   {
+    "id": "frac-div-multiplies",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: copies the bottom."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: copies the bottom."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: multiplies the top by the whole number. Bottom: copies the bottom."
+     }
+    ]
+   },
+   {
+    "id": "frac-div-flips-first",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: multiplies the bottom by the whole number. Bottom: copies the top."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: multiplies the bottom by the whole number. Bottom: copies the top."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: multiplies the bottom by the whole number. Bottom: copies the top."
+     }
+    ]
+   },
+   {
+    "id": "frac-div-flips-then-divides",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Top: copies the bottom. Bottom: multiplies the top by the whole number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Top: copies the bottom. Bottom: multiplies the top by the whole number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Top: copies the bottom. Bottom: multiplies the top by the whole number."
+     }
+    ]
+   },
+   {
+    "id": "frac-of-stops-at-one",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Divides the amount by the bottom."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Divides the amount by the bottom."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Divides the amount by the bottom."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Divides the amount by the bottom."
+     }
+    ]
+   },
+   {
+    "id": "frac-of-other-part",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Finds one part and stops"
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Divides the amount by the bottom."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Divides the amount by the bottom."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Finds one part and stops"
+     }
+    ]
+   },
+   {
+    "id": "frac-equiv-additive",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes the other bottom away from the bottom next to the box, then adds the other top."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes the other bottom away from the bottom next to the box, then adds the other top."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes the other bottom away from the bottom next to the box, then adds the other top."
+     }
+    ]
+   },
+   {
+    "id": "frac-equiv-copy",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Copies the other top."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Copies the other top."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Copies the other top."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the other top."
+     }
+    ]
+   },
+   {
+    "id": "frac-to-dec-side-by-side",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Writes the top and the bottom side by side, then puts “0.” in front."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Writes the top and the bottom side by side, then puts “0.” in front."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Writes the top and the bottom side by side, then puts “0.” in front."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Writes the top and the bottom side by side, then puts “0.” in front."
+     }
+    ]
+   },
+   {
+    "id": "frac-to-dec-top-only",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Copies the top, then puts the point after the first digit."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Copies the top, then puts the point after the first digit."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Copies the top, then puts the point after the first digit."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the top, then puts “0.” in front."
+     }
+    ]
+   },
+   {
+    "id": "frac-to-dec-bottom",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Copies the bottom, then puts the point after the first digit."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Copies the bottom, then puts the point after the first digit."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Copies the bottom, then puts the point after the first digit."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the bottom, then puts “0.” in front."
+     }
+    ]
+   },
+   {
+    "id": "frac-to-dec-benny",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds the two numbers, then puts the point after the first digit."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the two numbers, then puts the point after the first digit."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the two numbers, then puts the point after the first digit."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the two numbers, then puts the point after the first digit."
+     }
+    ]
+   },
+   {
+    "id": "frac-cancel-digits",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "neg-two-make-positive",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Adds the two sizes."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Adds the two sizes."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Adds the two sizes."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Adds the two sizes."
+     }
+    ]
+   },
+   {
+    "id": "neg-sign-later",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": "Takes the second number away from the first number."
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Takes the second number away from the first number."
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": "Takes the second number away from the first number."
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": "Takes the second number away from the first number."
+     }
+    ]
+   },
+   {
+    "id": "neg-swap-to-fit",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Takes the first number away from the second number."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes the first number away from the second number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes the first number away from the second number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes the first number away from the second number."
+     }
+    ]
+   },
+   {
+    "id": "neg-ignore-sign-compare",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Thinks a number is bigger when the number without its sign is bigger."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Thinks a number is bigger when the number without its sign is bigger."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Thinks a number is bigger when the number without its sign is bigger."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Thinks a number is bigger when the number without its sign is bigger."
+     }
+    ]
+   },
+   {
+    "id": "order-left-to-right",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Works from left to right, whatever the signs."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Works from left to right, whatever the signs."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Works from left to right, whatever the signs."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Works from left to right, whatever the signs."
+     }
+    ]
+   },
+   {
+    "id": "order-add-before-subtract",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Always adds first."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Always adds first."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Always adds first."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Always adds first."
+     }
+    ]
+   },
+   {
+    "id": "order-multiply-before-divide",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Always multiplies before dividing."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Always multiplies before dividing."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Always multiplies before dividing."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Always multiplies before dividing."
+     }
+    ]
+   },
+   {
+    "id": "order-ignore-brackets",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Reads past the parentheses, then follows the usual order."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Reads past the parentheses, then follows the usual order."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Reads past the parentheses, then follows the usual order."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Reads past the parentheses, then follows the usual order."
+     }
+    ]
+   },
+   {
+    "id": "order-times-before-power",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "power-as-times",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Multiplies the two numbers."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Multiplies the two numbers."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Multiplies the two numbers."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Multiplies the two numbers."
+     }
+    ]
+   },
+   {
+    "id": "power-swapped",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Multiplies the little number by itself, the big number times over."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Multiplies the little number by itself, the big number times over."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Multiplies the little number by itself, the big number times over."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Multiplies the little number by itself, the big number times over."
+     }
+    ]
+   },
+   {
+    "id": "percent-means-divide",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Divides the amount by the percentage."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Divides the amount by the percentage."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Divides the amount by the percentage."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Divides the amount by the percentage."
+     }
+    ]
+   },
+   {
+    "id": "percent-sign-ignored",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Copies the percentage."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Copies the percentage."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Copies the percentage."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the percentage."
+     }
+    ]
+   },
+   {
+    "id": "percent-change-as-amount",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Takes the percentage away from the amount."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes the percentage away from the amount."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes the percentage away from the amount."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes the percentage away from the amount."
+     }
+    ]
+   },
+   {
+    "id": "percent-change-stops-early",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Divides the percentage by 100, then multiplies by the amount."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Divides the percentage by 100, then multiplies by the amount."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Divides the percentage by 100, then multiplies by the amount."
+     }
+    ]
+   },
+   {
+    "id": "equals-means-answer",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds the first number and the second number."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the first number and the second number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the first number and the second number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the first number and the second number."
+     }
+    ]
+   },
+   {
+    "id": "equals-add-everything",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the first number and the second number, then adds the third number."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the first number and the second number, then adds the third number."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the first number and the second number, then adds the third number."
+     }
+    ]
+   },
+   {
+    "id": "solve-same-operation",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds the two numbers."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the two numbers."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the two numbers."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the two numbers."
+     }
+    ]
+   },
+   {
+    "id": "solve-always-subtract",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Takes the number next to the letter away from the total."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes the number next to the letter away from the total."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes the number next to the letter away from the total."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes the number next to the letter away from the total."
+     }
+    ]
+   },
+   {
+    "id": "solve-letter-as-digit",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Takes (number next to the letter × 10) away from the total."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Takes (number next to the letter × 10) away from the total."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Takes (number next to the letter × 10) away from the total."
+     }
+    ]
+   },
+   {
+    "id": "solve-divide-one-side-first",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Divides the total by the number next to the letter, then takes away the number added."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Divides the total by the number next to the letter, then takes away the number added."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Divides the total by the number next to the letter, then takes away the number added."
+     }
+    ]
+   },
+   {
+    "id": "algebra-squares-each-part",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "algebra-multiplies-first-only",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "algebra-joins-unlike",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 4,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 6,
+      "found": false,
+      "says": null
+     }
+    ]
+   },
+   {
+    "id": "shape-mixes-area-perimeter",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the two sides, then multiplies by 2."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the two sides, then multiplies by 2."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the two sides, then multiplies by 2."
+     }
+    ]
+   },
+   {
+    "id": "shape-adds-two-sides",
+    "from": [
+     {
+      "k": 2,
+      "found": true,
+      "says": "Adds the two sides."
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Adds the two sides."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Adds the two sides."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Adds the two sides."
+     }
+    ]
+   },
+   {
+    "id": "data-median-unsorted",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Copies the middle one as written."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Copies the middle one as written."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the middle one as written."
+     }
+    ]
+   },
+   {
+    "id": "data-mixes-mean-median",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Copies the middle one in order."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Copies the middle one in order."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the middle one in order."
+     }
+    ]
+   },
+   {
+    "id": "data-range-end-minus-start",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": false,
+      "says": "Takes the last in the list away from the biggest."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Finds the difference between the first in the list and the last in the list."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Finds the difference between the first in the list and the last in the list."
+     }
+    ]
+   },
+   {
+    "id": "data-range-is-largest",
+    "from": [
+     {
+      "k": 2,
+      "found": false,
+      "says": null
+     },
+     {
+      "k": 3,
+      "found": true,
+      "says": "Copies the biggest."
+     },
+     {
+      "k": 4,
+      "found": true,
+      "says": "Copies the biggest."
+     },
+     {
+      "k": 6,
+      "found": true,
+      "says": "Copies the biggest."
+     }
+    ]
+   }
+  ]
+ },
+ "asking": {
+  "listed": {
+   "students": 350,
+   "slips": 0.05,
+   "byQuestions": [
+    {
+     "answers": 1,
+     "chosen": 92.9,
+     "random": 92.9
+    },
+    {
+     "answers": 2,
+     "chosen": 100,
+     "random": 97.7
+    },
+    {
+     "answers": 3,
+     "chosen": 100,
+     "random": 99.1
+    },
+    {
+     "answers": 4,
+     "chosen": 100,
+     "random": 99.1
+    },
+    {
+     "answers": 5,
+     "chosen": 100,
+     "random": 99.4
+    },
+    {
+     "answers": 6,
+     "chosen": 100,
+     "random": 99.7
+    },
+    {
+     "answers": 7,
+     "chosen": 100,
+     "random": 99.7
+    }
+   ]
+  },
+  "unlisted": {
+   "students": 350,
+   "slips": 0.05,
+   "byQuestions": [
+    {
+     "answers": 1,
+     "chosen": 2.9,
+     "random": 2.9
+    },
+    {
+     "answers": 2,
+     "chosen": 32.3,
+     "random": 23.7
+    },
+    {
+     "answers": 3,
+     "chosen": 59.1,
+     "random": 48.3
+    },
+    {
+     "answers": 4,
+     "chosen": 66,
+     "random": 54.6
+    },
+    {
+     "answers": 5,
+     "chosen": 65.1,
+     "random": 59.1
+    },
+    {
+     "answers": 6,
+     "chosen": 65.4,
+     "random": 60.6
+    },
+    {
+     "answers": 7,
+     "chosen": 66,
+     "random": 61.1
+    }
+   ]
+  }
+ },
+ "published": {
+  "map": {
+   "rows": 36696,
+   "pairs": 19,
+   "matched": 18,
+   "h1Rows": 4894,
+   "h1Hits": 4350,
+   "h1Pct": 88.9,
+   "blind": [
+    {
+     "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+     "label": "Shorter_is_bigger",
+     "rows": 23,
+     "right": 17,
+     "rightPct": 73.9
+    },
+    {
+     "as": "-8 - (-5)",
+     "label": "Tacking",
+     "rows": 290,
+     "right": 162,
+     "rightPct": 55.9
+    }
+   ],
+   "h3": {
+    "lowestBlind": 55.9,
+    "highestVisible": 22.2
+   },
+   "exploratory": {
+    "rowsShowingAMisconception": 9860,
+    "ofThoseCorrect": 403,
+    "pct": 4.1
+   }
+  },
+  "mae": {
+   "examples": 220,
+   "misconceptions": 55,
+   "readable": 70,
+   "rightAnswerAgrees": 57,
+   "usable": 51,
+   "usableMisconceptions": 18,
+   "libraryHits": 27,
+   "chance": {
+    "pairs": 2538,
+    "hits": 16
+   },
+   "sets": {
+    "tested": 16,
+    "explained": 11
+   }
+  }
+ }
+}

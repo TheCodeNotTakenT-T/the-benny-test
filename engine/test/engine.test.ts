@@ -41,7 +41,7 @@ describe('every rule, over thousands of questions', () => {
 });
 
 describe('audit', () => {
-  it('gives full marks to a student who thinks ² means times 2, if the question is 2²', () => {
+  it('gives a perfect score to a student who thinks ² means times 2, if the question is 2²', () => {
     const a = audit(quiz('2²', '10% of 60'));
     expect(a.invisible.map((r) => r.rule.id)).toContain('power-as-times');
     expect(a.invisible.map((r) => r.rule.id)).toContain('percent-means-divide');

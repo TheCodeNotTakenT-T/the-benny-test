@@ -34,7 +34,7 @@ function Hero() {
           <h1>{right ? 'This answer is right. The thinking isn’t.' : 'Same thinking. Now you can see it.'}</h1>
           <p className="lede">
             {right
-              ? 'This student believes the little 2 means “times 2”. On this question that gives the right answer, so they get the mark and nobody finds out.'
+              ? 'This student believes the little 2 means “times 2”. On this question that gives the right answer, so they get credit and nobody finds out.'
               : 'One number changed, and the wrong idea turned into a wrong answer. That is the whole trick.'}
           </p>
           <fieldset className="choice">
@@ -78,7 +78,7 @@ function Benny() {
             <p>Benny also thought that 2/10 is 1.2, because two and ten is twelve and then you put in a point. He thought 4/11 and 11/4 were the same number. He had made up rules of his own, and they got enough answers right that nobody asked.</p>
           </div>
           <div>
-            <p>Erlwanger worked with him twice a week for eight weeks. Five weeks after that, Benny still said that .3 + .4 is .07.</p>
+            <p>Erlwanger worked with him twice a week for eight weeks. Five weeks after that, Benny still said that <span className="loose">.3 + .4</span> is .07.</p>
             <p><strong>A score couldn’t find Benny. The right question could have.</strong> Give our tool two of his answers and it works out his rule, without having it on a list, and predicts the other {inWords(benny.fromTwo.predicts)}.</p>
             <p className="row"><Link to="/student#benny" className="btn btn-open">Read Benny’s answers</Link></p>
           </div>
@@ -114,7 +114,7 @@ function SameClass() {
       <div className="split">
         <div>
           <h2>Same class, two quizzes</h2>
-          <p>Here are 24 students we made up. They sit the quiz above, and then the fixed one. Paste in a spreadsheet of your own class’s answers and you get the same thing back, with a question to ask each group.</p>
+          <p>Here are 24 students we made up. They take the quiz above, then the fixed one. Paste in a spreadsheet of your own class’s answers and you get the same thing back, with a question to ask each group.</p>
         </div>
         <Link to="/class" className="btn btn-open">Read a class</Link>
       </div>
@@ -137,10 +137,10 @@ function Checked() {
         <p className="row"><Link to="/evidence" className="btn btn-open">See the evidence</Link></p>
       </div>
       <ul>
-        <li><strong>Real students get marks for wrong ideas.</strong> In published data, {real.rows} explanations of (−8) − (−5) showed the same wrong idea. {real.right} of them came with the right answer.</li>
-        <li><strong>Real tests have blind spots.</strong> England’s last three national arithmetic papers each show about {Math.round(share.reduce((a, b) => a + b, 0) / share.length)}% of the wrong ideas that come up on them.</li>
+        <li><strong>Real students get credit for wrong ideas.</strong> In published data, {real.rows} explanations of (−8) − (−5) showed the same wrong idea. {real.right} of them came with the right answer.</li>
+        <li><strong>Real tests have blind spots.</strong> Each of England’s last three national arithmetic tests would show about {Math.round(share.reduce((a, b) => a + b, 0) / share.length)}% of the wrong ideas that come up on it.</li>
         <li><strong>Our rules think like students.</strong> We wrote down what students with each idea would choose, then looked. We were right for {published.map.matched} of {published.map.pairs}.</li>
-        <li><strong>The fix finds more.</strong> With simulated students, one sitting of a random quiz names the student’s idea {Math.round(oneSitting.asWritten)}% of the time. After the fix it’s {Math.round(oneSitting.fixed)}%.</li>
+        <li><strong>The fix finds more.</strong> With simulated students, one random quiz names the student’s idea {Math.round(oneSitting.asWritten)}% of the time. After the fix it’s {Math.round(oneSitting.fixed)}%.</li>
       </ul>
     </section>
   );
@@ -153,10 +153,10 @@ export function Home() {
       <section className="wrap band" id="try">
         <Check
           problems={quiz}
-          title={(hidden, all, fixed) => (fixed ? (hidden ? `${hidden} of ${all} wrong ideas still get full marks.` : `Now all ${all} of them get something wrong.`) : `${hidden} of ${all} wrong ideas get full marks on this quiz.`)}
+          title={(hidden, all, fixed) => (fixed ? (hidden ? `${hidden} of ${all} wrong ideas still get a perfect score.` : `Now all ${all} of them get something wrong.`) : `${hidden} of ${all} wrong ideas get a perfect score on this quiz.`)}
         />
         <p className="small soft note">
-          We picked this quiz’s numbers to be as unhelpful as possible. Real tests do better. England’s national papers catch about four in five. <Link to="/evidence">See how we checked</Link>
+          We picked this quiz’s numbers to be as unhelpful as possible. Real tests do better. England’s national tests catch about four in five. <Link to="/evidence">See how we checked</Link>
         </p>
       </section>
       <Benny />

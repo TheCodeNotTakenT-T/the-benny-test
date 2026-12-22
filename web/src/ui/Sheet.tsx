@@ -65,7 +65,7 @@ export function Sheet({ rows, order, count, picked, onPick, point, onPoint, fres
                   );
                 })}
                 <td className="sheet-end">
-                  {r.caught ? <span className={fresh?.has(id) ? 'now' : undefined}>loses {r.caught}</span> : 'full marks'}
+                  {r.caught ? <span className={fresh?.has(id) ? 'now' : undefined}>loses {r.caught}</span> : 'perfect score'}
                 </td>
               </tr>
             );

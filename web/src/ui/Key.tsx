@@ -5,6 +5,7 @@ import type { Rule } from '../../../engine/src/rules/types.ts';
 import { useMemo } from 'react';
 import { withEquals } from './Paper.tsx';
 import { Typeset } from './Typeset.tsx';
+import { lower } from './words.ts';
 
 export interface Clue {
   readonly wrote: string;
@@ -26,6 +27,8 @@ export function clues(problems: readonly Problem[], rules: readonly Rule[] = LIB
     return { right: a.right[i]!.text, clues: [...by.values()], misses: a.invisible.filter((r) => r.cells[i]).map((r) => r.rule) };
   });
 }
+
+const either = (ideas: readonly Rule[]): string => ideas.map((r, i) => (i ? lower(r.name) : r.name)).join(', or ');
 
 /** An answer key that explains the wrong answers as well as giving the right ones. */
 export function Key({ problems, rules }: { problems: readonly Problem[]; rules?: readonly Rule[] }) {
@@ -49,11 +52,11 @@ export function Key({ problems, rules }: { problems: readonly Problem[]; rules?:
                 {r.clues.map((c) => (
                   <li key={c.wrote}>
                     <Typeset hand line={c.wrote} />
-                    <span>{c.ideas.map((x) => x.name).join(', or ')}</span>
+                    <span>{either(c.ideas)}</span>
                   </li>
                 ))}
               </ul>
-              {r.misses.length > 0 && <p className="key-miss">Right even if they’re thinking: {r.misses.map((x) => x.name).join(', or ')}</p>}
+              {r.misses.length > 0 && <p className="key-miss">Right even if they’re thinking: {lower(either(r.misses))}</p>}
             </td>
           </tr>
         ))}

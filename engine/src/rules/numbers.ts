@@ -33,7 +33,7 @@ export const negativeRules: Rule[] = [
   {
     id: 'neg-sign-later',
     topic: 'negatives',
-    name: 'Does the sum first, puts the minus back after',
+    name: 'Leaves the signs out, puts a minus back after',
     voice: '8 and 5 is 13. There was a minus, so −13.',
     origin: 'Working without the signs is easier, and for −3 + −5 it is a perfectly good method.',
     sources: ['rittle-johnson'],

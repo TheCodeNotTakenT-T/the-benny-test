@@ -85,3 +85,20 @@ as a line of working ("a/b × c = d/e"), and the scorer expected a bare answer. 
 at the shape of that field with every digit and letter masked, changed the scorer to take
 whatever follows the last equals sign, and ran it again. The engine, the parser and the
 library were not touched. The second run is the one reported.
+
+### What changed after that run
+
+The text above is as it was written. "No rule was added or changed after scoring" stopped
+being true, so here is what moved:
+
+- **The rule search now pays for every rule it tries** (commit `33bc859`). This one did come
+  from looking at the run: the search had announced a two-part rule, picked from thousands,
+  on the strength of two answers. The change makes it more cautious, and costs it one set.
+- **Two decimal rules now give no answer when theirs would be below zero.** That came from
+  34.3 − 26.44 in a national test paper, not from MaE.
+- **Names, wording and sources were corrected.** No rule was added, and none was changed
+  because of a miss in MaE.
+
+Scoring again with the final code gives the same 27 of 51 examples and the same 16 of
+2,538 by chance. It explains 10 of the 16 sets instead of 11. `out/mae-results.json` holds
+the original run, and that is what the site shows. The MAP predictions come out identical.

@@ -9,9 +9,8 @@ import { NATIONAL, NATIONAL_CREDIT } from '../presets.ts';
 import { REPO } from '../ui/Foot.tsx';
 import { Asked, Bars, BubbleKey, Bubbles, type Mark, Numbers } from '../ui/Figures.tsx';
 import { Link } from '../ui/Link.tsx';
-import { Tick } from '../ui/Marks.tsx';
 import { Typeset } from '../ui/Typeset.tsx';
-import { Cap, inWords, list, minus } from '../ui/words.ts';
+import { inWords, list, minus } from '../ui/words.ts';
 
 const { published, national, benny, rediscovery, oneSitting, falseAlarms, asking, random } = results;
 const mae = published.mae;
@@ -80,12 +79,12 @@ function NationalTest() {
         {years.map((y) => (
           <div className="strip" key={y.year}>
             <dt><a href={y.url}>{y.year}</a></dt>
-            <dd><Bubbles marks={y.marks} label={`${y.year}: ${y.caught} of the ${y.marks.length} wrong ideas that come up would lose at least one mark.`} /></dd>
+            <dd><Bubbles marks={y.marks} label={`${y.year}: ${y.caught} of the ${y.marks.length} wrong ideas that come up would lose at least one point.`} /></dd>
             <dd className="strip-n">{y.caught} of {y.marks.length}</dd>
           </div>
         ))}
       </dl>
-      <BubbleKey seen="Would lose at least one mark" missed="Would get every mark" />
+      <BubbleKey seen="Would lose at least one point" missed="Would get a perfect score" />
       <Numbers
         head={['Wrong idea', ...years.map((y) => `Hidden by, ${y.year}`)]}
         rows={ids.map((id) => [rule(id).name, ...years.map((y) => { const h = y.hidden.find((x) => x.id === id); return h ? h.on.map((q, i) => <span key={q}>{i > 0 && ', '}<Typeset line={q} /></span>) : ''; })])}
@@ -107,19 +106,24 @@ export function Evidence() {
       <div className="page-head">
         <h1>Does it work?</h1>
         <p className="lede">
-          We checked it on real students’ answers, three years of a national test and thousands of simulated papers. Nobody has used it in a classroom yet. The end of this page says <a href="#open">what that leaves open</a> and <a href="#plan">how we’d find out</a>.
+          We checked it on real students’ answers, three years of a national test and thousands of simulated students. Nobody has used it in a classroom yet. The end of this page says <a href="#open">what that leaves open</a> and <a href="#plan">how we’d find out</a>.
         </p>
       </div>
 
       <Proof
-        id="real" title="Real students do get marks for wrong ideas"
+        id="real" title="Real students do get credit for wrong ideas"
         figure={
           <>
-            <Bubbles
-              small label={`${tacking.right} of ${tacking.rows} explanations that showed the wrong idea came with the right answer.`}
-              marks={[...repeat(tacking.right, { seen: false, tip: 'Wrong idea, right answer: −3' }), ...repeat(tacking.rows - tacking.right, { seen: true, tip: 'Wrong idea, wrong answer' })]}
-            />
-            <BubbleKey missed={`Got the mark (${tacking.right})`} seen={`Didn’t (${tacking.rows - tacking.right})`} />
+            {([[tacking, 'Leave the signs out, then put a minus back'], [shorter, 'Shorter decimals are bigger']] as const).map(([p, idea]) => (
+              <div className="shown" key={p.rule}>
+                <p><Typeset line={p.as} /><br /><span className="small soft">“{idea}.” {p.right} of {p.rows} were marked right.</span></p>
+                <Bubbles
+                  small label={`${p.right} of ${p.rows} explanations that showed this wrong idea came with the right answer.`}
+                  marks={[...repeat(p.right, { seen: false, tip: `Wrong idea, right answer: ${minus(p.predicted[0]!)}` }), ...repeat(p.rows - p.right, { seen: true, tip: 'Wrong idea, wrong answer' })]}
+                />
+              </div>
+            ))}
+            <BubbleKey missed="Wrong idea, marked right" seen="Wrong idea, marked wrong" />
             <p className="small soft">
               Each bubble is one written explanation. Data: <a href="https://aclanthology.org/2025.aimecon-wip.3/">Rittle-Johnson et al. (2025)</a>, {n(published.map.rows)} explanations of answers to 15 questions, with the ideas labeled by trained raters. About 27% are a machine’s rewording of a student’s explanation, so this counts explanations, not separate students.
             </p>
@@ -129,7 +133,7 @@ export function Evidence() {
         <p>
           Researchers asked students a math question, asked them to explain their thinking, and labeled the wrong ideas in what they wrote. On <Typeset line="-8 - (-5)" />, {tacking.rows} explanations came from students who leave the signs out, do 8 − 5, and put a minus back at the end.
         </p>
-        <p>That gives −3. So does doing it properly. <strong>{tacking.right} of the {tacking.rows} got the mark.</strong></p>
+        <p>That gives −3. So does doing it properly. <strong>{tacking.right} of the {tacking.rows} were marked right.</strong></p>
         <p>
           We had predicted this before looking at any student’s answer, from our rules alone. We predicted it for one other question too: which is largest, 6, 6.0001, 6.079 or 6.2? Of {shorter.rows} explanations saying that shorter decimals are bigger, {shorter.right} came with the right answer.
         </p>
@@ -148,13 +152,13 @@ export function Evidence() {
 
       <Proof id="national" title="A national test misses about one idea in five" figure={<NationalTest />}>
         <p>
-          Every May, ten and eleven year olds in England sit the same arithmetic paper. We gave the last three to our {inWords(results.rules)} ideas. Each bubble is an idea that comes up on that year’s paper, and an empty one is an idea that would have got every mark.
+          Every May, ten and eleven year olds in England take the same arithmetic test. We gave the last three to our {inWords(results.rules)} ideas. Each bubble is an idea that comes up on that year’s test. An empty one would have gotten a perfect score.
         </p>
         <p>
           That isn’t a fault in the test. Its job is to give a score, not to find out what a child thinks. If you do want to know what they think, {inWords(Math.min(...extra))} or {inWords(Math.max(...extra))} changed or added questions are enough to show every idea.
         </p>
         <p className="small soft">
-          We checked that we had read the papers properly. Our answers agree with the official mark schemes on all {read} questions the tool can read, out of {papers.reduce((a, y) => a + y.questions, 0)}. The mark schemes also print {inWords(national.placeValueErrors.listed)} examples of a common long multiplication mistake, and our rule for it gives the same wrong answer in all {inWords(national.placeValueErrors.reproduced)}.
+          We checked that we had read the tests properly. Our answers agree with the official answer keys on all {read} questions the tool can read, out of {papers.reduce((a, y) => a + y.questions, 0)}. The keys also print {inWords(national.placeValueErrors.listed)} examples of a common long multiplication mistake, and our rule for it gives the same wrong answer in all {inWords(national.placeValueErrors.reproduced)}.
         </p>
       </Proof>
 
@@ -180,7 +184,7 @@ export function Evidence() {
         id="fix" title="A fixed quiz finds more of the students"
         figure={
           <>
-            <p>How often one sitting of a ten-question quiz names the student’s idea</p>
+            <p>How often one ten-question quiz names the student’s idea</p>
             <Bars
               rows={[
                 { label: 'The quiz as written', pct: oneSitting.asWritten },
@@ -193,11 +197,11 @@ export function Evidence() {
         }
       >
         <p>
-          We made {random.quizzes} quizzes with nobody choosing the numbers. {Math.round(random.withAHiddenIdea)}% of them hid at least one wrong idea. Fixing one took {random.changedPerQuiz} changed questions and {random.addedPerQuiz} new ones on average, and after that every idea cost a student at least one mark.
+          We made {random.quizzes} quizzes with nobody choosing the numbers. {Math.round(random.withAHiddenIdea)}% of them hid at least one wrong idea. Fixing one took {random.changedPerQuiz} changed questions and {random.addedPerQuiz} new ones on average, and after that every idea cost a student at least one point.
         </p>
-        <p>Then we had students with each idea sit the quizzes, and asked the tool what they were thinking.</p>
+        <p>Then we had students with each idea take the quizzes, and asked the tool what they were thinking.</p>
         <p>
-          It should also leave students alone when nothing is wrong. We made {n(falseAlarms.papers)} papers by students who understand everything and slip on one question in ten. <strong>{falseAlarms.papersWithAFinding}% came back with an idea they don’t have.</strong> That is why it always gives you another question to ask first.
+          It should also leave students alone when nothing is wrong. We simulated {n(falseAlarms.papers)} more who understand everything and slip on one question in ten. <strong>{falseAlarms.papersWithAFinding}% came back with an idea they don’t have.</strong> That is why it always gives you another question to ask first.
         </p>
       </Proof>
 
@@ -251,7 +255,7 @@ export function Evidence() {
       <section className="proof" id="open">
         <div className="proof-text"><h2>What we don’t know yet</h2></div>
         <ul className="plain-list">
-          <li><strong>Whether it helps a class.</strong> Apart from Benny and the two published collections above, every student on this site is simulated.</li>
+          <li><strong>Whether it helps a class.</strong> Apart from Benny and the students in the published data above, every student on this site is simulated.</li>
           <li><strong>How it copes with students who change their minds.</strong> Ours slip, but they always go back to the same idea. Real students switch between ideas, sometimes on the same page.</li>
           <li><strong>What it doesn’t know about.</strong> {results.rules} ideas is a start, not a full list. It reads number questions, simple equations, rectangles and averages. It can’t read word problems, graphs or diagrams.</li>
           <li><strong>Whether teachers will like its changes.</strong> It keeps each question the same kind and size, but it doesn’t know that you wanted friendly numbers on a Monday morning. That’s why you can turn down any change.</li>
@@ -265,7 +269,7 @@ export function Evidence() {
         </div>
         <table className="plan">
           <tbody>
-            <tr><th scope="row">Does the fix find more?</th><td>Teachers write their quizzes as usual. Half of each class, chosen at random, sits the quiz as written, and half sits the fixed one. Then someone who doesn’t know who sat which asks every student to explain two answers.</td></tr>
+            <tr><th scope="row">Does the fix find more?</th><td>Teachers write their quizzes as usual. Half of each class, chosen at random, takes the quiz as written, and half takes the fixed one. Then someone who doesn’t know who took which asks every student to explain two answers.</td></tr>
             <tr><th scope="row">Does finding it help?</th><td>For half of the topics, teachers get the groups and the question to ask each one. For the other half they get scores, as they do now. Two weeks later, everyone answers new questions that show the same ideas.</td></tr>
             <tr><th scope="row">Is it worth their time?</th><td>We’d count the minutes it takes, and which changes teachers turn down and why.</td></tr>
             <tr><th scope="row">What would change our mind</th><td>If explanations back up fewer than four in five of the ideas it names, it isn’t ready for a classroom. If the fixed quiz doesn’t bring out more ideas that hold up, our main claim is wrong. If teachers turn down most of its changes, the fix is wrong, however neat the logic.</td></tr>
@@ -296,8 +300,8 @@ function Asking() {
   const [l, u] = [at(asking.listed, 1), at(asking.unlisted, 3)];
   return (
     <>
-      <p>For ideas on our list, one well-chosen question is nearly always enough: after two answers it has {l.chosen}% of students right, against {l.random}% with random questions.</p>
-      <p>When nobody has listed the idea, it is harder and the choice matters more. After {inWords(u.answers)} answers, its questions have found {u.chosen}% and random ones {u.random}%.</p>
+      <p>For ideas on our list, one question settles it. After two answers it was right about {l.chosen}% of students, against {l.random}% when the second question was random.</p>
+      <p>When the idea isn’t on the list, the choice matters more. After {inWords(u.answers)} answers, its own questions had found the rule for {u.chosen}% of students, and random ones for {u.random}%. About a third it never finds, because their rule isn’t one our search can put together.</p>
     </>
   );
 }

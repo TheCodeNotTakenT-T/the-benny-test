@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { audit } from '../../engine/src/audit.ts';
 import { LIBRARY } from '../../engine/src/library.ts';
-import { parse } from '../../engine/src/parse.ts';
+import { parse, parseQuiz } from '../../engine/src/parse.ts';
 import { repair } from '../../engine/src/repair.ts';
 import { SOURCES, type SourceId } from '../../engine/src/sources.ts';
 import { diagnose } from '../../engine/src/infer.ts';
 import { readAnswer } from '../../engine/src/answer.ts';
-import { cells, groups, readClass, readPupil, sampleClass } from '../src/classroom.ts';
+import classJson from '../../research/out/class.json';
+import results from '../../research/out/results.json';
+import { cells, compareClass, groups, readClass, readPupil, sampleClass } from '../src/classroom.ts';
 import { DEMO, NATIONAL } from '../src/presets.ts';
 import { SAMPLES } from '../src/samples.ts';
 import { short } from '../src/ui/Sources.tsx';
@@ -63,4 +66,25 @@ describe('what the site says', () => {
     expect(read('slip').findings).toHaveLength(0);
   });
   it('lists three national papers', () => expect(NATIONAL.map((p) => p.year)).toEqual(['2026', '2025', '2024']));
+});
+
+/** The figures the site quotes were saved earlier. These catch them going stale when a rule changes. */
+describe('the saved results', () => {
+  it('has the same made-up class as the tool gives today', () => expect(compareClass()).toEqual(classJson));
+  it('has the sample quiz right', () => {
+    const quiz = DEMO.map((q) => parse(q));
+    const [before, { edits, added, after }] = [audit(quiz), repair(quiz)];
+    expect(results.demo).toMatchObject({
+      questions: quiz.length, caught: before.caught.length, possible: before.caught.length + before.invisible.length,
+      after: { caught: after.caught.length, changed: edits.length, added: added.length },
+    });
+    expect(results.rules).toBe(LIBRARY.length);
+  });
+  it.each(NATIONAL)('has the $year national test right', ({ year, questions }) => {
+    const problems = questions.flatMap((q) => parseQuiz(q).flatMap((l) => (l.problem ? [l.problem] : [])));
+    const { caught, invisible } = audit(problems);
+    const saved = results.national.years.find((y) => y.year === year)!;
+    expect({ read: problems.length, caught: caught.length, hidden: invisible.map((r) => r.rule.id).sort() })
+      .toEqual({ read: saved.read, caught: saved.caught, hidden: saved.hidden.map((h) => h.id).sort() });
+  });
 });
