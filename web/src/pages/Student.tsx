@@ -34,13 +34,12 @@ function check({ q, a }: Item): { evidence: Evidence | null; right: boolean; why
   return { evidence: { problem, wrote }, right: same(wrote.answer, solve(problem)), why: null };
 }
 
-const fromHash = (): string => SAMPLES.find((s) => `#${s.id}` === window.location.hash)?.id ?? SAMPLES[0]!.id;
+const fromHash = () => SAMPLES.find((s) => `#${s.id}` === window.location.hash) ?? SAMPLES[0]!;
 
 export function Student() {
-  const [sample, setSample] = useState(fromHash);
-  const start = SAMPLES.find((s) => s.id === sample)!;
-  const [items, setItems] = useState<readonly Item[]>(() => start.rows.map(([q, a]) => item(q, a)));
-  const [bare, setBare] = useState(Boolean(start.bare));
+  const [sample, setSample] = useState(() => fromHash().id);
+  const [items, setItems] = useState<readonly Item[]>(() => fromHash().rows.map(([q, a]) => item(q, a)));
+  const [bare, setBare] = useState(() => Boolean(fromHash().bare));
 
   const checked = useMemo(() => items.map(check), [items]);
   const evidence = useMemo(() => checked.flatMap((c) => (c.evidence ? [c.evidence] : [])), [checked]);

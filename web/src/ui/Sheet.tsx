@@ -47,6 +47,8 @@ export function Sheet({ rows, order, count, picked, onPick, point, onPoint, fres
           {order.map((id) => {
             const r = rows.get(id);
             if (!r) return null;
+            // Newly caught ideas are penciled in, one question after another.
+            const now = r.caught > 0 && fresh?.has(id);
             return (
               <tr key={id} className={`${r.caught ? 'seen' : 'unseen'}${picked === id ? ' picked' : ''}`} onClick={() => onPick(id)}>
                 <th scope="row" className="sheet-idea">
@@ -57,7 +59,7 @@ export function Sheet({ rows, order, count, picked, onPick, point, onPoint, fres
                   return (
                     <td key={i} className={point === i ? 'pointed' : undefined} onMouseEnter={() => onPoint(i)} onMouseLeave={() => onPoint(null)}>
                       {c ? (
-                        <span className={c.caught ? 'bubble bubble-in' : 'bubble'} style={{ ['--i' as string]: i }}>
+                        <span className={c.caught ? `bubble bubble-in${now ? ' bubble-now' : ''}` : 'bubble'} style={now ? { ['--i' as string]: i } : undefined}>
                           <span className="sr">{c.caught ? `wrong, ${c.answer.text}` : 'right, idea hidden'}</span>
                         </span>
                       ) : null}
@@ -65,7 +67,7 @@ export function Sheet({ rows, order, count, picked, onPick, point, onPoint, fres
                   );
                 })}
                 <td className="sheet-end">
-                  {r.caught ? <span className={fresh?.has(id) ? 'now' : undefined}>loses {r.caught}</span> : 'perfect score'}
+                  {r.caught ? <span className={now ? 'now' : undefined} style={now ? { ['--i' as string]: r.cells.findIndex((c) => c?.caught) } : undefined}>loses {r.caught}</span> : 'perfect score'}
                 </td>
               </tr>
             );

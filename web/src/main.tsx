@@ -8,6 +8,7 @@ import { Student } from './pages/Student.tsx';
 import { Foot } from './ui/Foot.tsx';
 import { Link } from './ui/Link.tsx';
 import { Logo } from './ui/Marks.tsx';
+import { Oops } from './ui/Oops.tsx';
 import { usePath } from './ui/route.ts';
 import './styles.css';
 
@@ -47,7 +48,9 @@ function App() {
         </nav>
       </header>
       <main id="main" ref={main} tabIndex={-1}>
-        <Suspense fallback={<p className="wrap page lede soft">Loading…</p>}><Page /></Suspense>
+        <Oops key={path}>
+          <Suspense fallback={<p className="wrap page lede soft">Loading…</p>}><Page /></Suspense>
+        </Oops>
       </main>
       <Foot />
     </>

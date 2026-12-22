@@ -147,9 +147,15 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 .sheet .picked .sheet-idea button { font-weight: 700; }
 .sheet .sheet-end { text-align: right; padding: 0 10px 0 12px; white-space: nowrap; color: var(--form-text); }
 .sheet .seen .sheet-end { color: var(--ink); }
-.now { background: var(--marker); padding: 1px 5px; }
+.now { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%; padding: 1px 5px; animation: mark 0.3s calc(var(--i) * 75ms + 0.24s) ease-out both; }
+@keyframes mark { from { background-size: 0 100%; } }
 .bubble { display: inline-block; vertical-align: middle; width: 23px; height: 15px; border-radius: 9px; border: 1.75px solid var(--form); background: #fff; }
 .bubble-in { border-color: var(--pencil); background: var(--pencil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 14'%3E%3Cpath d='M1 11 6 2M4 13 10 1M8 13 14 1M12 13 18 2M16 13l4-8' stroke='%23656976' stroke-width='1.300' fill='none'/%3E%3C/svg%3E") center/cover; }
+/* Fixing the quiz pencils these in from the first question to the last. */
+.bubble-now { position: relative; background: #fff; animation: outline 0.24s calc(var(--i) * 75ms) both; }
+.bubble-now::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: var(--pencil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 14'%3E%3Cpath d='M1 11 6 2M4 13 10 1M8 13 14 1M12 13 18 2M16 13l4-8' stroke='%23656976' stroke-width='1.300' fill='none'/%3E%3C/svg%3E") center/cover; animation: pencil 0.24s calc(var(--i) * 75ms) ease-in-out both; }
+@keyframes outline { from { border-color: var(--form); } }
+@keyframes pencil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .sheet-many .bubble { width: 15px; height: 12px; }
 .sheet-many .sheet thead th { font-size: 12px; }
 .sheet-key { display: grid; gap: 4px; font-size: 15px; color: var(--soft); }

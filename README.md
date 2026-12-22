@@ -66,7 +66,7 @@ You need Node 22 or newer.
 ```sh
 npm install
 npm run dev        # the site
-npm test           # 685 tests, about 15 seconds
+npm test           # 696 tests, about 20 seconds
 npm run research   # every simulated result on the evidence page, about 8 minutes
 ```
 

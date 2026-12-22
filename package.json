@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Mutation testing for math quizzes: find the wrong ideas that still get full marks, and fix the numbers that hide them.",
+  "description": "Mutation testing for math quizzes: find the wrong ideas that still get a perfect score, and change as few numbers as possible to fix it.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -24,6 +24,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "fast-check": "^5.0.1",
+    "happy-dom": "^21.0.4",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
