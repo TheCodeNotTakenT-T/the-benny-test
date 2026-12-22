@@ -1,5 +1,5 @@
 import { type Lit, value } from '../literal.ts';
-import { type Expr, type Op, type Problem, applyOp, evalExpr, num, pick } from '../problem.ts';
+import { type Expr, type Op, type Problem, applyOp, evalExpr, num, pick, superscript } from '../problem.ts';
 import * as Q from '../rational.ts';
 import type { Rule } from './types.ts';
 
@@ -34,7 +34,7 @@ export const negativeRules: Rule[] = [
     id: 'neg-sign-later',
     topic: 'negatives',
     name: 'Does the sum first, puts the minus back after',
-    voice: '8 take away 5 is 3. It had minuses, so −3.',
+    voice: '8 and 5 is 13. There was a minus, so −13.',
     origin: 'Working without the signs is easier, and for −3 + −5 it is a perfectly good method.',
     sources: ['rittle-johnson'],
     answer(p) {
@@ -89,16 +89,19 @@ function flatten(e: Expr): Flat {
   return { nums: [...l.nums, ...r.nums], ops: [...l.ops, e.op, ...r.ops] };
 }
 
-/** Works out a calculation using any belief about which operation goes first. */
-export function evalWith(e: Expr, rank: (op: Op | '^') => number, brackets = true): Q.Q {
+/** Works out a calculation using any belief about which operation goes first. Each step taken is added to `log`. */
+export function evalWith(e: Expr, rank: (op: Op | '^') => number, brackets = true, fromRight = false, log?: string[]): Q.Q {
   const open = (x: Expr): Expr => (x.e === 'group' ? open(x.x) : x.e === 'bin' ? { ...x, l: open(x.l), r: open(x.r) } : x);
   const flat = flatten(brackets ? e : open(e));
-  const nums = flat.nums.map((n) => ('e' in n ? evalWith(n.e === 'group' ? n.x : n, rank, brackets) : n));
+  const nums = flat.nums.map((n) => ('e' in n ? evalWith(n.e === 'group' ? n.x : n, rank, brackets, fromRight, log) : n));
   const ops = [...flat.ops];
   while (ops.length) {
     let i = 0;
-    for (let j = 1; j < ops.length; j++) if (rank(ops[j]!) > rank(ops[i]!)) i = j;
-    nums.splice(i, 2, applyOp(ops[i]!, nums[i]!, nums[i + 1]!));
+    for (let j = 1; j < ops.length; j++) if (rank(ops[j]!) > rank(ops[i]!) || (fromRight && rank(ops[j]!) === rank(ops[i]!))) i = j;
+    const [op, l, r] = [ops[i]!, nums[i]!, nums[i + 1]!];
+    const v = applyOp(op, l, r);
+    log?.push(`${Q.showQ(l)}${op === '^' ? superscript(r.n) : ` ${op} ${Q.showQ(r)}`} = ${Q.showQ(v)}`);
+    nums.splice(i, 2, v);
     ops.splice(i, 1);
   }
   return nums[0]!;
@@ -129,7 +132,7 @@ function pullIn(e: Expr): Expr {
   return { ...e, l, r };
 }
 
-const STANDARD: Record<Op | '^', number> = { '^': 3, '×': 2, '÷': 2, '+': 1, '-': 1 };
+export const STANDARD: Record<Op | '^', number> = { '^': 3, '×': 2, '÷': 2, '+': 1, '-': 1 };
 
 const ordering = (p: Problem, needs: readonly string[], rank: Partial<Record<Op | '^', number>>, brackets = true) => {
   if (p.t !== 'expr' || !usesOps(p.e, needs)) return null;
@@ -142,7 +145,7 @@ export const orderRules: Rule[] = [
     id: 'order-left-to-right',
     topic: 'order',
     name: 'Works from left to right',
-    voice: '2 add 3 is 5, times 4 is 20.',
+    voice: '2 plus 3 is 5, times 4 is 20.',
     origin: 'It is how we read, and it is how a basic calculator behaves.',
     sources: ['bye', 'tabak', 'b-order'],
     seen: '837 US middle schoolers were over three times as likely to go wrong when the first operation on the left was not the one to do first.',
@@ -169,8 +172,8 @@ export const orderRules: Rule[] = [
   {
     id: 'order-ignore-brackets',
     topic: 'order',
-    name: 'Reads straight past the brackets',
-    voice: 'Times first, so 2 × (3 + 4) is 6 + 4.',
+    name: 'Reads straight past the parentheses',
+    voice: 'Multiply first, so 2 × (3 + 4) is 6 + 4.',
     origin: 'They have learned that multiplying comes first, and that rule feels stronger than a pair of curved lines.',
     sources: ['malrulelib'],
     answer: (p) => (p.t === 'expr' && hasGroup(p.e) ? ordering(p, [], {}, false) : null),
@@ -235,8 +238,8 @@ export const percentRules: Rule[] = [
     id: 'percent-change-as-amount',
     topic: 'percent',
     name: 'Takes the percentage off as if it were money',
-    voice: '20% off £50 is £30.',
-    origin: 'On a £100 price tag it works perfectly, and £100 is the example everyone starts with.',
+    voice: '20% off $50 is $30.',
+    origin: 'On a $100 price tag it works perfectly, and $100 is the example everyone starts with.',
     sources: ['malrulelib'],
     answer: (p) => (p.t === 'percentChange' ? num(Q.q(p.dir === 'up' ? p.of + p.p : p.of - p.p)) : null),
   },
@@ -244,7 +247,7 @@ export const percentRules: Rule[] = [
     id: 'percent-change-stops-early',
     topic: 'percent',
     name: 'Finds the change and stops',
-    voice: 'Increase £80 by 30%: 30% of 80 is 24. Done.',
+    voice: 'Increase $80 by 30%: 30% of 80 is 24. Done.',
     origin: 'Finding the percentage is the hard part, and it used to be the whole question.',
     sources: ['b-percent-change'],
     answer: (p) => (p.t === 'percentChange' ? num(Q.q(p.p * p.of, 100)) : null),

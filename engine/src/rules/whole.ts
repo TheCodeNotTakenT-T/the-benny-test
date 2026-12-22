@@ -71,7 +71,7 @@ export const whole: Rule[] = [
     id: 'whole-sub-smaller-from-larger',
     topic: 'whole',
     name: 'Takes the smaller digit from the larger',
-    voice: 'You can’t take 7 from 2, so take 2 from 7.',
+    voice: 'You can’t take 7 from 3, so take 3 from 7.',
     origin: 'For years, “take the small number from the big one” was how every subtraction worked.',
     sources: ['brown-burton', 'malrulelib', 'b-add'],
     answer(p) {
@@ -84,7 +84,7 @@ export const whole: Rule[] = [
     id: 'whole-sub-borrow-keep',
     topic: 'whole',
     name: 'Borrows but never pays back',
-    voice: 'Make the 2 a 12. 12 take 7 is 5. Then 5 take 2 is 3.',
+    voice: 'Make the 3 a 13. 13 take away 7 is 6. Then 5 take away 2 is 3.',
     origin: 'They have learned that you may borrow. The loan feels free because nothing on the page changes until you cross it out.',
     sources: ['brown-burton', 'malrulelib'],
     answer(p) {
@@ -96,7 +96,7 @@ export const whole: Rule[] = [
   {
     id: 'whole-sub-zero-minus',
     topic: 'whole',
-    name: 'Nothing take away 7 is 7',
+    name: 'Zero take away 7 is 7',
     voice: 'There’s nothing there to take from, so it’s just 7.',
     origin: 'Taking nothing away leaves a number unchanged. Read backwards, that turns into this.',
     sources: ['brown-burton', 'malrulelib'],
@@ -154,7 +154,7 @@ export const whole: Rule[] = [
     id: 'whole-mul-no-shift',
     topic: 'whole',
     name: 'Forgets the zero on the second row',
-    voice: 'Times by the 4, then times by the 1, then add the rows.',
+    voice: 'Multiply by the 4, multiply by the 1, then add the rows.',
     origin: 'On the page the 1 in 14 looks like a one. Its place, not its shape, is what makes it ten.',
     sources: ['elmer', 'malrulelib', 'unimelb'],
     answer(p) {

@@ -37,7 +37,7 @@ export const EXAMPLES: Record<string, Example> = {
   'frac-bigger-top': { shows: 'Which is largest: 5/9, 3/4?', gives: '5/9', hides: 'Which is largest: 3/7, 5/7?' },
   'frac-smaller-numbers': { shows: 'Which is largest: 1/3, 7/8?', gives: '1/3', hides: 'Which is largest: 1/3, 1/8?' },
   'frac-gap': { shows: 'Which is largest: 5/6, 7/8?', gives: 'the same', hides: 'Which is largest: 3/4, 5/8?' },
-  'frac-add-across': { shows: '1/2 + 1/3', gives: '2/5' },
+  'frac-add-across': { shows: '1/2 + 1/3', gives: '2/5', hides: '4/6 - 3/9' },
   'frac-common-bottom-only': { shows: '1/3 + 2/5', gives: '3/15', hides: '1/5 + 2/5' },
   'frac-convert-then-add-both': { shows: '1/3 + 2/5', gives: '11/30' },
   'frac-mul-keep-bottom': { shows: '3/5 × 4/5', gives: '12/5', hides: '3/5 × 2/3' },

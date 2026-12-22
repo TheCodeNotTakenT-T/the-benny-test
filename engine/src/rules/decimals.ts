@@ -47,8 +47,8 @@ export const decimalRules: Rule[] = [
     id: 'dec-digits-as-whole',
     topic: 'decimals',
     name: 'Reads the decimal part as a whole number',
-    voice: '0.45 beats 0.6, because 45 is more than 6.',
-    origin: 'We even say it aloud that way: “nought point forty-five”. It sounds like forty-five of something.',
+    voice: '0.12 beats 0.8, because 12 is more than 8.',
+    origin: 'We even say it aloud that way: “zero point twelve.” It sounds like twelve of something.',
     sources: ['steinle-stacey', 'rittle-johnson', 'malrulelib'],
     answer: (p) => comparing(p, (a, b) => Number(fracDigits(a) || 0) - Number(fracDigits(b) || 0)),
   },
@@ -89,10 +89,10 @@ export const decimalRules: Rule[] = [
     id: 'dec-split-at-point',
     topic: 'decimals',
     name: 'Treats the point as a wall between two numbers',
-    voice: '0.5 add 0.7: five and seven is twelve, so nought point twelve.',
+    voice: '0.5 plus 0.7: five and seven is twelve, so zero point twelve.',
     origin: 'Money and times behave like two numbers side by side, and most first examples never spill over the point.',
     sources: ['mcintosh', 'lai-murray'],
-    seen: 'Asked for 0.3 + 0.7, students gave 296 wrong answers in one study. 221 of them were nought point ten.',
+    seen: 'Asked for 0.3 + 0.7, students gave 296 wrong answers in one study. 221 of them were 0.10.',
     answer(p) {
       const a = decArith(p, '+');
       if (!a) return null;
@@ -108,7 +108,7 @@ export const decimalRules: Rule[] = [
     id: 'dec-count-places',
     topic: 'decimals',
     name: 'Counts up the decimal places',
-    voice: 'One place and one place makes two places. So .3 add .4 is .07.',
+    voice: 'One place and one place makes two places. So .3 plus .4 is .07.',
     origin: 'This is the correct rule for multiplying. Benny used it for everything, and his multiplication marks told him it worked.',
     sources: ['erlwanger'],
     seen: 'Benny, aged 12, was getting good marks when he explained this rule to a researcher in 1973.',
@@ -136,7 +136,7 @@ export const decimalRules: Rule[] = [
     id: 'dec-mul-line-up',
     topic: 'decimals',
     name: 'Brings the point straight down when multiplying',
-    voice: '7 times 5 is 35, and the point comes straight down: 3.5.',
+    voice: '6 times 7 is 42, and the point comes straight down: 4.2.',
     origin: 'It is the correct rule for adding, carried over to multiplying.',
     sources: ['b-dec-mul'],
     answer(p) {
@@ -149,7 +149,7 @@ export const decimalRules: Rule[] = [
     id: 'dec-mul-after-point',
     topic: 'decimals',
     name: 'Multiplies what’s after the point and puts “0.” in front',
-    voice: '3 times 6 is 18, so 3 times nought point six is nought point eighteen.',
+    voice: '3 times 6 is 18, so 3 times 0.6 is zero point eighteen.',
     origin: 'It gives the right answer whenever the product stays below ten, as in 4 × 0.2.',
     sources: ['mcintosh'],
     answer(p) {
@@ -165,7 +165,7 @@ export const decimalRules: Rule[] = [
   {
     id: 'dec-times-ten-add-zero',
     topic: 'decimals',
-    name: 'To times by ten, add a zero',
+    name: 'To multiply by ten, add a zero',
     voice: '3.4 times 10? Put a zero on the end: 3.40.',
     origin: 'It works for every whole number they have ever met.',
     sources: ['mcintosh'],

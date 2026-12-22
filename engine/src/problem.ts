@@ -1,7 +1,7 @@
 /**
  * The kinds of question the engine understands, and the right answer to each.
  *
- * `solve` is the only place that knows the correct maths. Everything in
+ * `solve` is the only place that knows the correct math. Everything in
  * `rules/` is a documented way of getting it wrong.
  */
 import * as Q from './rational.ts';
