@@ -1,0 +1,560 @@
+{
+  "rows": 36696,
+  "h1": {
+    "pairs": 20,
+    "topMatches": 18,
+    "rows": 4894,
+    "hits": 4350
+  },
+  "h2": [
+    {
+      "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+      "label": "Shorter_is_bigger",
+      "rows": 23,
+      "right": 17,
+      "rightPct": 73.9
+    },
+    {
+      "as": "-8 - (-5)",
+      "label": "Tacking",
+      "rows": 290,
+      "right": 162,
+      "rightPct": 55.9
+    }
+  ],
+  "h3": {
+    "lowestBlind": 55.9,
+    "highestVisible": 22.2
+  },
+  "exploratory": {
+    "rowsShowingAMisconception": 9860,
+    "ofThoseCorrect": 403,
+    "pct": 4.1,
+    "where": [
+      {
+        "k": "89443|Tacking",
+        "n": 162
+      },
+      {
+        "k": "31778|Irrelevant",
+        "n": 88
+      },
+      {
+        "k": "31778|Additive",
+        "n": 38
+      },
+      {
+        "k": "32835|Shorter_is_bigger",
+        "n": 17
+      },
+      {
+        "k": "91695|Firstterm",
+        "n": 11
+      },
+      {
+        "k": "31772|Incomplete",
+        "n": 8
+      },
+      {
+        "k": "31772|WNB",
+        "n": 8
+      },
+      {
+        "k": "31774|SwapDividend",
+        "n": 8
+      },
+      {
+        "k": "31774|Mult",
+        "n": 8
+      },
+      {
+        "k": "91695|Wrong_term",
+        "n": 8
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "question": "31774",
+      "as": "1/2 ÷ 6",
+      "label": "Mult",
+      "rule": "frac-div-multiplies",
+      "blind": false,
+      "predicted": [
+        "3",
+        "6/2"
+      ],
+      "rows": 353,
+      "hit": 325,
+      "hitPct": 92.1,
+      "top": "3",
+      "topMatches": true,
+      "right": 8,
+      "rightPct": 2.3,
+      "counts": {
+        "3": 276,
+        "1/12": 8,
+        "1/3": 20,
+        "6/2": 49
+      }
+    },
+    {
+      "question": "31774",
+      "as": "1/2 ÷ 6",
+      "label": "FlipChange",
+      "rule": "frac-div-flips-then-divides",
+      "blind": false,
+      "predicted": [
+        "1/3"
+      ],
+      "rows": 78,
+      "hit": 27,
+      "hitPct": 34.6,
+      "top": "3",
+      "topMatches": false,
+      "right": 4,
+      "rightPct": 5.1,
+      "counts": {
+        "3": 42,
+        "1/12": 4,
+        "1/3": 27,
+        "6/2": 5
+      }
+    },
+    {
+      "question": "31777",
+      "as": "3/5 of 120",
+      "label": "Incomplete",
+      "rule": "frac-of-stops-at-one",
+      "blind": false,
+      "predicted": [
+        "24"
+      ],
+      "rows": 76,
+      "hit": 72,
+      "hitPct": 94.7,
+      "top": "24",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "24": 72,
+        "60": 4
+      }
+    },
+    {
+      "question": "31777",
+      "as": "3/5 of 120",
+      "label": "Wrong_fraction",
+      "rule": "frac-of-other-part",
+      "blind": false,
+      "predicted": [
+        "48"
+      ],
+      "rows": 0,
+      "hit": 0,
+      "hitPct": 0,
+      "top": "",
+      "topMatches": false,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {}
+    },
+    {
+      "question": "31778",
+      "as": "□/10 = 9/15",
+      "label": "Additive",
+      "rule": "frac-equiv-additive",
+      "blind": false,
+      "predicted": [
+        "4"
+      ],
+      "rows": 929,
+      "hit": 881,
+      "hitPct": 94.8,
+      "top": "4",
+      "topMatches": true,
+      "right": 38,
+      "rightPct": 4.1,
+      "counts": {
+        "3": 7,
+        "4": 881,
+        "6": 38,
+        "9": 3
+      }
+    },
+    {
+      "question": "31778",
+      "as": "□/10 = 9/15",
+      "label": "WNB",
+      "rule": "frac-equiv-copy",
+      "blind": false,
+      "predicted": [
+        "9"
+      ],
+      "rows": 37,
+      "hit": 35,
+      "hitPct": 94.6,
+      "top": "9",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "3": 2,
+        "9": 35
+      }
+    },
+    {
+      "question": "32829",
+      "as": "Solve 2y = 24",
+      "label": "Not_variable",
+      "rule": "solve-letter-as-digit",
+      "blind": false,
+      "predicted": [
+        "4"
+      ],
+      "rows": 154,
+      "hit": 153,
+      "hitPct": 99.4,
+      "top": "4",
+      "topMatches": true,
+      "right": 1,
+      "rightPct": 0.6,
+      "counts": {
+        "4": 153,
+        "12": 1
+      }
+    },
+    {
+      "question": "32829",
+      "as": "Solve 2y = 24",
+      "label": "Adding_terms",
+      "rule": "solve-always-subtract",
+      "blind": false,
+      "predicted": [
+        "22"
+      ],
+      "rows": 97,
+      "hit": 95,
+      "hitPct": 97.9,
+      "top": "22",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "4": 2,
+        "22": 95
+      }
+    },
+    {
+      "question": "32829",
+      "as": "Solve 2y = 24",
+      "label": "Inverse_operation",
+      "rule": "solve-same-operation",
+      "blind": false,
+      "predicted": [
+        "48"
+      ],
+      "rows": 21,
+      "hit": 20,
+      "hitPct": 95.2,
+      "top": "48",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "4": 1,
+        "48": 20
+      }
+    },
+    {
+      "question": "32833",
+      "as": "2/3 × 5",
+      "label": "Duplication",
+      "rule": "frac-times-both",
+      "blind": false,
+      "predicted": [
+        "10/15"
+      ],
+      "rows": 704,
+      "hit": 680,
+      "hitPct": 96.6,
+      "top": "10/15",
+      "topMatches": true,
+      "right": 6,
+      "rightPct": 0.9,
+      "counts": {
+        "3 1/3": 6,
+        "5 2/3": 6,
+        "10/15": 680,
+        "2/15": 12
+      }
+    },
+    {
+      "question": "32833",
+      "as": "2/3 × 5",
+      "label": "Inversion",
+      "rule": "frac-times-bottom",
+      "blind": false,
+      "predicted": [
+        "2/15"
+      ],
+      "rows": 414,
+      "hit": 391,
+      "hitPct": 94.4,
+      "top": "2/15",
+      "topMatches": true,
+      "right": 5,
+      "rightPct": 1.2,
+      "counts": {
+        "3 1/3": 5,
+        "5 2/3": 4,
+        "10/15": 14,
+        "2/15": 391
+      }
+    },
+    {
+      "question": "32835",
+      "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+      "label": "Whole_numbers_larger",
+      "rule": "dec-whole-beats",
+      "blind": false,
+      "predicted": [
+        "6"
+      ],
+      "rows": 329,
+      "hit": 328,
+      "hitPct": 99.7,
+      "top": "6",
+      "topMatches": true,
+      "right": 1,
+      "rightPct": 0.3,
+      "counts": {
+        "6": 328,
+        "6.2": 1
+      }
+    },
+    {
+      "question": "32835",
+      "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+      "label": "Longer_is_bigger",
+      "rule": "dec-longer-larger",
+      "blind": false,
+      "predicted": [
+        "6.0001"
+      ],
+      "rows": 24,
+      "hit": 18,
+      "hitPct": 75,
+      "top": "6.0001",
+      "topMatches": true,
+      "right": 1,
+      "rightPct": 4.2,
+      "counts": {
+        "6": 2,
+        "6.0001": 18,
+        "6.079": 3,
+        "6.2": 1
+      }
+    },
+    {
+      "question": "32835",
+      "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+      "label": "Ignores_zeroes",
+      "rule": "dec-digits-as-whole",
+      "blind": false,
+      "predicted": [
+        "6.079"
+      ],
+      "rows": 23,
+      "hit": 22,
+      "hitPct": 95.7,
+      "top": "6.079",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "6": 1,
+        "6.079": 22
+      }
+    },
+    {
+      "question": "32835",
+      "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+      "label": "Shorter_is_bigger",
+      "rule": "dec-shorter-larger",
+      "blind": true,
+      "predicted": [
+        "6.2"
+      ],
+      "rows": 23,
+      "hit": 17,
+      "hitPct": 73.9,
+      "top": "6.2",
+      "topMatches": true,
+      "right": 17,
+      "rightPct": 73.9,
+      "counts": {
+        "6": 5,
+        "6.079": 1,
+        "6.2": 17
+      }
+    },
+    {
+      "question": "33471",
+      "as": "5/8 of 24",
+      "label": "Incomplete",
+      "rule": "frac-of-stops-at-one",
+      "blind": false,
+      "predicted": [
+        "3"
+      ],
+      "rows": 19,
+      "hit": 10,
+      "hitPct": 52.6,
+      "top": "3",
+      "topMatches": true,
+      "right": 0,
+      "rightPct": 0,
+      "counts": {
+        "3": 10,
+        "8": 4,
+        "9": 5
+      }
+    },
+    {
+      "question": "33471",
+      "as": "5/8 of 24",
+      "label": "Wrong_fraction",
+      "rule": "frac-of-other-part",
+      "blind": false,
+      "predicted": [
+        "9"
+      ],
+      "rows": 418,
+      "hit": 411,
+      "hitPct": 98.3,
+      "top": "9",
+      "topMatches": true,
+      "right": 6,
+      "rightPct": 1.4,
+      "counts": {
+        "8": 1,
+        "9": 411,
+        "15": 6
+      }
+    },
+    {
+      "question": "33472",
+      "as": "1/3 + 2/5",
+      "label": "Adding_across",
+      "rule": "frac-add-across",
+      "blind": false,
+      "predicted": [
+        "3/8"
+      ],
+      "rows": 307,
+      "hit": 293,
+      "hitPct": 95.4,
+      "top": "3/8",
+      "topMatches": true,
+      "right": 1,
+      "rightPct": 0.3,
+      "counts": {
+        "11/15": 1,
+        "3/15": 13,
+        "3/8": 293
+      }
+    },
+    {
+      "question": "33472",
+      "as": "1/3 + 2/5",
+      "label": "Denominator-only_change",
+      "rule": "frac-common-bottom-only",
+      "blind": false,
+      "predicted": [
+        "3/15"
+      ],
+      "rows": 336,
+      "hit": 320,
+      "hitPct": 95.2,
+      "top": "3/15",
+      "topMatches": true,
+      "right": 4,
+      "rightPct": 1.2,
+      "counts": {
+        "11/15": 4,
+        "11/30": 8,
+        "3/15": 320,
+        "3/8": 4
+      }
+    },
+    {
+      "question": "33472",
+      "as": "1/3 + 2/5",
+      "label": "Incorrect_equivalent_fraction_addition",
+      "rule": "frac-convert-then-add-both",
+      "blind": false,
+      "predicted": [
+        "11/30"
+      ],
+      "rows": 9,
+      "hit": 7,
+      "hitPct": 77.8,
+      "top": "11/30",
+      "topMatches": true,
+      "right": 2,
+      "rightPct": 22.2,
+      "counts": {
+        "11/15": 2,
+        "11/30": 7
+      }
+    },
+    {
+      "question": "89443",
+      "as": "-8 - (-5)",
+      "label": "Tacking",
+      "rule": "neg-sign-later",
+      "blind": true,
+      "predicted": [
+        "-3"
+      ],
+      "rows": 290,
+      "hit": 162,
+      "hitPct": 55.9,
+      "top": "-3",
+      "topMatches": true,
+      "right": 162,
+      "rightPct": 55.9,
+      "counts": {
+        "3": 11,
+        "13": 5,
+        "-13": 112,
+        "-3": 162
+      }
+    },
+    {
+      "question": "89443",
+      "as": "-8 - (-5)",
+      "label": "Positive",
+      "rule": "neg-two-make-positive",
+      "blind": false,
+      "predicted": [
+        "13"
+      ],
+      "rows": 566,
+      "hit": 262,
+      "hitPct": 46.3,
+      "top": "13",
+      "topMatches": true,
+      "right": 2,
+      "rightPct": 0.4,
+      "counts": {
+        "3": 228,
+        "13": 262,
+        "-13": 74,
+        "-3": 2
+      }
+    }
+  ]
+}
