@@ -107,4 +107,4 @@ repair(quiz).after.problems;
 
 What we haven't seen anyone do is take a teacher's own quiz, across topics, show what it can't see, and make the smallest fix.
 
-The code is under the [MIT License](LICENSE).
+The code is under the [MIT License](LICENSE), and [NOTICE.md](NOTICE.md) lists what isn't ours.

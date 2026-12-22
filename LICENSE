@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The license above covers the code. These parts belong to other people and keep
-their own terms:
-
-- research/data/ks2.json contains material developed by the Standards and
-  Testing Agency for 2024, 2025 and 2026 national curriculum assessments,
-  licensed under the Open Government Licence v3.0.
-  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-- The fonts in web/public/fonts have their licenses beside them: GUST Font
-  License (Benny Schola, renamed from TeX Gyre Schola) and SIL Open Font
-  License 1.1 (Archivo, Playpen Sans).
-- Results in research/out were worked out from two published datasets, MAP
-  (Rittle-Johnson et al., 2025) and MaE (Otero, Druga and Lan, 2024). The
-  datasets themselves are not in this repository.
