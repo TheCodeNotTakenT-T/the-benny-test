@@ -1,0 +1,262 @@
+[
+  {
+    "question": "31774",
+    "as": "1/2 ÷ 6",
+    "note": "3 and 6/2 are the same number, so either counts.",
+    "right": [
+      "1/12"
+    ],
+    "labels": [
+      {
+        "label": "Mult",
+        "rule": "frac-div-multiplies",
+        "predicted": [
+          "3",
+          "6/2"
+        ],
+        "blind": false
+      },
+      {
+        "label": "FlipChange",
+        "rule": "frac-div-flips-then-divides",
+        "predicted": [
+          "1/3"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "31777",
+    "as": "3/5 of 120",
+    "right": [
+      "72"
+    ],
+    "labels": [
+      {
+        "label": "Incomplete",
+        "rule": "frac-of-stops-at-one",
+        "predicted": [
+          "24"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Wrong_fraction",
+        "rule": "frac-of-other-part",
+        "predicted": [
+          "48"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "31778",
+    "as": "□/10 = 9/15",
+    "right": [
+      "6"
+    ],
+    "labels": [
+      {
+        "label": "Additive",
+        "rule": "frac-equiv-additive",
+        "predicted": [
+          "4"
+        ],
+        "blind": false
+      },
+      {
+        "label": "WNB",
+        "rule": "frac-equiv-copy",
+        "predicted": [
+          "9"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "32829",
+    "as": "Solve 2y = 24",
+    "right": [
+      "12"
+    ],
+    "labels": [
+      {
+        "label": "Not_variable",
+        "rule": "solve-letter-as-digit",
+        "predicted": [
+          "4"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Adding_terms",
+        "rule": "solve-always-subtract",
+        "predicted": [
+          "22"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Inverse_operation",
+        "rule": "solve-same-operation",
+        "predicted": [
+          "48"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "32833",
+    "as": "2/3 × 5",
+    "right": [
+      "3 1/3"
+    ],
+    "labels": [
+      {
+        "label": "Duplication",
+        "rule": "frac-times-both",
+        "predicted": [
+          "10/15"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Inversion",
+        "rule": "frac-times-bottom",
+        "predicted": [
+          "2/15"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "32835",
+    "as": "Which is largest: 6, 6.0001, 6.079, 6.2?",
+    "right": [
+      "6.2"
+    ],
+    "labels": [
+      {
+        "label": "Whole_numbers_larger",
+        "rule": "dec-whole-beats",
+        "predicted": [
+          "6"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Longer_is_bigger",
+        "rule": "dec-longer-larger",
+        "predicted": [
+          "6.0001"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Ignores_zeroes",
+        "rule": "dec-digits-as-whole",
+        "predicted": [
+          "6.079"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Shorter_is_bigger",
+        "rule": "dec-shorter-larger",
+        "predicted": [
+          "6.2"
+        ],
+        "blind": true
+      }
+    ]
+  },
+  {
+    "question": "33471",
+    "as": "5/8 of 24",
+    "note": "Asked as “3/8 are yellow, how many are green?”, which is 5/8 of 24.",
+    "right": [
+      "15"
+    ],
+    "labels": [
+      {
+        "label": "Incomplete",
+        "rule": "frac-of-stops-at-one",
+        "predicted": [
+          "3"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Wrong_fraction",
+        "rule": "frac-of-other-part",
+        "predicted": [
+          "9"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "33472",
+    "as": "1/3 + 2/5",
+    "right": [
+      "11/15"
+    ],
+    "labels": [
+      {
+        "label": "Adding_across",
+        "rule": "frac-add-across",
+        "predicted": [
+          "3/8"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Denominator-only_change",
+        "rule": "frac-common-bottom-only",
+        "predicted": [
+          "3/15"
+        ],
+        "blind": false
+      },
+      {
+        "label": "Incorrect_equivalent_fraction_addition",
+        "rule": "frac-convert-then-add-both",
+        "predicted": [
+          "11/30"
+        ],
+        "blind": false
+      }
+    ]
+  },
+  {
+    "question": "89443",
+    "as": "-8 - (-5)",
+    "right": [
+      "-3"
+    ],
+    "labels": [
+      {
+        "label": "Tacking",
+        "rule": "neg-sign-later",
+        "predicted": [
+          "-3"
+        ],
+        "blind": true
+      },
+      {
+        "label": "Positive",
+        "rule": "neg-two-make-positive",
+        "predicted": [
+          "13"
+        ],
+        "blind": false
+      }
+    ]
+  }
+]
