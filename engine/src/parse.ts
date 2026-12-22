@@ -191,7 +191,9 @@ function readBlank(s: string): Problem | null {
   if (m) return n(m[1]!) && n(m[3]!) ? { t: 'proportion', b: n(m[1]!), c: n(m[2]!), d: n(m[3]!) } : null;
   m = new RegExp(`^(\\d+)/(\\d+) ?= ?(?:${BLANK}|[A-Za-z]) ?/ ?(\\d+)`).exec(t);
   if (m) return n(m[2]!) && n(m[3]!) ? { t: 'proportion', b: n(m[3]!), c: n(m[1]!), d: n(m[2]!) } : null;
-  return null;
+  // "□ = 357 - 89" asks for exactly what "357 - 89" does.
+  m = new RegExp(`^${BLANK} ?= ?([^${BLANK}=]+)$`).exec(t);
+  return m ? readArithmetic(m[1]!.trim()) : null;
 }
 
 function readSolve(s: string): Problem | null {

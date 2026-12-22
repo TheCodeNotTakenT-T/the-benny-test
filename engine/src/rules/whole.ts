@@ -164,4 +164,22 @@ export const whole: Rule[] = [
       return num(Q.q(a * (b % 10) + a * Math.floor(b / 10)));
     },
   },
+  {
+    id: 'whole-div-skip-zero',
+    topic: 'whole',
+    name: 'Leaves the zero out of the middle',
+    voice: '6 into 6 goes once. 6 into 1 doesn’t go, so carry on: 6 into 12 goes twice. 12.',
+    origin: '“It doesn’t go” sounds like there is nothing to write down.',
+    sources: ['nimitpun'],
+    seen: 'In a study of 75 fourth graders in Thailand, 19 left out the zero that holds the place.',
+    answer(p) {
+      const ab = twoWhole(p, '÷');
+      if (!ab || ab[1] < 2 || ab[0] % ab[1]) return null;
+      const s = String(ab[0] / ab[1]);
+      if (s.length < 2) return null;
+      // Zeros on the end are usually just carried across: 2000 ÷ 4 is 500.
+      const end = s.replace(/0+$/, '');
+      return num(Q.q(Number(end.replace(/0/g, '') + s.slice(end.length))));
+    },
+  },
 ];

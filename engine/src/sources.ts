@@ -68,6 +68,24 @@ export const SOURCES = {
     kind: 'study',
     checked: 'read',
   },
+  nimitpun: {
+    cite: 'Nimitpun, A. (2016). A study of mathematical misconception about the algorithm of long division among Prathomsuksa 4th students of La-orutis Demonstration School. SDU Research Journal, 12(2).',
+    url: 'https://so03.tci-thaijo.org/index.php/sduhs/article/download/186385/130975/542794',
+    kind: 'study',
+    checked: 'abstract',
+  },
+  'uni-ctlm': {
+    cite: 'Center for Teaching and Learning Mathematics, University of Northern Iowa (2010). Subtracting fractions: Check your understanding.',
+    url: 'https://ctlm.uni.edu/sites/default/files/inline-files/check_your_understandingsubtracting_fractions_1.pdf',
+    kind: 'teaching',
+    checked: 'read',
+  },
+  bridges: {
+    cite: 'Bridging Practices Among Connecticut Mathematics Educators, University of Connecticut (2015). Critique task: multiplying mixed numbers, grade 5.',
+    url: 'https://bridges.education.uconn.edu/2015/06/19/gr-5_nf_fractionsmultiplication_problem_critique_5-32',
+    kind: 'teaching',
+    checked: 'read',
+  },
   'steinle-stacey': {
     cite: 'Steinle, V., & Stacey, K. (2004). A longitudinal study of students’ understanding of decimal notation: An overview and refined results. MERGA 27.',
     url: `${merga}2004%20Annual%20Conference%20Proceedings/RP652004%20Steinle%20Stacey.pdf`,

@@ -53,6 +53,9 @@ export const EXAMPLES: Record<string, Example> = {
   'frac-to-dec-side-by-side': { shows: 'Write 3/5 as a decimal', gives: '0.35' },
   'frac-to-dec-top-only': { shows: 'Write 9/100 as a decimal', gives: '0.9', hides: 'Write 3/10 as a decimal' },
   'frac-to-dec-bottom': { shows: 'Write 1/5 as a decimal', gives: '0.5', hides: 'Write 1/10 as a decimal' },
+  'frac-mixed-swap': { shows: '4 1/5 - 1 3/5', gives: '3 2/5', hides: '4 3/5 - 1 1/5' },
+  'frac-mul-mixed-parts': { shows: '2 1/2 × 3 1/2', gives: '6 1/4' },
+  'whole-div-skip-zero': { shows: '612 ÷ 6', gives: '12', hides: '846 ÷ 6' },
   'frac-to-dec-benny': { shows: 'Write 2/10 as a decimal', gives: '1.2', hides: 'Write 9/6 as a decimal' },
   'frac-cancel-digits': { shows: 'Simplify 13/39', gives: '1/9', hides: 'Simplify 16/64' },
 

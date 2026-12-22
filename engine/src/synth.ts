@@ -228,6 +228,7 @@ export function familyOf(p: Problem): Family {
   switch (p.t) {
     case 'arith': {
       if (isDec(p)) return { id: 'decimals', label: 'Calculating with decimals', parts: [], read: () => null };
+      if (p.xs.some((x) => x.k === 'mixed')) return { id: `mixed ${p.op}`, label: `${NAME[p.op]} mixed numbers`, parts: [], read: () => null };
       if (p.xs.some(isFrac)) {
         const shape = p.xs.map((x) => (isFrac(x) ? 'f' : 'n')).join('');
         const label = `${NAME[p.op]} fractions`;

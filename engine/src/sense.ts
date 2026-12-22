@@ -9,7 +9,7 @@
  */
 import { type Rng, rng } from './generate.ts';
 import type { Theory } from './infer.ts';
-import { type Lit, asFrac, dec, frac, int, show, value } from './literal.ts';
+import { type Lit, asFrac, dec, frac, int, mixed, show, value } from './literal.ts';
 import { type Answer, type Expr, type Problem, prompt, same, solve } from './problem.ts';
 import * as Q from './rational.ts';
 
@@ -54,6 +54,11 @@ const plural = (n: Q.Q, one: string, many: string): string => (is(n, w(1)) ? one
 const of = (l: Lit, unit: string): string => `${show(l)} ${plural(value(l), unit, `${unit}s`)}`;
 const degrees = (v: number): string => `${v} ${Math.abs(v) === 1 ? 'degree' : 'degrees'}`;
 const COUNT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+/** 9/4 as "2 1/4" */
+const inWords = (v: Q.Q): string => {
+  const whole = Math.floor(v.n / v.d);
+  return v.d === 1 ? `${v.n}` : whole ? `${whole} ${v.n - whole * v.d}/${v.d}` : `${v.n}/${v.d}`;
+};
 const count = (n: number): string => COUNT[n] ?? String(n);
 const Count = (n: number): string => count(n).charAt(0).toUpperCase() + count(n).slice(1);
 
@@ -102,6 +107,14 @@ const SCENES: Record<string, Maker> = {
       problem: arith('×', int(a), int(b)),
       ask: `A hall has ${a} rows of ${b} chairs. How many chairs is that?`,
       doubt: sized((v) => (lt(v, w(lo * b)) ? `${lo} rows of ${b} is ${lo * b} chairs already.` : lt(w((lo + 10) * b), v) ? `Even ${lo + 10} rows of ${b} is only ${(lo + 10) * b}.` : null)),
+    };
+  },
+  '÷:int': (r) => {
+    const [b, q] = [between(r, 2, 9), between(r, 11, 130)];
+    return {
+      problem: arith('÷', int(b * q), int(b)),
+      ask: `You pack ${b * q} cookies into boxes of ${b}. How many boxes do you fill?`,
+      doubt: sized((v, t) => (is(v, w(q)) ? null : `${t} boxes of ${b} hold ${D(Q.mul(v, w(b)))} cookies. You have ${b * q}.`)),
     };
   },
   '+:neg': (r) => {
@@ -230,6 +243,26 @@ const SCENES: Record<string, Maker> = {
       problem: arith('-', a, b),
       ask: `A jug is ${show(a)} full. You pour out ${show(b)} of a jug. How full is it now?`,
       doubt: sized((v) => (lt(w(1), v) ? 'That is more than a full jug.' : le(value(a), v) ? `It was ${show(a)} full before you poured any out.` : null)),
+    };
+  },
+  '-:mixed': (r) => {
+    const d = between(r, 3, 8);
+    const [a, b] = [mixed(between(r, 3, 9), between(r, 1, d - 1), d), mixed(between(r, 1, 2), between(r, 1, d - 1), d)];
+    if (a.k !== 'mixed' || b.k !== 'mixed' || a.n === b.n) return null;
+    return {
+      problem: arith('-', a, b),
+      ask: `A board is ${show(a)} feet long. You saw off ${show(b)} feet. How long is the piece that is left, in feet?`,
+      doubt: sized((v, t) => (is(Q.add(v, value(b)), value(a)) ? null : `${t} left and ${show(b)} sawn off makes ${inWords(Q.add(v, value(b)))}. The board was ${show(a)}.`)),
+    };
+  },
+  '×:mixed': (r) => {
+    const [a, b] = [mixed(between(r, 2, 4), 1, 2), mixed(between(r, 2, 4), 1, oneOf(r, [2, 4]))];
+    if (a.k !== 'mixed') return null;
+    const least = Q.mul(w(a.w), value(b));
+    return {
+      problem: arith('×', a, b),
+      ask: `A rug is ${show(a)} feet by ${show(b)} feet. How many square feet does it cover?`,
+      doubt: sized((v) => (lt(v, least) ? `A smaller rug, ${a.w} feet by ${show(b)}, would already cover ${inWords(least)}.` : null)),
     };
   },
   '×:frac': (r) => {

@@ -1,5 +1,5 @@
 /** Makes questions: random ones of a given kind, and near neighbours of an existing one. */
-import { type Lit, dec, frac, int, value } from './literal.ts';
+import { type Lit, dec, frac, int, mixed, value } from './literal.ts';
 import { type Expr, type Linear, type Op, type Problem, prompt, solvable, solve } from './problem.ts';
 import * as Q from './rational.ts';
 
@@ -20,9 +20,10 @@ export function rng(seed: number): Rng {
 const between = (r: Rng, lo: number, hi: number): number => lo + Math.floor(r() * (hi - lo + 1));
 const oneOf = <T>(r: Rng, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 
-type NumKind = 'int' | 'neg' | 'dec' | 'frac' | 'fracint';
+type NumKind = 'int' | 'neg' | 'dec' | 'frac' | 'fracint' | 'mixed';
 
 function numKind(xs: readonly Lit[]): NumKind {
+  if (xs.some((x) => x.k === 'mixed') && !xs.some((x) => x.k === 'int')) return 'mixed';
   if (xs.some((x) => x.k === 'frac' || x.k === 'mixed')) return xs.some((x) => x.k === 'int') ? 'fracint' : 'frac';
   if (xs.some((x) => x.k === 'dec')) return 'dec';
   return xs.some((x) => value(x).n < 0) ? 'neg' : 'int';
@@ -76,6 +77,11 @@ function randomFrac(r: Rng, max = 9): Lit {
   return frac(between(r, 1, d - 1), d);
 }
 
+function randomMixed(r: Rng, lo: number, hi: number, max = 8): Lit {
+  const f = randomFrac(r, max) as Extract<Lit, { k: 'frac' }>;
+  return mixed(between(r, lo, hi), f.n, f.d);
+}
+
 function randomExpr(r: Rng): Expr {
   const [a, b, c] = [between(r, 2, 9), between(r, 2, 9), between(r, 2, 9)];
   switch (between(r, 0, 8)) {
@@ -101,6 +107,10 @@ const RECIPES: Record<string, (r: Rng) => Problem> = {
     return { t: 'arith', op: '-', xs: [int(a), int(between(r, 11, a - 1))] };
   },
   '×:int': (r) => ({ t: 'arith', op: '×', xs: [int(between(r, 11, 49)), int(between(r, 11, 39))] }),
+  '÷:int': (r) => {
+    const b = between(r, 2, 9);
+    return { t: 'arith', op: '÷', xs: [int(b * between(r, 12, 320)), int(b)] };
+  },
   '+:neg': (r) => ({ t: 'arith', op: '+', xs: [int(-between(r, 1, 12)), int(oneOf(r, [1, -1]) * between(r, 1, 12))] }),
   '-:neg': (r) => {
     const [a, b] = [between(r, 1, 12), between(r, 1, 12)];
@@ -124,6 +134,12 @@ const RECIPES: Record<string, (r: Rng) => Problem> = {
     const [a, b] = [randomFrac(r), randomFrac(r)];
     return { t: 'arith', op: '-', xs: Q.cmp(value(a), value(b)) >= 0 ? [a, b] : [b, a] };
   },
+  '-:mixed': (r) => {
+    // Half the time the bottoms match, which is how these are first met.
+    const [a, b] = [randomMixed(r, 3, 9), randomMixed(r, 1, 2)] as [Extract<Lit, { k: 'mixed' }>, Extract<Lit, { k: 'mixed' }>];
+    return { t: 'arith', op: '-', xs: [a, r() < 0.5 ? { ...b, n: Math.max(1, b.n % a.d), d: a.d } : b] };
+  },
+  '×:mixed': (r) => ({ t: 'arith', op: '×', xs: [randomMixed(r, 1, 4, 5), randomMixed(r, 1, 4, 5)] }),
   '×:frac': (r) => ({ t: 'arith', op: '×', xs: [randomFrac(r), randomFrac(r)] }),
   '×:fracint': (r) => ({ t: 'arith', op: '×', xs: [randomFrac(r), int(between(r, 2, 9))] }),
   '÷:frac': (r) => ({ t: 'arith', op: '÷', xs: [randomFrac(r), randomFrac(r)] }),
@@ -269,8 +285,13 @@ function nearLits(l: Lit): Lit[] {
       for (let k = 2; k <= top; k++) if (k !== l.d && (!proper || k > l.n)) out.push(frac(l.n, k));
       return out;
     }
-    default:
-      return [];
+    case 'mixed': {
+      const out: Lit[] = [];
+      for (let k = 1; k < l.d; k++) if (k !== l.n) out.push(mixed(l.w, k, l.d));
+      for (let k = l.n + 1; k <= Math.max(12, l.d); k++) if (k !== l.d) out.push(mixed(l.w, l.n, k));
+      for (let k = 1; k <= 9; k++) if (k !== l.w) out.push(mixed(k, l.n, l.d));
+      return out;
+    }
   }
 }
 

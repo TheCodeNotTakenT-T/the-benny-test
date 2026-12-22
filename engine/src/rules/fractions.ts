@@ -26,6 +26,29 @@ function pair(p: Problem, ops: string): { op: '+' | '-' | '×' | '÷'; a: F; b: 
   return { op: p.op, a, b, xs: [x, y] };
 }
 
+/**
+ * Adding and subtracting: whole numbers first, on their own, then whatever the
+ * student does with the fractions that are left.
+ */
+function leftover(p: Problem, ops: string): { op: '+' | '-'; whole: number; a: F; b: F; mixed: boolean } | null {
+  const r = pair(p, ops);
+  if (!r || (r.op !== '+' && r.op !== '-')) return null;
+  const mixed = r.xs.some((x) => x.k === 'mixed');
+  if (!mixed) return { op: r.op, whole: 0, a: r.a, b: r.b, mixed };
+  if (r.xs.some((x) => x.k === 'int')) return null;
+  const [w1, w2] = r.xs.map((x) => (x.k === 'mixed' ? x.w : 0)) as [number, number];
+  const whole = r.op === '+' ? w1 + w2 : w1 - w2;
+  const part = (x: Lit): F => ({ n: (x as F).n, d: (x as F).d });
+  return whole < 0 ? null : { op: r.op, whole, a: part(r.xs[0]), b: part(r.xs[1]), mixed };
+}
+
+/** 3 and 2/5 make 3 2/5. A negative or missing fraction means the rule gives up. */
+function beside(whole: number, n: number, d: number): Answer | null {
+  if (!whole) return written(n, d);
+  if (d <= 0 || n < 0) return null;
+  return n === 0 ? num(Q.q(whole)) : num(Q.add(Q.q(whole), Q.q(n, d)), `${whole} ${n}/${d}`);
+}
+
 /** Both sides written as plain fractions, no whole numbers. */
 function plainPair(p: Problem, ops: string): { op: '+' | '-' | '×' | '÷'; a: F; b: F } | null {
   const r = pair(p, ops);
@@ -99,12 +122,12 @@ export const fractionRules: Rule[] = [
     origin: 'It is exactly how multiplying fractions works, and it looks tidier than the real method.',
     sources: ['siegler', 'erlwanger', 'mcintosh', 'rittle-johnson', 'b-frac-add'],
     answer(p) {
-      const r = pair(p, '+-');
+      const r = leftover(p, '+-');
       if (!r) return null;
-      if (r.op === '+') return written(r.a.n + r.b.n, r.a.d + r.b.d);
+      if (r.op === '+') return beside(r.whole, r.a.n + r.b.n, r.a.d + r.b.d);
       // Matching bottoms would leave nothing underneath, so the rule has no answer.
       if (r.a.d === r.b.d) return null;
-      return written(Math.abs(r.a.n - r.b.n), Math.abs(r.a.d - r.b.d));
+      return beside(r.whole, Math.abs(r.a.n - r.b.n), Math.abs(r.a.d - r.b.d));
     },
   },
   {
@@ -115,8 +138,8 @@ export const fractionRules: Rule[] = [
     origin: 'They know the bottoms must match, which is most of the method. Keeping each fraction the same size gets dropped.',
     sources: ['rittle-johnson'],
     answer(p) {
-      const r = pair(p, '+-');
-      return r ? written(plusMinus(r.op, r.a.n, r.b.n), Q.lcm(r.a.d, r.b.d)) : null;
+      const r = leftover(p, '+-');
+      return r ? beside(r.whole, plusMinus(r.op, r.a.n, r.b.n), Q.lcm(r.a.d, r.b.d)) : null;
     },
   },
   {
@@ -127,10 +150,39 @@ export const fractionRules: Rule[] = [
     origin: 'All the hard work is right. The last step falls back on adding everything in sight.',
     sources: ['rittle-johnson', 'malrulelib'],
     answer(p) {
-      const r = pair(p, '+');
+      const r = leftover(p, '+');
       if (!r) return null;
       const m = Q.lcm(r.a.d, r.b.d);
-      return written((r.a.n * m) / r.a.d + (r.b.n * m) / r.b.d, 2 * m);
+      return beside(r.whole, (r.a.n * m) / r.a.d + (r.b.n * m) / r.b.d, 2 * m);
+    },
+  },
+  {
+    id: 'frac-mixed-swap',
+    topic: 'fractions',
+    name: 'Takes the smaller fraction from the larger',
+    voice: '4 take away 1 is 3. You can’t take 3/5 from 1/5, so take 1/5 from 3/5. That’s 3 2/5.',
+    origin: 'It is the same idea as taking the smaller digit from the larger, back again a few years later.',
+    sources: ['uni-ctlm'],
+    answer(p) {
+      const r = leftover(p, '-');
+      if (!r?.mixed) return null;
+      const gap = Q.abs(Q.sub(Q.q(r.a.n, r.a.d), Q.q(r.b.n, r.b.d)));
+      return beside(r.whole, gap.n, gap.d);
+    },
+  },
+  {
+    id: 'frac-mul-mixed-parts',
+    topic: 'fractions',
+    name: 'Multiplies the whole numbers and the fractions separately',
+    voice: '2 times 3 is 6, and a half times a half is a quarter. 6 1/4.',
+    origin: 'Dealing with the whole numbers and the fractions separately is a perfectly good way to add mixed numbers.',
+    sources: ['b-frac-mul', 'bridges'],
+    answer(p) {
+      if (p.t !== 'arith' || p.op !== '×' || p.xs.length !== 2) return null;
+      const [a, b] = p.xs;
+      if (a?.k !== 'mixed' || b?.k !== 'mixed') return null;
+      const f = Q.q(a.n * b.n, a.d * b.d);
+      return beside(a.w * b.w, f.n, f.d);
     },
   },
   {

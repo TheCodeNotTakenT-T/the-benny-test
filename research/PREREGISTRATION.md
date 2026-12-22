@@ -47,3 +47,33 @@ misconception come with a correct answer?
   paper, so rows are not independent students. We report counts as rows.
 - Students chose from four options. A student whose rule gives an answer that isn't
   offered has to do something else.
+
+---
+
+# Part two: a held-out check, scored once
+
+Dataset: MaE (Otero, Druga & Lan, 2024). 55 algebra misconceptions, four worked examples
+each, 220 in all, collected by other people from other papers.
+
+## What we had seen when this was written
+
+- The paper, the field names, and the descriptions of roughly the first 23 misconceptions.
+- Not seen: any question, any wrong answer, any count.
+- The library was finished first (74 rules). No rule was added or changed after scoring.
+
+## What we measure
+
+For each example, `research/mae-score.ts` tries to read the question with the same parser
+teachers use, unchanged. We expect most to fail: many are word problems, graphs or
+diagrams, which this tool doesn't claim to read.
+
+1. **Reach.** How many of the 220 can be read and marked, with a wrong answer we can read?
+2. **Library.** Of those, how often does at least one documented rule give exactly the
+   wrong answer in the dataset?
+3. **Chance.** The same count when each question is paired with the wrong answers from the
+   other readable questions. If the library matched anything put in front of it, this
+   would be high too.
+4. **Either.** How often the library or the rule search accounts for at least two examples
+   of one misconception, taking that misconception's readable examples together.
+
+No target is set. The first run is the one we report, whatever it says.
