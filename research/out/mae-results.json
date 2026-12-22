@@ -1,0 +1,550 @@
+{
+ "examples": 220,
+ "misconceptions": 55,
+ "readable": 70,
+ "rightAnswerAgrees": 57,
+ "usable": 51,
+ "usableMisconceptions": 18,
+ "libraryHits": 27,
+ "chance": {
+  "pairs": 2538,
+  "hits": 16
+ },
+ "sets": {
+  "tested": 16,
+  "explained": 11
+ },
+ "detail": {
+  "library": [
+   {
+    "id": "MaE03",
+    "question": "(2⁹) × (3⁴) × (5⁶)",
+    "wrote": "6480",
+    "right": "648000000",
+    "rules": []
+   },
+   {
+    "id": "MaE03",
+    "question": "9³ - 5⁴",
+    "wrote": "7",
+    "right": "104",
+    "rules": []
+   },
+   {
+    "id": "MaE07",
+    "question": "Simplify 4/6",
+    "wrote": "1/6",
+    "right": "2/3",
+    "rules": []
+   },
+   {
+    "id": "MaE08",
+    "question": "4/5 + 2/3",
+    "wrote": "6/8",
+    "right": "22/15",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE08",
+    "question": "1/4 + 2/3",
+    "wrote": "3/7",
+    "right": "11/12",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE10",
+    "question": "8 1/3 - 2/3",
+    "wrote": "4 1/2",
+    "right": "23/3",
+    "rules": []
+   },
+   {
+    "id": "MaE10",
+    "question": "6 - 1 1/4",
+    "wrote": "5 1/4",
+    "right": "19/4",
+    "rules": []
+   },
+   {
+    "id": "MaE11",
+    "question": "6 2/3 - 3 1/6",
+    "wrote": "3 1/3",
+    "right": "7/2",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE11",
+    "question": "4 5/8 - 1 3/4",
+    "wrote": "3 2/4",
+    "right": "23/8",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE11",
+    "question": "5 3/8 - 2 2/3",
+    "wrote": "3 1/5",
+    "right": "65/24",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE11",
+    "question": "7 2/5 - 4 7/10",
+    "wrote": "3 5/5",
+    "right": "27/10",
+    "rules": [
+     "frac-add-across"
+    ]
+   },
+   {
+    "id": "MaE12",
+    "question": "4/5 × 3/4",
+    "wrote": "166",
+    "right": "3/5",
+    "rules": []
+   },
+   {
+    "id": "MaE12",
+    "question": "2/3 × 4/6",
+    "wrote": "132",
+    "right": "4/9",
+    "rules": []
+   },
+   {
+    "id": "MaE12",
+    "question": "1/2 × 3/8",
+    "wrote": "68",
+    "right": "3/16",
+    "rules": []
+   },
+   {
+    "id": "MaE12",
+    "question": "2/3 × 4/6",
+    "wrote": "132",
+    "right": "4/9",
+    "rules": []
+   },
+   {
+    "id": "MaE13",
+    "question": "2/3 × 3",
+    "wrote": "6/9",
+    "right": "2",
+    "rules": [
+     "frac-times-both"
+    ]
+   },
+   {
+    "id": "MaE13",
+    "question": "1/4 × 6",
+    "wrote": "6/24",
+    "right": "3/2",
+    "rules": [
+     "frac-times-both"
+    ]
+   },
+   {
+    "id": "MaE13",
+    "question": "4/5 × 2",
+    "wrote": "8/10",
+    "right": "8/5",
+    "rules": [
+     "frac-times-both"
+    ]
+   },
+   {
+    "id": "MaE13",
+    "question": "3/8 × 4",
+    "wrote": "12/32",
+    "right": "3/2",
+    "rules": [
+     "frac-times-both"
+    ]
+   },
+   {
+    "id": "MaE14",
+    "question": "6/10 ÷ 2/4",
+    "wrote": "3/2",
+    "right": "6/5",
+    "rules": []
+   },
+   {
+    "id": "MaE14",
+    "question": "7/5 ÷ 3/2",
+    "wrote": "2/2",
+    "right": "14/15",
+    "rules": []
+   },
+   {
+    "id": "MaE15",
+    "question": "2/3 ÷ 3/8",
+    "wrote": "9/16",
+    "right": "16/9",
+    "rules": [
+     "frac-div-flips-first"
+    ]
+   },
+   {
+    "id": "MaE15",
+    "question": "2/5 ÷ 1/3",
+    "wrote": "5/6",
+    "right": "6/5",
+    "rules": [
+     "frac-div-flips-first"
+    ]
+   },
+   {
+    "id": "MaE15",
+    "question": "3/4 ÷ 1/5",
+    "wrote": "4/15",
+    "right": "15/4",
+    "rules": [
+     "frac-div-flips-first"
+    ]
+   },
+   {
+    "id": "MaE15",
+    "question": "5/8 ÷ 2/3",
+    "wrote": "16/15",
+    "right": "15/16",
+    "rules": [
+     "frac-div-flips-first"
+    ]
+   },
+   {
+    "id": "MaE16",
+    "question": "0.8 + 0.4",
+    "wrote": ".12",
+    "right": "1.2",
+    "rules": [
+     "dec-split-at-point",
+     "dec-count-places"
+    ]
+   },
+   {
+    "id": "MaE16",
+    "question": "6.7 + 8.5",
+    "wrote": "14.12",
+    "right": "15.2",
+    "rules": [
+     "dec-split-at-point"
+    ]
+   },
+   {
+    "id": "MaE16",
+    "question": "0.6 + 0.9",
+    "wrote": "0.15",
+    "right": "1.5",
+    "rules": [
+     "dec-split-at-point",
+     "dec-count-places"
+    ]
+   },
+   {
+    "id": "MaE16",
+    "question": "0.5 + 0.8",
+    "wrote": ".13",
+    "right": "1.3",
+    "rules": [
+     "dec-split-at-point",
+     "dec-count-places"
+    ]
+   },
+   {
+    "id": "MaE17",
+    "question": "60 - 1.35",
+    "wrote": "59.35",
+    "right": "58.65",
+    "rules": []
+   },
+   {
+    "id": "MaE17",
+    "question": "24.8 - 2.26",
+    "wrote": "22.66",
+    "right": "22.54",
+    "rules": []
+   },
+   {
+    "id": "MaE17",
+    "question": "4 - 0.35",
+    "wrote": "4.35",
+    "right": "3.65",
+    "rules": []
+   },
+   {
+    "id": "MaE17",
+    "question": "87 - 0.31",
+    "wrote": "87.31",
+    "right": "86.69",
+    "rules": []
+   },
+   {
+    "id": "MaE18",
+    "question": "-8 + 6",
+    "wrote": "2",
+    "right": "-2",
+    "rules": []
+   },
+   {
+    "id": "MaE18",
+    "question": "5 + (-9)",
+    "wrote": "4",
+    "right": "-4",
+    "rules": []
+   },
+   {
+    "id": "MaE18",
+    "question": "7 + (-2)",
+    "wrote": "-5",
+    "right": "5",
+    "rules": []
+   },
+   {
+    "id": "MaE18",
+    "question": "4 + (-3)",
+    "wrote": "7",
+    "right": "1",
+    "rules": []
+   },
+   {
+    "id": "MaE19",
+    "question": "-6 + (-8)",
+    "wrote": "2",
+    "right": "-14",
+    "rules": []
+   },
+   {
+    "id": "MaE19",
+    "question": "-8 + (-3)",
+    "wrote": "5",
+    "right": "-11",
+    "rules": []
+   },
+   {
+    "id": "MaE19",
+    "question": "-4 + (-3)",
+    "wrote": "7",
+    "right": "-7",
+    "rules": [
+     "neg-two-make-positive"
+    ]
+   },
+   {
+    "id": "MaE19",
+    "question": "-2 + (-5)",
+    "wrote": "7",
+    "right": "-7",
+    "rules": [
+     "neg-two-make-positive"
+    ]
+   },
+   {
+    "id": "MaE20",
+    "question": "6.7 × 3",
+    "wrote": "2.01",
+    "right": "20.1",
+    "rules": []
+   },
+   {
+    "id": "MaE20",
+    "question": "21.8 × 0.4",
+    "wrote": "87.2",
+    "right": "8.72",
+    "rules": [
+     "dec-mul-line-up"
+    ]
+   },
+   {
+    "id": "MaE20",
+    "question": "4.35 × 2.3",
+    "wrote": "100.05",
+    "right": "10.005",
+    "rules": [
+     "dec-mul-line-up"
+    ]
+   },
+   {
+    "id": "MaE21",
+    "question": "253 - 179",
+    "wrote": "126",
+    "right": "74",
+    "rules": [
+     "whole-sub-smaller-from-larger"
+    ]
+   },
+   {
+    "id": "MaE21",
+    "question": "241 - 96",
+    "wrote": "255",
+    "right": "145",
+    "rules": [
+     "whole-sub-smaller-from-larger",
+     "whole-sub-borrow-keep"
+    ]
+   },
+   {
+    "id": "MaE25",
+    "question": "(3 + 4) ÷ 2",
+    "wrote": "5",
+    "right": "3.5",
+    "rules": [
+     "order-ignore-brackets"
+    ]
+   },
+   {
+    "id": "MaE33",
+    "question": "Solve 13n + 196 = 391",
+    "wrote": "-15",
+    "right": "15",
+    "rules": []
+   },
+   {
+    "id": "MaE33",
+    "question": "Solve 16n - 215 = 265",
+    "wrote": "3.125",
+    "right": "30",
+    "rules": []
+   },
+   {
+    "id": "MaE34",
+    "question": "5 + 6 × 10",
+    "wrote": "110",
+    "right": "65",
+    "rules": [
+     "order-left-to-right"
+    ]
+   },
+   {
+    "id": "MaE34",
+    "question": "17 - 3 × 5",
+    "wrote": "70",
+    "right": "2",
+    "rules": [
+     "order-left-to-right"
+    ]
+   }
+  ],
+  "sets": [
+   {
+    "id": "MaE03",
+    "examples": 2,
+    "explained": 0,
+    "by": null,
+    "documented": false
+   },
+   {
+    "id": "MaE08",
+    "examples": 2,
+    "explained": 2,
+    "by": "frac-add-across",
+    "documented": true
+   },
+   {
+    "id": "MaE10",
+    "examples": 2,
+    "explained": 0,
+    "by": null,
+    "documented": false
+   },
+   {
+    "id": "MaE11",
+    "examples": 4,
+    "explained": 4,
+    "by": "frac-add-across",
+    "documented": true
+   },
+   {
+    "id": "MaE12",
+    "examples": 4,
+    "explained": 0,
+    "by": null,
+    "documented": false
+   },
+   {
+    "id": "MaE13",
+    "examples": 4,
+    "explained": 4,
+    "by": "frac-times-both",
+    "documented": true
+   },
+   {
+    "id": "MaE14",
+    "examples": 2,
+    "explained": 2,
+    "by": "Top: takes 1 away from the first bottom. Bottom: adds the second bottom and 2.",
+    "documented": false
+   },
+   {
+    "id": "MaE15",
+    "examples": 4,
+    "explained": 4,
+    "by": "frac-div-flips-first",
+    "documented": true
+   },
+   {
+    "id": "MaE16",
+    "examples": 4,
+    "explained": 4,
+    "by": "dec-split-at-point",
+    "documented": true
+   },
+   {
+    "id": "MaE17",
+    "examples": 4,
+    "explained": 0,
+    "by": null,
+    "documented": false
+   },
+   {
+    "id": "MaE18",
+    "examples": 4,
+    "explained": 3,
+    "by": "Adds the two numbers, then puts a minus in front.",
+    "documented": false
+   },
+   {
+    "id": "MaE19",
+    "examples": 4,
+    "explained": 2,
+    "by": "neg-two-make-positive",
+    "documented": true
+   },
+   {
+    "id": "MaE20",
+    "examples": 3,
+    "explained": 2,
+    "by": "dec-mul-line-up",
+    "documented": true
+   },
+   {
+    "id": "MaE21",
+    "examples": 2,
+    "explained": 2,
+    "by": "whole-sub-smaller-from-larger",
+    "documented": true
+   },
+   {
+    "id": "MaE33",
+    "examples": 2,
+    "explained": 0,
+    "by": null,
+    "documented": false
+   },
+   {
+    "id": "MaE34",
+    "examples": 2,
+    "explained": 2,
+    "by": "order-left-to-right",
+    "documented": true
+   }
+  ]
+ }
+}

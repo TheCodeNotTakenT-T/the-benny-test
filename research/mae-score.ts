@@ -27,6 +27,14 @@ function read(q: string): Problem | null {
   return null;
 }
 
+/** The dataset records working, such as "2/3 × 4 = 8/12". The answer is what comes last. */
+function final(p: Problem, text: string): string {
+  const line = text.trim().split(/\n/).at(-1)!;
+  const sides = /^(.+?)\s*([<>])\s*(.+)$/.exec(line);
+  if (p.t === 'compare' && sides) return (sides[2] === '>') === (p.want === 'largest') ? sides[1]! : sides[3]!;
+  return line.split('=').at(-1)!.trim();
+}
+
 interface Item extends Evidence {
   id: string;
 }
@@ -38,9 +46,9 @@ for (const r of rows) {
   const problem = read(r.Question);
   if (!problem) continue;
   readable++;
-  const right = readAnswer(problem, r['Correct Answer']);
+  const right = readAnswer(problem, final(problem, r['Correct Answer']));
   if (right && same(right.answer, solve(problem))) agree++;
-  const wrote = readAnswer(problem, r['Incorrect Answer']);
+  const wrote = readAnswer(problem, final(problem, r['Incorrect Answer']));
   // If our answer to the question is not theirs, we have misread it. Leave it out.
   if (!right || !same(right.answer, solve(problem)) || !wrote || same(wrote.answer, solve(problem))) continue;
   items.push({ id: r['Misconception ID'], problem, wrote });

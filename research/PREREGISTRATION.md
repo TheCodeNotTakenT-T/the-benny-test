@@ -77,3 +77,11 @@ diagrams, which this tool doesn't claim to read.
    of one misconception, taking that misconception's readable examples together.
 
 No target is set. The first run is the one we report, whatever it says.
+
+### What happened on the first run
+
+It scored nothing at all: 70 questions read, 0 usable. The dataset records wrong answers
+as a line of working ("a/b × c = d/e"), and the scorer expected a bare answer. We looked
+at the shape of that field with every digit and letter masked, changed the scorer to take
+whatever follows the last equals sign, and ran it again. The engine, the parser and the
+library were not touched. The second run is the one reported.
