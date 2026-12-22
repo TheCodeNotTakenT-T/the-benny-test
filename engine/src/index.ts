@@ -11,7 +11,7 @@ export { type Audit, type Cell, type Row, audit, coverage, nameable, passing } f
 export { type Edit, type Goal, type Repair, repair } from './repair.ts';
 export { type Wrote, readAnswer } from './answer.ts';
 export { type Evidence, type Found, familyOf, synthesise } from './synth.ts';
-export { type Diagnosis, type Finding, type Response, type Theory, type Weighed, askedOf, diagnose, documented, relatives } from './infer.ts';
-export { type Prediction, type Probe, nextQuestion, predict, testOf } from './probe.ts';
+export { type Diagnosis, type Finding, type Response, type Theory, type Weighed, askedOf, diagnose, documented, leads, relatives } from './infer.ts';
+export { type Prediction, type Probe, ask, nextQuestion, predict, testOf } from './probe.ts';
 export { type Clash, type Scene, clash } from './sense.ts';
 export { KINDS, kindOf, pool, recipeFor, rng } from './generate.ts';

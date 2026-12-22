@@ -57,10 +57,12 @@ export const words = (text: string): Answer => ({ text, key: `w:${text.replace(/
 export const asWritten = (n: number, d: number): Answer => ({ text: d === 1 ? `${n}` : `${n}/${d}`, key: `f:${n}/${d}` });
 export const same = (a: Answer, b: Answer): boolean => a.key === b.key;
 
-/** Writes a fraction answer the way it was asked for: 11/15, 3 1/3 or 4. */
-export function fracText(v: Q.Q): string {
+/** Writes a fraction answer the way it was asked for: 11/15, 4, or 3 3/8 when the question used mixed numbers. */
+export function fracText(v: Q.Q, mixed = false): string {
   if (v.d === 1) return `${v.n}`;
-  return `${v.n}/${v.d}`;
+  if (!mixed || v.n < v.d) return `${v.n}/${v.d}`;
+  const whole = Math.floor(v.n / v.d);
+  return `${whole} ${v.n - whole * v.d}/${v.d}`;
 }
 
 export function applyOp(op: Op | '^', a: Q.Q, b: Q.Q): Q.Q {
@@ -126,7 +128,7 @@ export function solve(p: Problem): Answer {
     case 'arith': {
       const v = p.xs.slice(1).reduce((a, x) => applyOp(p.op, a, value(x)), value(p.xs[0]!));
       const fractional = p.xs.some((x) => x.k === 'frac' || x.k === 'mixed');
-      return num(v, fractional ? fracText(v) : undefined);
+      return num(v, fractional ? fracText(v, p.xs.some((x) => x.k === 'mixed')) : undefined);
     }
     case 'expr':
       return num(evalExpr(p.e));

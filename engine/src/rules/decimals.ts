@@ -28,7 +28,8 @@ function decArith(p: Problem, ops: string): { op: '+' | '-' | '×' | '÷'; xs: r
   return p.t === 'arith' && ops.includes(p.op) && decimals(p.xs) ? { op: p.op, xs: p.xs } : null;
 }
 
-const answerAt = (digits: number, places: number): Answer => num(Q.q(digits, 10 ** places), Q.placePoint(digits, places));
+/** Silent below zero: nobody taking 26.44 from 34.3 writes a negative answer, whatever they believe. */
+const answerAt = (digits: number, places: number): Answer | null => (digits < 0 ? null : num(Q.q(digits, 10 ** places), Q.placePoint(digits, places)));
 
 const fold = (op: string, ds: readonly number[]): number =>
   ds.slice(1).reduce((a, d) => (op === '+' ? a + d : op === '-' ? a - d : a * d), ds[0]!);
@@ -148,7 +149,7 @@ export const decimalRules: Rule[] = [
   {
     id: 'dec-mul-after-point',
     topic: 'decimals',
-    name: 'Multiplies what’s after the point and puts “0.” in front',
+    name: 'Multiplies the digits, then puts “0.” in front',
     voice: '3 times 6 is 18, so 3 times 0.6 is zero point eighteen.',
     origin: 'It gives the right answer whenever the product stays below ten, as in 4 × 0.2.',
     sources: ['mcintosh'],

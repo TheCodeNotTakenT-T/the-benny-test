@@ -216,6 +216,29 @@ export function diagnose(evidence: readonly Evidence[], options: { rules?: reado
   return { responses, findings: findings.sort((a, b) => b.fits.length - a.fits.length), unexplained: wrong.filter((i) => !covered.has(i)) };
 }
 
+/**
+ * Every rule still worth considering for the answers around response `i`,
+ * including ones too flimsy to announce. One odd answer proves nothing, but it
+ * already rules out most of what a student might be thinking, and that is
+ * enough to choose a good next question.
+ */
+export function leads(d: Diagnosis, i: number, options: { rules?: readonly Rule[]; most?: number } = {}): Weighed[] {
+  const about = d.responses[i]!.problem;
+  const id = familyOf(about).id;
+  const group = d.responses.filter((r) => familyOf(r.problem).id === id);
+  const wrong = group.filter((r) => !r.right);
+  const gives = (a: Answer | null, r: Response): boolean => a !== null && same(a, r.wrote.answer);
+  const theories = [
+    ...(options.rules ?? LIBRARY).map(documented).filter((t) => wrong.some((r) => gives(t.answer(r.problem), r))),
+    ...synthesise(wrong, relatives(about).slice(0, 24)).slice(0, options.most ?? 150)
+      .map((f): Theory => ({ id: `${id}: ${f.says}`, rule: null, found: f, prior: UNDOCUMENTED - f.cost * Math.LN2, answer: f.answer })),
+  ];
+  const scored = theories.map((theory) => ({ theory, score: weigh([{ theory, always: true }], group, (t) => group.map((r) => t.answer(r.problem))) }));
+  const top = Math.max(...scored.map((x) => x.score));
+  const mass = scored.reduce((a, x) => a + Math.exp(x.score - top), 0);
+  return scored.map((x) => ({ theory: x.theory, share: Math.exp(x.score - top) / mass })).sort((a, b) => b.share - a.share);
+}
+
 /** Questions already on the paper, so that we never ask one twice. */
 export const askedOf = (d: Diagnosis): Set<string> => new Set(d.responses.map((r) => prompt(r.problem)));
 

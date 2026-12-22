@@ -3,7 +3,8 @@
  * running, so that whatever the student writes rules some of them out.
  */
 import { type Answer, type Problem, prompt, same, solve } from './problem.ts';
-import type { Theory, Weighed } from './infer.ts';
+import { type Diagnosis, type Finding, type Theory, type Weighed, askedOf, leads, relatives } from './infer.ts';
+import type { Rule } from './rules/types.ts';
 
 export interface Prediction {
   readonly answer: Answer;
@@ -44,9 +45,9 @@ export function nextQuestion(field: readonly Weighed[], from: readonly Problem[]
   for (const p of from) {
     if (asked.has(prompt(p))) continue;
     const probe = predict(p, field);
-    // Prefer short questions, and ones where a wrong idea can't pass for a right one.
+    // Prefer short questions with short answers, and ones where a wrong idea can't pass for a right one.
     const masked = probe.predictions.find((g) => g.right && g.theories.length > 0)?.share ?? 0;
-    const worth = probe.bits - 0.02 * digits(p) - 0.05 * masked;
+    const worth = probe.bits - 0.02 * (digits(p) + solve(p).text.length) - 0.05 * masked;
     if (probe.bits > 0.05 && (!best || worth > best.worth)) best = { probe, worth };
   }
   return best?.probe ?? null;
@@ -60,4 +61,34 @@ export function testOf(theory: Theory, from: readonly Problem[], asked: Readonly
   });
   const first = usable.sort((a, b) => digits(a) - digits(b))[0];
   return first ? predict(first, [{ theory, share: 1 }]) : null;
+}
+
+/** The possibility that the student understands perfectly well and made a slip. */
+export const UNDERSTANDS: Theory = { id: 'understands', rule: null, found: null, prior: 0, answer: solve };
+const FINE = 0.3;
+
+/**
+ * Leaves room for the student being fine. Without it, the question that best
+ * splits the wrong ideas is often one where the student's own idea gives the
+ * right answer, which tells nobody anything.
+ */
+const orFine = (field: readonly Weighed[]): Weighed[] => {
+  const total = field.reduce((a, f) => a + f.share, 0) || 1;
+  return [...field.map((f) => ({ ...f, share: (f.share / total) * (1 - FINE) })), { theory: UNDERSTANDS, share: FINE }];
+};
+
+/**
+ * What to ask next about one finding, or about one answer nothing explains yet.
+ * A documented idea is tested against its rivals. Otherwise the question is the
+ * one that best splits every rule that could still be behind the answers.
+ */
+export function ask(d: Diagnosis, about: Finding | number, options: { rules?: readonly Rule[]; from?: readonly Problem[] } = {}): Probe | null {
+  const i = typeof about === 'number' ? about : about.fits[0]!;
+  const from = options.from ?? relatives(d.responses[i]!.problem);
+  const asked = askedOf(d);
+  if (typeof about !== 'number' && about.theory.rule) {
+    return nextQuestion(orFine([{ theory: about.theory, share: about.share }, ...about.rivals]), from, asked) ?? testOf(about.theory, from, asked);
+  }
+  const field = leads(d, i, options);
+  return nextQuestion(orFine(field), from, asked) ?? (field[0] ? testOf(field[0].theory, from, asked) : null);
 }

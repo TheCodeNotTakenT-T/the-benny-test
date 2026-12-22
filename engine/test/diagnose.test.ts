@@ -5,7 +5,7 @@ import { kindOf, pool, recipeFor } from '../src/generate.ts';
 import { askedOf, diagnose, documented, relatives } from '../src/infer.ts';
 import { LIBRARY, rule } from '../src/library.ts';
 import { parse } from '../src/parse.ts';
-import { nextQuestion } from '../src/probe.ts';
+import { ask, nextQuestion } from '../src/probe.ts';
 import { prompt, same, solve } from '../src/problem.ts';
 import { run } from '../src/rules/types.ts';
 import { SCENE_KINDS, clash, scenes } from '../src/sense.ts';
@@ -127,6 +127,30 @@ describe('diagnosis', () => {
     const next = nextQuestion([{ theory: f.theory, share: f.share }, ...f.rivals], relatives(parse('52 - 27')!), askedOf(d))!;
     expect(next.predictions.length).toBeGreaterThan(1);
     expect(next.bits).toBeGreaterThan(0.5);
+  });
+});
+
+describe('choosing the next question', () => {
+  it('has something useful to ask after one odd answer it can’t explain', () => {
+    const d = diagnose(paper([['20% of 60', '26']]));
+    expect(d.unexplained).toEqual([0]);
+    const next = ask(d, 0)!;
+    expect(next.bits).toBeGreaterThan(1);
+    // The likeliest wrong ideas must not all hide behind the right answer.
+    expect(next.predictions.find((x) => x.right)!.share).toBeLessThan(0.6);
+  });
+
+  it('never repeats a question', () => {
+    const rows: [string, string][] = [['1/2 + 1/3', '2/5']];
+    const seen = new Set(['1/2 + 1/3']);
+    for (let i = 0; i < 6; i++) {
+      const d = diagnose(paper(rows));
+      const q = prompt(ask(d, d.findings[0] ?? 0)!.problem);
+      expect(seen.has(q)).toBe(false);
+      seen.add(q);
+      rows.push([q, run(rule('frac-add-across'), parse(q))!.text]);
+    }
+    expect(diagnose(paper(rows)).findings[0]!.theory.rule!.id).toBe('frac-add-across');
   });
 });
 

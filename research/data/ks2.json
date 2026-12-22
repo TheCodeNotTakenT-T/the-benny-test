@@ -2,6 +2,13 @@
   "attribution": "Contains material developed by the Standards and Testing Agency for 2024, 2025 and 2026 national curriculum assessments and licensed under Open Government Licence v3.0",
   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
   "note": "Paper 1 (arithmetic) of England's key stage 2 mathematics test, taken at age 10 to 11. Each row is a question and the answer in the official mark scheme.",
+  "placeValueErrors": {
+    "note": "Wrong answers that the mark schemes give as examples of a place value error in long multiplication.",
+    "rows": [
+      ["2024", "6312 × 14", "31560"], ["2024", "418 × 47", "4598"], ["2025", "614 × 32", "3070"],
+      ["2025", "6419 × 74", "70609"], ["2026", "457 × 46", "4570"], ["2026", "6715 × 54", "60435"]
+    ]
+  },
   "papers": {
     "2024": {
       "url": "https://www.gov.uk/government/publications/key-stage-2-tests-2024-mathematics-test-materials",
