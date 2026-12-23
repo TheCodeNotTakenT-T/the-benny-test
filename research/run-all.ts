@@ -1,6 +1,6 @@
 /**
- * Runs every experiment behind the numbers on the site and in the README, and
- * writes research/out/results.json. The site imports that file, so no number
+ * Runs every simulated experiment behind the numbers on the site and in the README,
+ * and writes research/out/results.json. The site imports that file, so no number
  * is typed by hand. Takes a few minutes. Same seeds, same results.
  *
  *   npm run research            everything

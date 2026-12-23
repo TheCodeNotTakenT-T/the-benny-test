@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo } from 'react';
 import map from '../../../research/out/map-results.json';
+import reader from '../../../research/out/reader-check.json';
 import results from '../../../research/out/results.json';
 import { audit } from '../../../engine/src/audit.ts';
 import { rule } from '../../../engine/src/library.ts';
@@ -260,7 +261,7 @@ export function Evidence() {
         <ul className="plain-list">
           <li><strong>Whether it helps a class.</strong> Apart from Benny and the students in the published data above, every student on this site is simulated.</li>
           <li><strong>How it copes with students who change their minds.</strong> Ours slip, but they always go back to the same idea. Real students switch between ideas, sometimes on the same page.</li>
-          <li><strong>What it doesn’t know about.</strong> {results.rules} ideas is a start, not a full list. It reads number questions, simple equations, rectangles and averages. It can’t read word problems, graphs or diagrams.</li>
+          <li><strong>What it doesn’t know about.</strong> {results.rules} ideas is a start, not a full list. It reads number questions, simple equations, rectangles and averages. It can’t read word problems, graphs or diagrams, so it leaves them out. We gave it {n(reader.questions)} questions made with <a href="https://github.com/google-deepmind/mathematics_dataset">DeepMind’s question generator</a>, most of them kinds it can’t grade. It accepted {n(reader.read)}, and got every one right.</li>
           <li><strong>Whether teachers will like its changes.</strong> It keeps each question the same kind and size, but it doesn’t know that you wanted friendly numbers on a Monday morning. That’s why you can turn down any change.</li>
         </ul>
       </section>

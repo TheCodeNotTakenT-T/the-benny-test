@@ -54,6 +54,7 @@ The [evidence page](https://the-benny-test.vercel.app/evidence) has the details,
 | Do official tests have blind spots? | England's last three national arithmetic tests each miss about one in five of the ideas that come up on them. Five or six changed or added questions are enough to show the rest. |
 | Does fixing a quiz help? | With 1,722 simulated students on 100 random quizzes, the tool named the student's idea 68% of the time on the quiz as written, and 91% after the fix. |
 | Does it blame students who only slipped? | Rarely: 1.9% of 1,000 simulated students who understand everything but slip on one question in ten. |
+| Does it misread questions? | It would rather leave one out. We gave it 22,529 questions made with [DeepMind's question generator](https://github.com/google-deepmind/mathematics_dataset), most of them kinds it can't grade. It accepted 3,253, and got every one right. |
 | What if the idea isn't on the list? | With its rule deleted, the search rebuilt 49 of the 74 ideas from three answers. |
 | What about mistakes we hadn't prepared for? | For 27 of 51 examples collected by other researchers, one of our rules gives exactly the same wrong answer. By chance it would be 0.6%. |
 
@@ -66,7 +67,7 @@ You need Node 22 or newer.
 ```sh
 npm install
 npm run dev        # the site
-npm test           # 777 tests, about 20 seconds
+npm test           # 786 tests, about 20 seconds
 npm run research   # every simulated result on the evidence page, a few minutes
 ```
 

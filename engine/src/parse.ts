@@ -51,14 +51,16 @@ const BLANK = '□';
 
 const n = (s: string): number => Number(s.replace(/,/g, ''));
 
-/** Finds every number written in a stretch of text. */
-export function literalsIn(s: string): Lit[] {
-  const out: Lit[] = [];
-  for (const m of s.matchAll(new RegExp(NUM, 'g'))) {
-    const l = parseLit(m[0]);
-    if (l) out.push(l);
-  }
-  return out;
+/** Thrown when it's clear what a line asks, and just as clear that it can't be graded. */
+class Refused extends Error {}
+
+/** Every number written in a stretch of text. All of them, or none: skipping one would change the question. */
+function literalsIn(s: string): Lit[] {
+  return (s.match(new RegExp(NUM, 'g')) ?? []).map((m) => {
+    const l = parseLit(m);
+    if (!l) throw new Refused('One of these numbers can’t be worked with exactly');
+    return l;
+  });
 }
 
 export function parseLine(raw: string): Line {
@@ -67,8 +69,8 @@ export function parseLine(raw: string): Line {
   let problem: Problem | null = null;
   try {
     problem = read(s);
-  } catch {
-    problem = null;
+  } catch (e) {
+    if (e instanceof Refused) return { raw, problem: null, why: e.message };
   }
   if (!problem) return { raw, problem: null, why: hint(s) };
   if (!solvable(problem)) return { raw, problem: null, why: 'This has no exact answer' };
@@ -109,8 +111,6 @@ function hint(s: string): string {
   if (/^-?[\d.,/ ]+%?$/.test(s)) return 'Just a number, with nothing to work out';
   if (/graph|diagram|picture|shown|below|above/i.test(s)) return 'Needs a picture, so it can’t be checked from text';
   if (/\border\b(?! of\b)|\barrange\b|\b(?:larg|great|bigg|high|small|low)est (?:to|first)\b|\bleast (?:to|first)\b|scending\b/i.test(s)) return 'Asks for an order. “Which is largest?” works';
-  const sizes = literalsIn(s).map((x) => value(x).n / value(x).d);
-  if (/\b(?:larg|bigg|great|high|small|low)(?:er|est)\b/i.test(s) && new Set(sizes).size < sizes.length) return 'Two of these numbers are equal';
   if (/\bcompare\b|[<>]/i.test(s)) return 'Try “Which is larger?” with the same numbers';
   if (/^[^a-z=□]+= ?-?[\d./, ]+$/i.test(s)) return 'Already has an answer. Delete everything after the equals sign';
   if (/\d.*[a-z\d]\. [A-Z].*\?$/.test(s) || s.split(' ').length > 14 || /\bhow (?:many|much|far|fast|long|old)\b/i.test(s)) return 'Word problem. Try writing just the calculation';
@@ -125,7 +125,7 @@ const CHOICES = / \(?a[.)] .+ \(?b[.)] .+$/i;
 
 function read(line: string): Problem | null {
   const s = line.replace(TAIL, '');
-  return readOne(s) ?? (CHOICES.test(s) ? readOne(s.replace(CHOICES, '')) : null);
+  return (CHOICES.test(s) ? readOne(s.replace(CHOICES, '')) : null) ?? readOne(s);
 }
 
 function readOne(s: string): Problem | null {
@@ -173,7 +173,7 @@ const LIST = new RegExp(`(?<![\\d.,/])${NUM}(?:(?: ?[,;] ?| )(?:(?:and|or|&) )?$
 function listIn(low: string): { list: string; rest: string } | null {
   const line = low
     .replace(/\b(?:\d|two|three|four|five|six) (?=(?:numbers|fractions|decimals|values)\b)/g, '')
-    .replace(/(?<=^|[ ,;:?])\(?[a-e][.)] ?(?=[-.\d])/g, ' ')
+    .replace(/(?:^|[ ,;:?]+)\(?[a-e][.)] ?(?=[-.\d])/g, ', ')
     .replace(/ +/g, ' ');
   const list = LIST.exec(line)?.[0];
   return list && !/(?<![\d.])0\d/.test(list) ? { list, rest: line.replace(list, ' ') } : null; // 1 000 is one number in some countries
@@ -186,7 +186,8 @@ function readCompare(low: string): Problem | null {
   const xs = literalsIn(l.list);
   if (xs.length < 2 || xs.length > 8) return null;
   const keys = new Set(xs.map((x) => `${value(x).n}/${value(x).d}`));
-  return keys.size === xs.length ? { t: 'compare', want: /^(small|least|low|less)/.test(asks![0]!) ? 'smallest' : 'largest', xs } : null;
+  if (keys.size < xs.length) throw new Refused('Two of these numbers are equal');
+  return { t: 'compare', want: /^(small|least|low|less)/.test(asks![0]!) ? 'smallest' : 'largest', xs };
 }
 
 /** "An area of 24" tells you the area, and "what is its width" asks for a side. */
@@ -268,7 +269,7 @@ function readAlgebra(s: string): Problem | null {
 }
 
 /** "What is the value of A?" after an equation. */
-const equation = (s: string): string => strip(s).replace(/,? ?(?:what is the value of|find|what's|what is) [a-z]$/i, '').replace(/[.,]$/, '');
+const equation = (s: string): string => strip(s).replace(/,? ?(?:for|what is the value of|find|what's|what is) [a-z]$/i, '').replace(/[.,]$/, '');
 
 function readBlank(s: string): Problem | null {
   const t = equation(s);
@@ -382,8 +383,8 @@ function chain(e: Expr, op: Op): Lit[] | null {
 
 /** Sums in words. "Subtract 28 from 45" is 45 - 28. */
 const SAID = [
-  ['add A (?:and|to) B', '$1 + $2'], ['(?:the )?sum of A and B', '$1 + $2'], ['subtract A from B', '$2 - $1'],
-  ['multiply A by B', '$1 × $2'], ['(?:the )?product of A and B', '$1 × $2'], ['divide A by B', '$1 ÷ $2'],
+  ['add (?:together )?A (?:and|to) B', '$1 + $2'], ['(?:the )?(?:sum|total) of A and B', '$1 + $2'], ['subtract A from B', '$2 - $1'],
+  ['multiply A (?:by|and) B', '$1 × $2'], ['(?:the )?product of A and B', '$1 × $2'], ['divide A by B', '$1 ÷ $2'],
   ['A squared', '$1^2'], ['A cubed', '$1^3'],
 ].map(([words, sum]) => [new RegExp(`^${words!.replace(/[AB]\b/g, `(${NUM})`)}$`, 'i'), sum!] as const);
 
@@ -396,8 +397,8 @@ function readArithmetic(s: string): Problem | null {
     const [a, b] = literalsIn(t).map(value);
     t = a!.n * b!.d < b!.n * a!.d ? `${gap[2]} - ${gap[1]}` : `${gap[1]} - ${gap[2]}`;
   }
-  t = t.replace(/^(.*\d) (?:plus|add) (?=[\d.])/i, '$1 + ').replace(/^(.*\d) (?:minus|take away) (?=[\d.])/i, '$1 - ');
-  t = t.replace(/^(.*\d) times (?=[\d.])/i, '$1 × ').replace(/^(.*\d) divided by (?=[\d.])/i, '$1 ÷ ');
+  t = t.replace(/^(.*\d) (?:plus|add) (?=-?[\d.])/i, '$1 + ').replace(/^(.*\d) (?:minus|take away) (?=-?[\d.])/i, '$1 - ');
+  t = t.replace(/^(.*\d) (?:times|multiplied by) (?=-?[\d.])/i, '$1 × ').replace(/^(.*\d) divided by (?=-?[\d.])/i, '$1 ÷ ');
   const toks = tokenise(t);
   if (!toks || toks.length < 3) return null;
   const e = buildTree(toks);

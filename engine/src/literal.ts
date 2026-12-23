@@ -57,8 +57,17 @@ export function show(l: Lit): string {
   }
 }
 
-/** Reads one number. Returns null rather than guessing. */
+/** Reads one number. Returns null rather than guessing, or if the number is too long to hold exactly. */
 export function parseLit(raw: string): Lit | null {
+  const l = readLit(raw);
+  try {
+    return l && value(l) && l;
+  } catch {
+    return null;
+  }
+}
+
+function readLit(raw: string): Lit | null {
   const s = raw.trim().replace(/[−–]/g, '-');
   let m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(s);
   if (m) return Number(m[3]) === 0 ? null : mixed(Number(m[1]), Number(m[2]), Number(m[3]));

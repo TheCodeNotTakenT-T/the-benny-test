@@ -45,6 +45,16 @@ describe('papers nobody planned for', () => {
     expect(findings).toBeGreaterThan(40);
   });
 
+  it('leaves out an answer too long to hold exactly', () => {
+    for (const line of ['3/4 + 1/2', 'Which is larger: 1/2 or 1/3?', 'Simplify 6/8', '3x + 4', '9 × 7']) {
+      const p = parseOne(line);
+      for (const text of ['12345678901234567890/3', '1/99999999999999999999', '99999999999999999 1/2', '1/0', '0.12345678901234567']) {
+        const wrote = readAnswer(p, text);
+        expect(() => diagnose(wrote ? [{ problem: p, wrote }] : []), `${line} ${text}`).not.toThrow();
+      }
+    }
+  });
+
   it('keeps a found rule to the kind of question it was found on', () => {
     // Two wrong decimal comparisons and a fraction comparison on one paper used to crash the search.
     const rows = [['Which is larger: 0.45 or 0.6?', '0.45'], ['Which is larger: 0.3 or 0.125?', '0.125'], ['Which is larger: 1/2 or 1/3?', '1/2']] as const;

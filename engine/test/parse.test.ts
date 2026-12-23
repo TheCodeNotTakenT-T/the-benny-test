@@ -1,3 +1,4 @@
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { parse, parseLine, parseQuiz } from '../src/parse.ts';
 import { prompt, solve } from '../src/problem.ts';
@@ -85,6 +86,9 @@ describe('reading worksheet lines', () => {
     ['Divide 45 by 5', '9'],
     ['What is 5 squared?', '25'],
     ['3 x -4', '-12'],
+    ['What is -93 divided by -3?', '31'],
+    ['Solve 3x + 4 = 10 for x.', '2'],
+    ['Which is the smallest value? (a) 3.4 (b) 1 (c) 2/9 (d) 2/7', '2/9'],
     ['Add: 3/4 + 1/2', '5/4'],
     ['Find each sum. .3 + .4', '0.7'],
     ['Evaluate the expression: 2 + 3 × 4', '14'],
@@ -136,6 +140,8 @@ describe('reading worksheet lines', () => {
     '6x-4',
     '2n + 3 65',
     'Which is larger: 1 000 or 999?',
+    'Which is largest: 12345678901234567890, 5 or 7?',
+    'Find the mean of 3, 1/0 and 5',
     'If x = 3, what is 2x + 4?',
     '5 + 3 = __ + 2 = __',
     '3 + 4 = 7. True or false?',
@@ -197,6 +203,14 @@ describe('reading worksheet lines', () => {
     expect(read('Which decimal is greatest?\na. 0.5\nb. 0.45\nc. 0.405')).toEqual(['Which is largest: 0.5, 0.45, 0.405?']);
     expect(read('What is 20% of 50? A) 10 B) 2.5 C) 30')).toEqual(['20% of 50']);
     expect(read('Which is greater, 3/4 or 2/3? (A) 3/4 (B) 2/3')).toEqual(['Which is largest: 3/4, 2/3?']);
+  });
+
+  it('survives anything anyone pastes, and always says something', () => {
+    const bits = ['3', '-7', '0.45', '1/3', '2 1/2', '0', '1/0', '123456789012345678901', '0.12345678901234567', '7/98765432109876543210', '+', '-', '×', 'x', '÷', '/', '^', '²', '=', '(', ')', '%', '$', '_', '□', '?', '.', ',', ':', '<', '\\frac{1}{2}',
+      'which', 'is', 'largest', 'smaller', 'the', 'mean', 'area', 'rectangle', 'of', 'and', 'by', 'as', 'a', 'decimal', 'simplify', 'increase', 'off', 'solve', 'add', 'subtract', 'from', 'difference', 'between', 'a)', 'b)', 'explain', 'cows', '\t', '   ', '\n', '½'];
+    fc.assert(fc.property(fc.array(fc.constantFrom(...bits), { maxLength: 14 }), fc.constantFrom(' ', ''), (words, gap) => {
+      for (const l of parseQuiz(words.join(gap))) expect(l.problem ? prompt(l.problem) : l.why).toBeTruthy();
+    }), { numRuns: 5000 });
   });
 
   it('never drops a line without saying so', () => {
