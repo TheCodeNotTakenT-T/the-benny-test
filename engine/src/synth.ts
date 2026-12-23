@@ -1,7 +1,7 @@
 /**
  * Works backwards from a student's answers to the rule that produced them.
  *
- * The library covers mistakes researchers have written down. Benny's rules
+ * The library covers mistakes somebody has written about. Benny's rules
  * were not written down until someone sat with him for eight weeks. So this
  * searches small programs built from the numbers in the question, and keeps
  * the ones that reproduce the answers.

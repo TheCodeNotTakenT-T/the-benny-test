@@ -104,7 +104,7 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 .math + .hand, .math + .loose { margin-left: 0.18em; }
 .hand .frac { font-size: 0.8em; line-height: 1.08; }
 .tick, .cross { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; overflow: visible; }
-.tick path, .cross path { fill: none; stroke: var(--pencil); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.tick path, .cross path { fill: none; stroke: var(--pencil); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
 .tick-hidden path { stroke: var(--form); }
 
 /* ── The quiz, filled in ────────────────────────────────────────────────── */
@@ -193,12 +193,14 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
 .hero { padding-top: clamp(10px, 2vw, 30px); }
 .hero-q { display: flex; align-items: center; gap: 0.16em; font-size: clamp(104px, 23vw, 316px); line-height: 1; max-width: none; margin-left: -0.03em; white-space: nowrap; }
 .hero-q .hand { font-size: 0.94em; }
+.hero-q mark { background: linear-gradient(transparent 17%, var(--marker) 17%, var(--marker) 83%, transparent 83%); border-radius: 0; }
 .hero-a { display: inline-flex; align-items: center; gap: 0.12em; }
 .hero-a .hand { animation: write 0.5s 0.15s ease-out both; }
 .hero-a .tick, .hero-a .cross { width: 0.52em; height: 0.52em; }
 .draw path { animation: draw 0.34s 0.62s ease-out both; }
 .draw path + path { animation-delay: 0.86s; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Starts a little before the line does, or its round end would show as a dot. */
+@keyframes draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
 .hero-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); margin-top: clamp(12px, 2vw, 26px); align-items: start; }
 .hero-text > div { display: grid; gap: 20px; }
 .hero-text h1 { min-height: 2.16em; }
@@ -415,9 +417,10 @@ textarea::placeholder { color: #9a9ca6; }
 .tip-under { transform: translate(-50%, 12px); }
 .bubble[data-tip]:hover { outline: 2px solid var(--pen); outline-offset: 1px; }
 .fig-key { grid-auto-flow: column; justify-content: start; gap: 6px 26px; }
-.shown { display: grid; gap: 12px; }
+.shown { display: grid; gap: 4px; }
+.shown .tips { margin-top: 8px; }
 .shown + .shown { margin-top: 10px; }
-.shown .math { font-size: 20px; }
+.shown-q { font-size: 23px; }
 .strip { display: grid; grid-template-columns: 58px minmax(0, 1fr) 84px; gap: 6px 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #f6e3ea; }
 .strip:first-child { border-top: 2px solid var(--form-line); }
 .strip dt { font-weight: 650; }

@@ -3,12 +3,14 @@ import map from '../../../research/out/map-results.json';
 import results from '../../../research/out/results.json';
 import { audit } from '../../../engine/src/audit.ts';
 import { rule } from '../../../engine/src/library.ts';
-import { parseLine } from '../../../engine/src/parse.ts';
+import { parse, parseLine } from '../../../engine/src/parse.ts';
 import { type Problem, prompt } from '../../../engine/src/problem.ts';
 import { NATIONAL, NATIONAL_CREDIT } from '../presets.ts';
 import { REPO } from '../ui/Foot.tsx';
 import { Asked, Bars, BubbleKey, Bubbles, type Mark, Numbers } from '../ui/Figures.tsx';
 import { Link } from '../ui/Link.tsx';
+import { Tick } from '../ui/Marks.tsx';
+import { withEquals } from '../ui/Paper.tsx';
 import { Typeset } from '../ui/Typeset.tsx';
 import { inWords, list, minus } from '../ui/words.ts';
 
@@ -116,7 +118,8 @@ export function Evidence() {
           <>
             {([[tacking, 'Leave the signs out, then put a minus back'], [shorter, 'Shorter decimals are bigger']] as const).map(([p, idea]) => (
               <div className="shown" key={p.rule}>
-                <p><Typeset line={p.as} /><br /><span className="small soft">“{idea}.” {p.right} of {p.rows} were marked right.</span></p>
+                <p className="shown-q"><Typeset line={withEquals(parse(p.as))} /> <Typeset hand line={minus(p.predicted[0]!)} /> <Tick hidden /></p>
+                <p className="small soft">“{idea}.” {p.right} of {p.rows} were marked right.</p>
                 <Bubbles
                   small label={`${p.right} of ${p.rows} explanations that showed this wrong idea came with the right answer.`}
                   marks={[...repeat(p.right, { seen: false, tip: `Wrong idea, right answer: ${minus(p.predicted[0]!)}` }), ...repeat(p.rows - p.right, { seen: true, tip: 'Wrong idea, wrong answer' })]}

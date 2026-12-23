@@ -12,7 +12,7 @@ Teachers write questions like 2² all the time without knowing it, because you c
 
 ## What it does
 
-**Before the quiz.** Paste your questions. 74 wrong ideas from published research take the quiz, and you see which ones would get a perfect score. One click changes as few numbers as it can so that every idea costs at least one point. You can turn down any change, and you get an answer key that says what each wrong answer points to.
+**Before the quiz.** Paste your questions. 74 wrong ideas, all from published sources, take the quiz, and you see which ones would get a perfect score. One click changes as few numbers as it can so that every idea costs at least one point. You can turn down any change, and you get an answer key that says what each wrong answer points to.
 
 **After the quiz.** Paste your class's answers from a spreadsheet. You get groups of students who share an idea, and something to ask each group out loud: a real situation where their own rule gives an answer they won't believe.
 
