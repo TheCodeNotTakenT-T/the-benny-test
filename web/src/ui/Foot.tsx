@@ -1,6 +1,6 @@
 import { Link } from './Link.tsx';
 
-export const VIDEO = 'https://youtu.be/EAVi3fZeYyU';
+export const VIDEO = 'https://youtu.be/-bG7YKSZQ7g';
 
 export function Foot() {
   return (
