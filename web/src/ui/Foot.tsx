@@ -1,6 +1,5 @@
 import { Link } from './Link.tsx';
 
-export const REPO = 'https://github.com/TheCodeNotTakenT-T/benny-test';
 export const VIDEO = 'https://youtu.be/EAVi3fZeYyU';
 
 export function Foot() {
@@ -18,7 +17,7 @@ export function Foot() {
         <div>
           <h2>Where it comes from</h2>
           <p>
-            Turning student errors into rules a computer can run goes back to <a href="https://doi.org/10.1207/s15516709cog0202_4">Brown and Burton’s BUGGY (1978)</a>. The name is Benny’s, from <a href="https://gwern.net/doc/math/1973-erlwanger.pdf">Erlwanger (1973)</a>. <a href={REPO}>Read the code</a>
+            Turning student errors into rules a computer can run goes back to <a href="https://doi.org/10.1207/s15516709cog0202_4">Brown and Burton’s BUGGY (1978)</a>. The name is Benny’s, from <a href="https://gwern.net/doc/math/1973-erlwanger.pdf">Erlwanger (1973)</a>.
           </p>
         </div>
       </div>

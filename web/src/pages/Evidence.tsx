@@ -7,7 +7,6 @@ import { rule } from '../../../engine/src/library.ts';
 import { parse, parseLine } from '../../../engine/src/parse.ts';
 import { type Problem, prompt } from '../../../engine/src/problem.ts';
 import { NATIONAL, NATIONAL_CREDIT } from '../presets.ts';
-import { REPO } from '../ui/Foot.tsx';
 import { Asked, Bars, BubbleKey, Bubbles, type Mark, Numbers } from '../ui/Figures.tsx';
 import { Link } from '../ui/Link.tsx';
 import { Tick } from '../ui/Marks.tsx';
@@ -145,7 +144,7 @@ export function Evidence() {
 
       <Proof id="rules" title="Our rules predict what students choose" figure={<Match />}>
         <p>
-          For {visible.length} more pairs of question and idea in the same data, the wrong idea should lead to a wrong answer. We wrote down which one, and <a href={`${REPO}/blob/main/research/PREREGISTRATION.md`}>committed the list</a> before looking.
+          For {visible.length} more pairs of question and idea in the same data, the wrong idea should lead to a wrong answer. We wrote down which one before looking.
         </p>
         <p><strong>In {visible.length - missed.length} of the {visible.length}, it was the answer those students chose most.</strong> Taken together, {n(published.map.h1Hits)} of {n(published.map.h1Rows)} explanations matched.</p>
         {missed.map((p) => (
@@ -285,7 +284,8 @@ export function Evidence() {
       <section className="proof" id="check">
         <div className="proof-text"><h2>Check our numbers</h2></div>
         <div className="plain-list">
-          <p>The engine, the experiments, the tests and what we predicted before looking are all <a href={REPO}>on GitHub</a>. One command, <strong>npm run research</strong>, works out every simulated result on this page again. The page reads its numbers from that file, so none of them were typed by hand.</p>
+          <p>England’s three national tests and Benny’s answers are built into this site. Pick a test on <Link to="/quiz">Check a quiz</Link>, or open <Link to="/student#benny">Benny’s answers</Link>, and your browser works out the result in front of you.</p>
+          <p>The simulated results come from one set of experiments that gives the same numbers every time it runs. This page reads them from the file it writes, so none of them were typed by hand.</p>
         </div>
       </section>
     </div>
