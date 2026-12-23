@@ -91,7 +91,7 @@ library were not touched. The second run is the one reported.
 The text above is as it was written. "No rule was added or changed after scoring" stopped
 being true, so here is what moved:
 
-- **The rule search now pays for every rule it tries** (commit `33bc859`). This one did come
+- **The rule search now pays for every rule it tries** (commit `1298dfd`). This one did come
   from looking at the run: the search had announced a two-part rule, picked from thousands,
   on the strength of two answers. The change makes it more cautious, and costs it one set.
 - **Two decimal rules now give no answer when theirs would be below zero.** That came from
