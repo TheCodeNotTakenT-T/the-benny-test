@@ -266,7 +266,8 @@ textarea { width: 100%; padding: 14px 18px; border: 2px solid var(--form-line); 
 textarea:focus { outline: none; border-color: var(--pen); }
 textarea::placeholder { color: #9a9ca6; }
 .unread { font-size: 15px; padding-left: 16px; border-left: 3px solid var(--marker); }
-.unread li { margin-top: 4px; }
+.unread li { margin-top: 8px; }
+.unread-why { display: block; }
 .left-out { margin-top: 16px; }
 .left-out span + span::before { content: ', '; }
 

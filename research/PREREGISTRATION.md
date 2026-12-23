@@ -98,7 +98,14 @@ being true, so here is what moved:
   34.3 − 26.44 in a national test paper, not from MaE.
 - **Names, wording and sources were corrected.** No rule was added, and none was changed
   because of a miss in MaE.
+- **The question reader got stricter, and learned more phrasings.** It had been taking "find
+  the greatest common factor of 12 and 18" for "which is greatest?". Now it leaves out any
+  line with a word it doesn't know. It can also read lines such as "Subtract 3/5 from 8".
 
-Scoring again with the final code gives the same 27 of 51 examples and the same 16 of
-2,538 by chance. It explains 10 of the 16 sets instead of 11. `out/mae-results.json` holds
-the original run, and that is what the site shows. The MAP predictions come out identical.
+Scoring again with the final code gives the same 27 for the same 51 examples. The reader can
+now use seven more examples, and our rules explain two of them. That makes 29 of 58, against
+20 of 3,293 by chance, which is still 0.6%. Of the original 16 sets it explains 10 instead of
+11, and it explains the one new set.
+
+`out/mae-results.json` holds the original run, and that is what the site shows first.
+`out/mae-latest.json` holds the newest one. The MAP predictions come out identical.

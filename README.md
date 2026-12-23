@@ -66,8 +66,8 @@ You need Node 22 or newer.
 ```sh
 npm install
 npm run dev        # the site
-npm test           # 696 tests, about 20 seconds
-npm run research   # every simulated result on the evidence page, about 8 minutes
+npm test           # 777 tests, about 20 seconds
+npm run research   # every simulated result on the evidence page, a few minutes
 ```
 
 `engine/` has no dependencies and can be used on its own:
@@ -92,7 +92,7 @@ repair(quiz).after.problems;
 
 ## What it can't do
 
-- It reads number questions, simple equations, rectangles and averages. It can't read word problems, graphs or diagrams, and it says which lines it left out.
+- It reads number questions, simple equations, rectangles and averages. It can't read word problems, graphs or diagrams. If there is a single word in a question it doesn't know, it leaves the question out and says so, because a wrong guess would be worse.
 - 74 ideas is a start. Decimal subtraction and signs on negative numbers are the biggest gaps we know of.
 - It can be wrong about a student. That's why it gives you a question to ask before you act.
 

@@ -15,7 +15,7 @@ import { Typeset } from '../ui/Typeset.tsx';
 import { inWords, list, minus } from '../ui/words.ts';
 
 const { published, national, benny, rediscovery, oneSitting, falseAlarms, asking, random } = results;
-const mae = published.mae;
+const { mae, maeLatest } = published;
 const n = (x: number): string => x.toLocaleString('en-US');
 
 type Pair = (typeof map.pairs)[number];
@@ -252,7 +252,7 @@ export function Evidence() {
           We wanted a test we couldn’t have tuned for. So we finished our list first, then scored it once against a collection of algebra mistakes put together by other researchers (<a href="https://arxiv.org/abs/2412.03765">Otero, Druga &amp; Lan, 2024</a>).
         </p>
         <p>Of its {mae.examples} examples, most are word problems, graphs and diagrams, which this tool doesn’t read. That left {mae.usable}. <strong>For {mae.libraryHits} of them, one of our rules gives the very same wrong answer.</strong> Pairing questions with each other’s wrong answers gives a match {((100 * mae.chance.hits) / mae.chance.pairs).toFixed(1)}% of the time, so this isn’t luck.</p>
-        <p>We haven’t added rules for the ones it missed. If we had, this number would mean nothing.</p>
+        <p>Since then, the tool has learned to read {inWords(maeLatest.usable - mae.usable)} more of them. It explains {inWords(maeLatest.libraryHits - mae.libraryHits)} of those, which makes {maeLatest.libraryHits} of {maeLatest.usable}. We haven’t added rules for the ones it missed. If we had, these numbers would mean nothing.</p>
       </Proof>
 
       <section className="proof" id="open">

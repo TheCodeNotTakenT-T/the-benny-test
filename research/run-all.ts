@@ -257,10 +257,12 @@ function published() {
   const map = read<MapOut>('out/map-results.json');
   const visible = map.pairs.filter((p) => !p.blind && p.rows > 0);
   const { detail: _, ...mae } = read<Record<string, unknown>>('out/mae-results.json');
+  const { usable, libraryHits } = read<{ usable: number; libraryHits: number }>('out/mae-latest.json');
   const { rowsShowingAMisconception, ofThoseCorrect, pct: share } = map.exploratory;
   return {
     map: { rows: map.rows, pairs: visible.length, matched: visible.filter((p) => p.topMatches).length, h1Rows: map.h1.rows, h1Hits: map.h1.hits, h1Pct: pct(map.h1.hits, map.h1.rows), blind: map.h2, h3: map.h3, exploratory: { rowsShowingAMisconception, ofThoseCorrect, pct: share } },
     mae,
+    maeLatest: { usable, libraryHits },
   };
 }
 

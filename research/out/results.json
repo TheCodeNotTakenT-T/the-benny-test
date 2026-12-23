@@ -2305,6 +2305,10 @@
     "tested": 16,
     "explained": 11
    }
+  },
+  "maeLatest": {
+   "usable": 58,
+   "libraryHits": 29
   }
  }
 }

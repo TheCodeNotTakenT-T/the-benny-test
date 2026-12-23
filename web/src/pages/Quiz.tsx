@@ -29,6 +29,9 @@ const HINT = `1. 43 + 25
 5. 2 + 3 × 4
 6. Solve 2x + 6 = 20`;
 
+/** How many left-out lines to quote for each reason. */
+const QUOTES = 4;
+
 /** A quiz can travel in the link. It stays after the #, which browsers never send to a server. */
 const fromLink = (): string | null => {
   const m = /^#q=(.*)$/.exec(window.location.hash);
@@ -53,6 +56,7 @@ export function Quiz() {
   const code = lines.flatMap((l) => (l.problem ? [prompt(l.problem)] : [])).join('\n');
   const problems = useMemo(() => lines.flatMap((l): Problem[] => (l.problem ? [l.problem] : [])), [code]);
   const unread = lines.filter((l) => !l.problem);
+  const reasons = [...new Set(unread.map((l) => l.why!))].map((why) => ({ why, quotes: unread.filter((l) => l.why === why).map((l) => l.raw.trim()) }));
   const rules = useMemo(() => LIBRARY.filter((r) => !out.includes(r)), [out]);
   const onChange = useCallback((c: Checked) => setNow(c), []);
   const { about, credit } = PRESETS.find((p) => p.id === preset)!;
@@ -97,7 +101,14 @@ export function Quiz() {
         {unread.length > 0 && (
           <div className="unread">
             <p><strong>{unread.length === 1 ? 'One line is' : `${unread.length} lines are`} left out,</strong> because this tool only counts what it can grade for certain.</p>
-            <ul>{unread.map((l, i) => <li key={i}><q>{l.raw.trim()}</q> <span className="soft">{l.why}</span></li>)}</ul>
+            <ul>
+              {reasons.map(({ why, quotes }) => (
+                <li key={why}>
+                  {quotes.slice(0, QUOTES).map((q, i) => <span key={i}>{i > 0 && ', '}<q>{q}</q></span>)}{quotes.length > QUOTES && ` and ${quotes.length - QUOTES} more`}
+                  <span className="unread-why soft">{why}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

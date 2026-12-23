@@ -1,7 +1,7 @@
 /**
  * Turns a line from a worksheet into a typed problem.
  *
- * The parser never guesses. If a line is not something the engine can mark
+ * The parser never guesses. If a line is not something the engine can grade
  * exactly, it says so, and the line is left out of the score.
  */
 import { type Lit, parseLit, value } from './literal.ts';
@@ -22,6 +22,8 @@ const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 
 export function normalise(raw: string): string {
   let s = raw
+    .replace(/^\s*[•●▪◦‣·*]\s+/, '')
+    .replace(/[([]\s*\d+\s*(?:points?|pts?\.?|marks?)\s*[)\]]/gi, ' ')
     .replace(/\\\(|\\\)|\$|\\left|\\right/g, ' ')
     .replace(/\\d?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, ' $1/$2 ')
     .replace(/\\times|\\cdot/g, '×')
@@ -30,16 +32,17 @@ export function normalise(raw: string): string {
     .replace(/\\%/g, '%')
     .replace(/[−–—]/g, '-')
     .replace(/[·∙⋅*]/g, '×')
-    .replace(/[“”"]/g, '')
+    .replace(/[⁄∕]/g, '/')
+    .replace(/[“”"\u200b\ufeff]/g, '')
     .replace(/[\u00a0\u2009\u202f\t]/g, ' ');
   s = s.replace(/(\d?)([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅑⅒])/g, (_, a: string, b: string) => (a ? `${a} ${VULGAR[b]}` : VULGAR[b]!));
   s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m) => `^${m.split('').map((c) => SUPS.indexOf(c)).join('')}`);
   // Every way of drawing an empty box becomes one symbol.
   s = s.replace(/☐|⬜|_+|\[ ?\]|\( ?\)/g, '□').replace(/(^|[=+\-×÷/(] ?)\?(?= ?[+\-×÷/=)]|$)/g, '$1□');
-  // "3 x 4" is a sum, "3x + 4" is algebra.
-  s = s.replace(/([\d)□]) ?[xX] ?(?=[\d(□.])/g, '$1 × ');
-  // Question numbers: "1.", "2)", "Q3:", "(c)". A bare "3.5" must survive.
-  s = s.replace(/^\s*(?:q(?:uestion)?\s*)?\(?(?:\d{1,2}|[a-h])[.):]\)?\s+(?=\S)/i, '');
+  // "3x4" and "3 x -4" are sums. "3x + 4" and "3x-4" are algebra.
+  s = s.replace(/([\d)□]) ?[xX] ?(?=[\d□.])/g, '$1 × ').replace(/([\d)□]) [xX] (?=\(|-[\d.])/g, '$1 × ');
+  // Question numbers: "1.", "2)", "Q3", "#4", "(c)", "___ 5.". A bare "3.5" must survive.
+  s = s.replace(/^\s*(?:□ ?)?(?:(?:q|question|problem|#)\s*\d{1,2}[.):]?|\(?(?:\d{1,2}|[a-h])[.):]\)?)\s+(?=\S)/i, '');
   return s.replace(/\s+/g, ' ').trim();
 }
 
@@ -72,11 +75,27 @@ export function parseLine(raw: string): Line {
   return { raw, problem };
 }
 
-export const parseQuiz = (text: string): Line[] =>
-  text
-    .split(/\r?\n/)
-    .filter((l) => l.trim())
-    .map(parseLine);
+/** "B) 5/4" on a line of its own is a choice. It belongs to the question above it. */
+const CHOICE = /^\s*\(?[a-e][.)]\s*[-−–]?\s?\$?(?:\d+ )?[\d.,]+(?:\/\d+)?\s?%?\s*$/i;
+
+/** One question per line. Worksheets in two columns put a tab or a wide gap before the next number. */
+export function parseQuiz(text: string): Line[] {
+  const rows = text.split(/\r?\n|(?:\t| {3,})(?=\(?\d{1,2}[.)]\s)/).filter((l) => l.trim());
+  const out: Line[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    let last = i;
+    while (CHOICE.test(rows[last + 1] ?? '')) last++;
+    let line = parseLine(rows[i]!);
+    // "Which is greatest?" keeps its numbers in the choices.
+    if (!line.problem && last - i >= 2) {
+      const { problem } = parseLine(rows.slice(i, last + 1).join(' '));
+      if (problem) line = { raw: rows[i]!, problem };
+    }
+    out.push(line);
+    if (line.problem && last - i >= 2) i = last;
+  }
+  return out;
+}
 
 /** Convenience for tests and data files, where a bad line is a mistake. */
 export function parse(raw: string): Problem {
@@ -87,15 +106,32 @@ export function parse(raw: string): Problem {
 
 function hint(s: string): string {
   if (!/\d/.test(s)) return 'No numbers in this line';
+  if (/^-?[\d.,/ ]+%?$/.test(s)) return 'Just a number, with nothing to work out';
   if (/graph|diagram|picture|shown|below|above/i.test(s)) return 'Needs a picture, so it can’t be checked from text';
-  if (s.split(' ').length > 14) return 'Word problem. Try writing just the calculation';
-  return 'Not a question type this can mark yet';
+  if (/\border\b(?! of\b)|\barrange\b|\b(?:larg|great|bigg|high|small|low)est (?:to|first)\b|\bleast (?:to|first)\b|scending\b/i.test(s)) return 'Asks for an order. “Which is largest?” works';
+  const sizes = literalsIn(s).map((x) => value(x).n / value(x).d);
+  if (/\b(?:larg|bigg|great|high|small|low)(?:er|est)\b/i.test(s) && new Set(sizes).size < sizes.length) return 'Two of these numbers are equal';
+  if (/\bcompare\b|[<>]/i.test(s)) return 'Try “Which is larger?” with the same numbers';
+  if (/^[^a-z=□]+= ?-?[\d./, ]+$/i.test(s)) return 'Already has an answer. Delete everything after the equals sign';
+  if (/\d.*[a-z\d]\. [A-Z].*\?$/.test(s) || s.split(' ').length > 14 || /\bhow (?:many|much|far|fast|long|old)\b/i.test(s)) return 'Word problem. Try writing just the calculation';
+  return 'Not a question type this can grade yet';
 }
 
-function read(s: string): Problem | null {
+/** "Explain your answer" doesn't change what the answer is. "Round your answer" does. */
+const TAIL = /(?<=[\d?.)=□]) ?(?:explain|show|justify|how do you know|(?:write|give|leave|simplify) your (?:final )?answer)\b(?!.*(?:round|nearest|estimat|percent))[^\d□]*$/i;
+
+/** "A) 5/4 B) 4/6", after a question on the same line. */
+const CHOICES = / \(?a[.)] .+ \(?b[.)] .+$/i;
+
+function read(line: string): Problem | null {
+  const s = line.replace(TAIL, '');
+  return readOne(s) ?? (CHOICES.test(s) ? readOne(s.replace(CHOICES, '')) : null);
+}
+
+function readOne(s: string): Problem | null {
   const low = s.toLowerCase();
   return (
-    readCompare(s, low) ??
+    readCompare(low) ??
     readRect(low) ??
     readStat(low) ??
     readConvert(low) ??
@@ -108,66 +144,116 @@ function read(s: string): Problem | null {
   );
 }
 
-function readCompare(s: string, low: string): Problem | null {
-  const m = /\b(larg(?:er|est)|bigg(?:er|est)|great(?:er|est)|high(?:er|est)|small(?:er|est)|least|low(?:er|est)|less)\b/.exec(low);
-  if (!m) return null;
-  const want = /^(small|least|low|less)/.test(m[1]!) ? 'smallest' : 'largest';
-  const colon = s.indexOf(':');
-  const xs = literalsIn(colon >= 0 ? s.slice(colon + 1) : s.slice(m.index + m[0].length));
-  if (xs.length < 2 || xs.length > 8) return null;
-  const keys = new Set(xs.map((x) => `${value(x).n}/${value(x).d}`));
-  return keys.size === xs.length ? { t: 'compare', want, xs } : null;
+// A keyword and some numbers aren't enough. "The greatest common factor of 12 and
+// 18" has "greatest" and two numbers in it, and isn't about which one is larger.
+// So these readers only accept a line when every word in it is accounted for.
+
+const FILLER =
+  'what whats s which is are was the a an of in to and or one these those this that them following number numbers fraction fractions decimal decimals ' +
+  'value values find work out calculate compute evaluate give write down circle tick choose pick select underline name state your answer please question';
+
+/** Units change nothing. "Million", "dozen" and "twice" would, so only these may follow a number. */
+const UNIT =
+  '(?:[cmk]?m|in|ft|yd|mi|k?g|lbs?|oz|m?l|inch(?:es)?|feet|foot|yards?|miles?|(?:centi|milli|kilo)?met(?:er|re)s?|(?:kilo)?grams?|pounds?|ounces?|lit(?:er|re)s?|dollars?|cents?|minutes?|hours?|days?|people|students|units?)\\b';
+
+/** True when nothing is left in this text that could change what the line asks. */
+function plain(rest: string, also = ''): boolean {
+  const known = new Set(`${FILLER} ${also}`.split(' '));
+  return /^[a-z .,:;?!'’()=]*(?:[.:?=] ?□)?[ .]*$/.test(rest) && (rest.match(/[a-z]+/g) ?? []).every((w) => known.has(w));
 }
 
+/** The same, for the text on both sides of the part that was read. */
+const alone = (low: string, m: RegExpExecArray, also = ''): boolean =>
+  plain(low.slice(0, m.index), also) && plain(low.slice(m.index + m[0].length).replace(new RegExp(`^ ?${UNIT}`), ''), also);
+
+/** Numbers in a row, with nothing between them but commas, "and" and "or". */
+const LIST = new RegExp(`(?<![\\d.,/])${NUM}(?:(?: ?[,;] ?| )(?:(?:and|or|&) )?${NUM})+`);
+
+/** Splits a line into its list of numbers and everything else. "Which of these three numbers" and "A)" are not part of the list. */
+function listIn(low: string): { list: string; rest: string } | null {
+  const line = low
+    .replace(/\b(?:\d|two|three|four|five|six) (?=(?:numbers|fractions|decimals|values)\b)/g, '')
+    .replace(/(?<=^|[ ,;:?])\(?[a-e][.)] ?(?=[-.\d])/g, ' ')
+    .replace(/ +/g, ' ');
+  const list = LIST.exec(line)?.[0];
+  return list && !/(?<![\d.])0\d/.test(list) ? { list, rest: line.replace(list, ' ') } : null; // 1 000 is one number in some countries
+}
+
+function readCompare(low: string): Problem | null {
+  const asks = low.match(/\b(?:larg(?:er|est)|bigg(?:er|est)|great(?:er|est)|high(?:er|est)|small(?:er|est)|least|low(?:er|est)|less)\b/g);
+  const l = asks?.length === 1 ? listIn(low) : null;
+  if (!l || !plain(l.rest.replace(asks![0]!, ' '), 'has have from list pair amount')) return null;
+  const xs = literalsIn(l.list);
+  if (xs.length < 2 || xs.length > 8) return null;
+  const keys = new Set(xs.map((x) => `${value(x).n}/${value(x).d}`));
+  return keys.size === xs.length ? { t: 'compare', want: /^(small|least|low|less)/.test(asks![0]!) ? 'smallest' : 'largest', xs } : null;
+}
+
+/** "An area of 24" tells you the area, and "what is its width" asks for a side. */
+const BACKWARD = new RegExp(`\\b(?:area|perimeter)(?: of (?:a|the|this) (?:rectangle|square)(?= is| =|:))?(?: of| is| =|:)? \\d+\\b(?! ?(?:${UNIT})? ?(?:by|×))|\\b(?:what|what's|what is|find|calculate|work out) (?:the |its |a |each )?(?:length|width|height|side)`);
+
 function readRect(low: string): Problem | null {
-  const want = /\barea\b/.test(low) ? 'area' : /\bperimeter\b/.test(low) ? 'perimeter' : null;
-  if (!want) return null;
-  if (/triang|circle|parallel|trapez/.test(low)) return null;
-  const xs = literalsIn(low.replace(/(\d)\s*(?:cm|mm|km|m|in|ft)\b/g, '$1 '));
-  if (/\bsquare (?:of|with) side/.test(low) || (/\bsquare\b/.test(low) && xs.length === 1)) xs.push(xs[0]!);
+  const asks = low.match(/\b(?:area|perimeter)\b/g);
+  if (asks?.length !== 1 || BACKWARD.test(low)) return null;
+  const line = low.replace(new RegExp(`(?<=\\d) ?${UNIT}`, 'g'), ' ').replace(/(?<=\d) *× *(?=\d)/g, ' by ');
+  if (!plain(line.replace(new RegExp(NUM, 'g'), ' '), 'area perimeter rectangle rectangular square by with side sides length width height long wide tall high it its has measures measuring dimensions units')) return null;
+  const xs = literalsIn(line);
+  if (xs.length === 1 && /\bsquare\b/.test(low) && !/\brectang/.test(low)) xs.push(xs[0]!);
   const [w, h] = xs;
   if (xs.length !== 2 || w?.k !== 'int' || h?.k !== 'int' || w.v <= 0 || h.v <= 0) return null;
-  return { t: 'rect', want, w: w.v, h: h.v };
+  return { t: 'rect', want: asks[0] as 'area' | 'perimeter', w: w.v, h: h.v };
 }
 
 function readStat(low: string): Problem | null {
-  const m = /\b(mean|average|median|range)\b/.exec(low);
-  if (!m) return null;
-  const xs = literalsIn(low.slice(m.index)).map((l) => (l.k === 'int' ? l.v : NaN));
+  const asks = low.match(/\b(?:mean|average|median|range)\b/g);
+  const l = asks?.length === 1 ? listIn(low) : null;
+  if (!l || !plain(l.rest.replace(asks![0]!, ' '), 'for data set list scores')) return null;
+  const xs = literalsIn(l.list).map((x) => (x.k === 'int' ? x.v : NaN));
   if (xs.length < 2 || xs.length > 15 || xs.some(Number.isNaN)) return null;
-  return { t: 'stat', want: m[1] === 'average' ? 'mean' : (m[1] as 'mean' | 'median' | 'range'), xs };
+  return { t: 'stat', want: asks![0] === 'average' ? 'mean' : (asks![0] as 'mean' | 'median' | 'range'), xs };
 }
 
 function readConvert(low: string): Problem | null {
-  const m = new RegExp(`(\\d+)\\/(\\d+) (?:as|to|into) an? decimal`).exec(low);
-  if (m) return Number(m[2]) ? { t: 'toDecimal', n: n(m[1]!), d: n(m[2]!) } : null;
-  const f = /^(?:simplify|reduce|cancel(?: down)?|write in (?:its )?(?:simplest|lowest) (?:form|terms))[: ]*(\d+)\/(\d+)$/.exec(low.replace(/[=?. ]+$/, ''));
-  return f && Number(f[2]) ? { t: 'simplify', n: n(f[1]!), d: n(f[2]!) } : null;
+  const m = /(\d+)\/(\d+) (?:as|to|into) an? decimal|(?<=an? decimal[:.]? )(\d+)\/(\d+)(?![\d/])/.exec(low);
+  if (m) return Number(m[2] ?? m[4]) && alone(low, m, 'convert change express turn rewrite as into decimal') ? { t: 'toDecimal', n: n((m[1] ?? m[3])!), d: n((m[2] ?? m[4])!) } : null;
+  const f = /(?<![\d/])(\d+)\/(\d+)(?![\d/])/.exec(low);
+  if (!f || !Number(f[2]) || /^is\b/.test(low) || !/\b(?:simplify|simplified|simplest|reduced?|cancel|lowest)\b/.test(low)) return null;
+  return alone(low, f, 'simplify simplified simplest reduce reduced cancel down fully lowest form terms as its') ? { t: 'simplify', n: n(f[1]!), d: n(f[2]!) } : null;
 }
 
 function readPercent(low: string): Problem | null {
   const N = String.raw`[£$€₹]?\s?(\d[\d,]*)`;
-  let m = new RegExp(`(\\d+) ?(?:%|percent) off(?: of)? ${N}(?![.\\d])`).exec(low);
-  if (m) return { t: 'percentChange', dir: 'down', p: n(m[1]!), of: n(m[2]!) };
+  const price = 'how much take new sale price cost amount result total';
+  let m = new RegExp(`(\\d+) ?(?:%|percent) off(?: of)? ${N}(?!\\.?\\d)`).exec(low);
+  if (m) return alone(low, m, price) ? { t: 'percentChange', dir: 'down', p: n(m[1]!), of: n(m[2]!) } : null;
   m = new RegExp(`(increase|raise|decrease|reduce) ${N} by (\\d+) ?(?:%|percent)`).exec(low);
-  if (m) return { t: 'percentChange', dir: /^(inc|rai)/.test(m[1]!) ? 'up' : 'down', p: n(m[3]!), of: n(m[2]!) };
-  m = new RegExp(`(?<![.\\d])(\\d+) ?(?:%|percent) (?:of|×) ${N}(?![.\\d])`).exec(low);
-  return m ? { t: 'percentOf', p: n(m[1]!), of: n(m[2]!) } : null;
+  if (m) return alone(low, m, price) ? { t: 'percentChange', dir: /^(inc|rai)/.test(m[1]!) ? 'up' : 'down', p: n(m[3]!), of: n(m[2]!) } : null;
+  m = new RegExp(`(?<![.\\d])(\\d+) ?(?:%|percent) (?:of|×) ${N}(?!\\.?\\d)`).exec(low);
+  return m && alone(low, m, 'how much') ? { t: 'percentOf', p: n(m[1]!), of: n(m[2]!) } : null;
 }
 
 function readFracOf(low: string): Problem | null {
-  const m = /(?<![\d/] ?)(\d+)\/(\d+) of (\d[\d,]*)(?![.\d/])/.exec(low);
-  return m && Number(m[2]) ? { t: 'fracOf', n: n(m[1]!), d: n(m[2]!), of: n(m[3]!) } : null;
+  const m = /(?<![\d/] ?)(\d+)\/(\d+) of (\d[\d,]*)(?!\.?\d|\/)/.exec(low);
+  return m && Number(m[2]) && alone(low, m, 'how much') ? { t: 'fracOf', n: n(m[1]!), d: n(m[2]!), of: n(m[3]!) } : null;
 }
 
-const strip = (s: string): string =>
-  s
-    .replace(/^(?:what is|what's|find|work out|calculate|compute|evaluate|solve(?: for [a-z])?|simplify|expand(?: and simplify)?|multiply out|answer)\b[: ]*/i, '')
-    .replace(/[.?]$/, '')
-    .trim();
+/** All the ways a worksheet says "work this out" before the part that matters. */
+const ASK = new RegExp(
+  `^(?:${[
+    'fill in the (?:blank|box|missing number)s?',
+    '(?:find )?the missing number',
+    'what (?:missing )?number (?:goes in the (?:blank|box)|makes (?:this|the equation|the number sentence) true)',
+    '(?:add|subtract|multiply|divide|(?:find )?(?:the|each) (?:sum|difference|product|quotient))(?=[:.])',
+    "(?:what is|what's|find|work out|calculate|compute|evaluate|how much is|solve|simplify|expand(?: and simplify)?|multiply out|combine like terms|answer)" +
+      '(?: the value of)?(?: (?:the|each|this) (?:expression|equation))?(?: for [a-z](?: in)?| [a-z](?::| in| if| when))?',
+  ].join('|')})(?![a-z])(?:[:? ]|\\.(?!\\d))*`,
+  'i',
+);
+
+const strip = (s: string): string => s.replace(ASK, '').replace(/[.?]$/, '').replace(/ in (?:its )?(?:simplest|lowest) (?:form|terms)$/i, '').trim();
 
 function readAlgebra(s: string): Problem | null {
-  const e = strip(s).replace(/=\s*$/, '').replace(/ /g, '');
+  const e = strip(s).replace(/=\s*$/, '').replace(/(?<!\d) | (?!\d)/g, '');
   let m = /^\(([a-z])([+-])(\d+)\)\^2$/i.exec(e);
   if (m) return Number(m[3]) ? { t: 'expand', form: 'square', b: (m[2] === '-' ? -1 : 1) * n(m[3]!) } : null;
   m = /^(\d+)\(([a-z])([+-])(\d+)\)$/i.exec(e);
@@ -181,15 +267,18 @@ function readAlgebra(s: string): Problem | null {
   return null;
 }
 
+/** "What is the value of A?" after an equation. */
+const equation = (s: string): string => strip(s).replace(/,? ?(?:what is the value of|find|what's|what is) [a-z]$/i, '').replace(/[.,]$/, '');
+
 function readBlank(s: string): Problem | null {
-  const t = strip(s);
+  const t = equation(s);
   let m = new RegExp(`^(\\d+) ?\\+ ?(\\d+) ?= ?${BLANK} ?\\+ ?(\\d+)$`).exec(t);
   if (m) return { t: 'balance', a: n(m[1]!), b: n(m[2]!), c: n(m[3]!) };
   m = new RegExp(`^(\\d+) ?\\+ ?(\\d+) ?= ?(\\d+) ?\\+ ?${BLANK}$`).exec(t);
   if (m) return { t: 'balance', a: n(m[1]!), b: n(m[2]!), c: n(m[3]!) };
-  m = new RegExp(`^(?:${BLANK}|[A-Za-z]) ?/ ?(\\d+) ?= ?(\\d+)/(\\d+)`).exec(t);
+  m = new RegExp(`^(?:${BLANK}|[A-Za-z]) ?/ ?(\\d+) ?= ?(\\d+)/(\\d+)$`).exec(t);
   if (m) return n(m[1]!) && n(m[3]!) ? { t: 'proportion', b: n(m[1]!), c: n(m[2]!), d: n(m[3]!) } : null;
-  m = new RegExp(`^(\\d+)/(\\d+) ?= ?(?:${BLANK}|[A-Za-z]) ?/ ?(\\d+)`).exec(t);
+  m = new RegExp(`^(\\d+)/(\\d+) ?= ?(?:${BLANK}|[A-Za-z]) ?/ ?(\\d+)$`).exec(t);
   if (m) return n(m[2]!) && n(m[3]!) ? { t: 'proportion', b: n(m[3]!), c: n(m[1]!), d: n(m[2]!) } : null;
   // "□ = 357 - 89" asks for exactly what "357 - 89" does.
   m = new RegExp(`^${BLANK} ?= ?([^${BLANK}=]+)$`).exec(t);
@@ -197,7 +286,7 @@ function readBlank(s: string): Problem | null {
 }
 
 function readSolve(s: string): Problem | null {
-  const t = strip(s).replace(/,? ?(?:what is the value of|find|what's|what is) [a-z]$/i, '').replace(/[.,]$/, '');
+  const t = equation(s);
   const X = `(${BLANK}|[a-z])`;
   const letter = (c: string): string => (/^[a-z]$/i.test(c) ? c : '□');
   const make = (c: string, eq: Linear): Problem => ({ t: 'solve', letter: letter(c), eq });
@@ -242,7 +331,7 @@ function tokenise(src: string): Tok[] | null {
       s = s.slice(m[0].length);
       continue;
     }
-    m = /^[+\-×x÷/^()]/.exec(s);
+    m = /^[+\-×÷/^()]/.exec(s);
     if (!m) return null;
     const c = m[0];
     s = s.slice(1);
@@ -251,7 +340,7 @@ function tokenise(src: string): Tok[] | null {
       out.push({ k: '(' });
     } else if (c === ')') out.push({ k: ')' });
     else if (wantsNumber()) return null;
-    else out.push({ k: 'op', op: c === 'x' ? '×' : c === '/' ? '÷' : (c as Op | '^') });
+    else out.push({ k: 'op', op: c === '/' ? '÷' : (c as Op | '^') });
   }
   return out;
 }
@@ -291,8 +380,22 @@ function chain(e: Expr, op: Op): Lit[] | null {
   return l && [...l, e.r.lit];
 }
 
+/** Sums in words. "Subtract 28 from 45" is 45 - 28. */
+const SAID = [
+  ['add A (?:and|to) B', '$1 + $2'], ['(?:the )?sum of A and B', '$1 + $2'], ['subtract A from B', '$2 - $1'],
+  ['multiply A by B', '$1 × $2'], ['(?:the )?product of A and B', '$1 × $2'], ['divide A by B', '$1 ÷ $2'],
+  ['A squared', '$1^2'], ['A cubed', '$1^3'],
+].map(([words, sum]) => [new RegExp(`^${words!.replace(/[AB]\b/g, `(${NUM})`)}$`, 'i'), sum!] as const);
+
 function readArithmetic(s: string): Problem | null {
   let t = strip(s).replace(new RegExp(`=\\s*${BLANK}?\\s*$`), '').trim();
+  if (/\d\/\d+\/\d/.test(t)) return null; // A date, or a fraction of a fraction. Either way, not clear.
+  for (const [words, sum] of SAID) t = t.replace(words, sum);
+  const gap = new RegExp(`^(?:the )?difference between (${NUM}) and (${NUM})$`, 'i').exec(t);
+  if (gap) {
+    const [a, b] = literalsIn(t).map(value);
+    t = a!.n * b!.d < b!.n * a!.d ? `${gap[2]} - ${gap[1]}` : `${gap[1]} - ${gap[2]}`;
+  }
   t = t.replace(/^(.*\d) (?:plus|add) (?=[\d.])/i, '$1 + ').replace(/^(.*\d) (?:minus|take away) (?=[\d.])/i, '$1 - ');
   t = t.replace(/^(.*\d) times (?=[\d.])/i, '$1 × ').replace(/^(.*\d) divided by (?=[\d.])/i, '$1 ÷ ');
   const toks = tokenise(t);
@@ -302,7 +405,7 @@ function readArithmetic(s: string): Problem | null {
   if (e.op === '^') {
     if (e.l.e === 'num' && e.l.lit.k === 'int' && e.r.e === 'num' && e.r.lit.k === 'int') {
       const [base, exp] = [e.l.lit.v, e.r.lit.v];
-      return base >= 0 && exp >= 0 && exp <= 6 ? { t: 'power', base, exp } : null;
+      return base >= 0 && exp >= 0 && exp <= 6 && base + exp ? { t: 'power', base, exp } : null;
     }
     return null;
   }

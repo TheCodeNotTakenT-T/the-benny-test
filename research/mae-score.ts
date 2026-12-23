@@ -1,4 +1,9 @@
-/** Scores the engine on MaE, once. See PREREGISTRATION.md, part two. */
+/**
+ * Scores the engine on MaE. See PREREGISTRATION.md, part two.
+ *
+ * out/mae-results.json is the one held-out run, and nothing writes to it any
+ * more. This writes out/mae-latest.json, so the two can be compared.
+ */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { readAnswer } from '../engine/src/answer.ts';
 import { diagnose } from '../engine/src/infer.ts';
@@ -87,6 +92,6 @@ const out = {
   sets: { tested: sets.length, explained: sets.filter((s) => s.explained >= 2).length },
   detail: { library, sets },
 };
-writeFileSync('research/out/mae-results.json', `${JSON.stringify(out, null, 1)}\n`);
+writeFileSync('research/out/mae-latest.json', `${JSON.stringify(out, null, 1)}\n`);
 const { detail: _, ...top } = out;
 console.log(JSON.stringify(top, null, 1));
