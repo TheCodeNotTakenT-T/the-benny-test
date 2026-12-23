@@ -2,7 +2,7 @@
 
 **Find the questions on your math quiz that wrong ideas get right. Then change as few numbers as possible to fix it.**
 
-You can [try it](https://the-benny-test.vercel.app) or [read the evidence](https://the-benny-test.vercel.app/evidence).
+You can [try it](https://the-benny-test.vercel.app), [watch the two-minute video](https://youtu.be/EAVi3fZeYyU) or [read the evidence](https://the-benny-test.vercel.app/evidence).
 
 ![A right answer from a wrong idea: 2² = 4, from a student who thinks ² means "times 2"](web/public/og.png)
 

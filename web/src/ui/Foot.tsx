@@ -1,6 +1,7 @@
 import { Link } from './Link.tsx';
 
 export const REPO = 'https://github.com/TheCodeNotTakenT-T/benny-test';
+export const VIDEO = 'https://youtu.be/EAVi3fZeYyU';
 
 export function Foot() {
   return (

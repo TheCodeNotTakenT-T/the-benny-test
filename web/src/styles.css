@@ -251,6 +251,8 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marke
   .changes li { grid-template-columns: 38px minmax(0, 1fr); }
   .changes-why, .changes li .link { grid-column: 2; justify-self: start; }
 }
+/* On a phone, each sentence of the headline gets a line to itself. */
+@media (max-width: 420px) { .hero-text h1 { font-size: 8.4vw; } }
 
 /* ── Inside pages ───────────────────────────────────────────────────────── */
 .page { padding-top: clamp(16px, 3vw, 44px); }

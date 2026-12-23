@@ -6,6 +6,7 @@ import { rule } from '../../../engine/src/library.ts';
 import { parse } from '../../../engine/src/parse.ts';
 import { DEMO } from '../presets.ts';
 import { Check } from '../ui/Check.tsx';
+import { VIDEO } from '../ui/Foot.tsx';
 import { Link } from '../ui/Link.tsx';
 import { Cross, Tick } from '../ui/Marks.tsx';
 import { Typeset } from '../ui/Typeset.tsx';
@@ -53,6 +54,7 @@ function Hero() {
             <Link to="/quiz" className="btn">Check your quiz</Link>
             <Link to="/student" className="btn btn-open">Read a student’s answers</Link>
           </div>
+          <p className="small"><a href={VIDEO}>Watch the two-minute video</a></p>
         </div>
       </div>
     </section>
